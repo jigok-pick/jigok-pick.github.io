@@ -20,6 +20,9 @@
   const EN_DAY = { Sun: 'sun', Mon: 'mon', Tue: 'tue', Wed: 'wed', Thu: 'thu', Fri: 'fri', Sat: 'sat' };
   const CATS = [
     { key: 'all', label: '전체', emoji: '✨' },
+    { key: 'food', label: '식당·맛집', emoji: '🍚' },
+    { key: 'cafe', label: '카페', emoji: '☕' },
+    { key: 'bar', label: '술집·야식', emoji: '🍻' },
     { key: 'medical', label: '병의원', emoji: '🏥' },
     { key: 'pharmacy', label: '약국', emoji: '💊' },
     { key: 'mart', label: '마트·시장', emoji: '🛒' },
@@ -35,12 +38,13 @@
     { key: 'outer', label: '대산·해미·기타' }
   ];
   const REGION = Object.fromEntries(REGIONS.map((r) => [r.key, r.label]));
-  const CAT_EMOJI = { medical: '🏥', pharmacy: '💊', mart: '🛒', kids: '🎠', nature: '🌄', life: '🏛️' };
+  const CAT_EMOJI = { food: '🍚', cafe: '☕', bar: '🍻', medical: '🏥', pharmacy: '💊', mart: '🛒', kids: '🎠', nature: '🌄', life: '🏛️' };
+  const EAT_CATS = ['food', 'cafe', 'bar'];
   const FAV_KEY = 'seosan-tongki-favs-v1';
 
   const state = {
     tab: 'home', q: '', region: 'all', cat: 'all', sort: 'pick',
-    openOnly: false, favOnly: false, newsCat: 'all',
+    openOnly: false, favOnly: false, late: false, newsCat: 'all',
     geo: null, geoAsked: false
   };
 
@@ -66,11 +70,21 @@
   function statusOf(p, now) {
     now = now || nowKST();
     const care = p.cat === 'medical' || p.cat === 'pharmacy';
+    const eat = EAT_CATS.includes(p.cat);
     const openLabel = p.cat === 'medical' ? '지금 진료 중' : '지금 영업 중';
-    if (p.always) return { key: 'always', label: '상시 개방', detail: '' };
+    if (p.always) return { key: 'always', label: care || !eat ? '상시 개방' : '24시간 영업 중', detail: '' };
     if (!p.hours) {
       if (p.emergency) return { key: 'er', label: '응급실 24시', detail: '외래는 전화 확인' };
       return { key: 'unknown', label: '시간 확인', detail: '' };
+    }
+    // 어제 문을 열어 오늘 새벽까지 이어지는 영업 (예: 어제 19:00~04:00 → 오늘 03:00 영업 중)
+    const prevDay = DAY_KEYS[(DAY_KEYS.indexOf(now.day) + 6) % 7];
+    const prev = p.hours[prevDay];
+    if (prev && prev.length >= 2) {
+      const po = toMin(prev[0]), pc = toMin(prev[1]);
+      if (pc <= po && now.minutes < pc) {
+        return { key: 'open', label: openLabel, detail: `새벽 ${prev[1]}까지`, overnight: true };
+      }
     }
     const d = p.hours[now.day];
     if (!d) return { key: 'unknown', label: '시간 확인', detail: '' };
@@ -79,9 +93,20 @@
       return { key: 'off', label: '오늘 휴무', detail: '' };
     }
     const [o, c, bs, be] = d;
-    if (now.minutes < toMin(o)) return { key: 'before', label: `${o} 오픈`, detail: '' };
+    const om = toMin(o), cm = toMin(c);
+    const overnight = cm <= om;
+    if (overnight) {
+      // 자정을 넘겨 닫는 영업: 오픈 시각부터 23:59까지는 오늘 영업
+      if (now.minutes >= om) {
+        if (bs && be && now.minutes >= toMin(bs) && now.minutes < toMin(be)) return { key: 'break', label: '점심시간', detail: `${be}부터` };
+        return { key: 'open', label: openLabel, detail: `새벽 ${c}까지`, overnight: true };
+      }
+      if (p.emergency) return { key: 'er', label: '응급실 24시', detail: '외래 진료 종료' };
+      return { key: 'before', label: `${o} 오픈`, detail: '' };
+    }
+    if (now.minutes < om) return { key: 'before', label: `${o} 오픈`, detail: '' };
     if (bs && be && now.minutes >= toMin(bs) && now.minutes < toMin(be)) return { key: 'break', label: '점심시간', detail: `${be}부터` };
-    if (now.minutes >= toMin(c)) {
+    if (now.minutes >= cm) {
       if (p.emergency) return { key: 'er', label: '응급실 24시', detail: '외래 진료 종료' };
       return { key: 'closed', label: care ? '진료 종료' : '영업 종료', detail: '' };
     }
@@ -105,8 +130,30 @@
   }
 
   function isNight(p) {
-    if (!p.hours || (p.cat !== 'medical' && p.cat !== 'pharmacy')) return false;
-    return DAY_ORDER.slice(0, 5).some((d) => p.hours[d] && p.hours[d].length && toMin(p.hours[d][1]) >= 20 * 60 + 30);
+    if (!p.hours) return false;
+    if (p.cat === 'medical' || p.cat === 'pharmacy') {
+      return DAY_ORDER.slice(0, 5).some((d) => p.hours[d] && p.hours[d].length && toMin(p.hours[d][1]) >= 20 * 60 + 30);
+    }
+    return closesLate(p);
+  }
+  /* 자정을 넘기거나 23시 이후에 닫는 가게인지 */
+  function closesLate(p) {
+    if (!p.hours) return false;
+    return Object.values(p.hours).some((v) => {
+      if (!v || v.length < 2) return false;
+      const o = toMin(v[0]), c = toMin(v[1]);
+      if (c <= o) return true;
+      return c >= 23 * 60;
+    });
+  }
+  /* 오늘(또는 어제 이어진 영업) 마감이 몇 분인지 — 자정 넘김은 24시 이후로 환산 */
+  function closeMinutesOf(p, now) {
+    if (p.always) return 24 * 60;
+    if (!p.hours) return null;
+    const d = p.hours[now.day];
+    if (!d || d.length < 2) return null;
+    const o = toMin(d[0]), c = toMin(d[1]);
+    return c <= o ? c + 24 * 60 : c;
   }
   function hasWeekend(p) {
     if (p.always) return true;
@@ -154,27 +201,29 @@
       state.sort = 'pick';
       state.openOnly = false;
       state.favOnly = false;
+      state.late = false;
       state.newsCat = 'all';
     }
     state.tab = nextTab;
     if (params.has('cat')) state.cat = params.get('cat');
     state.openOnly = params.get('open') === '1';
     state.favOnly = params.get('fav') === '1';
+    state.late = params.get('late') === '1';
     if (params.has('q')) state.q = params.get('q');
     render();
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
   function go(tab, opts = {}) {
-    if (opts.fav) { state.cat = 'all'; state.region = 'all'; state.q = ''; state.openOnly = false; }
-    Object.assign(state, opts);
     const p = new URLSearchParams();
     if (opts.cat) p.set('cat', opts.cat);
     if (opts.open) p.set('open', '1');
     if (opts.fav) p.set('fav', '1');
+    if (opts.late) p.set('late', '1');
     const qs = p.toString();
-    location.hash = `#/${tab}${qs ? '?' + qs : ''}`;
-    if (state.tab === tab) { render(); }
+    const next = `#/${tab}${qs ? '?' + qs : ''}`;
+    if (location.hash === next) applyHash();
+    else location.hash = next;
   }
 
   /* ── shared bits ── */
@@ -185,8 +234,26 @@
   function topBadges(p) {
     const out = [];
     if (p.emergency) out.push('<span class="mini-tag er">응급실 24시</span>');
-    if (isNight(p)) out.push('<span class="mini-tag night">야간진료</span>');
+    if (p.cat === 'medical' || p.cat === 'pharmacy') {
+      if (isNight(p)) out.push('<span class="mini-tag night">야간진료</span>');
+    } else if (EAT_CATS.includes(p.cat)) {
+      if (p.always) out.push('<span class="mini-tag night">24시간</span>');
+      else if (closesLate(p)) out.push('<span class="mini-tag night">심야</span>');
+    }
     return out.join('');
+  }
+  function isOpenNow(p, now) {
+    return ['open', 'always', 'er'].includes(statusOf(p, now || nowKST()).key);
+  }
+  function openCountByCat(now) {
+    const n = now || nowKST();
+    const out = { all: 0, food: 0, cafe: 0, bar: 0 };
+    DATA.places.forEach((p) => {
+      if (!isOpenNow(p, n)) return;
+      out.all += 1;
+      if (out[p.cat] != null) out[p.cat] += 1;
+    });
+    return out;
   }
   function telHref(phone) { return 'tel:' + String(phone).replace(/[^0-9+]/g, ''); }
   function highlight(text, q) {
@@ -215,7 +282,7 @@
       </div>
       <button type="button" data-action="open-place" data-id="${esc(p.id)}" style="text-align:left;display:block;width:100%">
         <h3 class="place-name">${highlight(p.name, q)}</h3>
-        <div class="status-row">${statusChip(p)}${topBadges(p)}${d != null ? `<span class="dist">${distText(d)}</span>` : ''}</div>
+        <div class="status-row">${statusChip(p)}${topBadges(p)}${p.rating ? `<span class="rating">★ ${p.rating}${p.ratingCount ? `<small>(${p.ratingCount})</small>` : ''}</span>` : ''}${d != null ? `<span class="dist">${distText(d)}</span>` : ''}</div>
         ${p.sub ? `<div class="place-sub">${highlight(p.sub, q)}</div>` : ''}
       </button>
       <div class="addr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 10-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>${highlight(p.addr, q)}</span></div>
@@ -232,7 +299,10 @@
       let txt = '확인 필요';
       if (v === undefined || v === null) txt = '확인 필요';
       else if (!v.length) txt = '휴무';
-      else txt = `${v[0]} – ${v[1]}` + (v[2] ? ` <span style="color:#9B9486">(휴게 ${v[2]}–${v[3]})</span>` : '');
+      else {
+        const overnight = v[1] <= v[0];
+        txt = `${v[0]} – ${v[1]}${overnight ? ' <span style="color:#9B9486">(다음 날)</span>' : ''}` + (v[2] ? ` <span style="color:#9B9486">(휴게 ${v[2]}–${v[3]})</span>` : '');
+      }
       return `<tr class="${d === today ? 'today' : ''}"><th>${DAY_KR[d]}</th><td>${txt}</td></tr>`;
     }).join('');
     const tel = p.phone ? `<a class="cta" href="${esc(telHref(p.phone))}">전화 ${esc(p.phone)}</a>` : '';
@@ -243,7 +313,7 @@
         <div>
           <span class="sheet-cat">${CAT_EMOJI[p.cat] || '📍'} ${esc(CAT[p.cat] ? CAT[p.cat].label : '장소')}</span>
           <h2 id="sheetTitle">${esc(p.name)}</h2>
-          <div class="sheet-sub">${esc(p.sub || '')} · ${esc(REGION[p.region] || '')}</div>
+          <div class="sheet-sub">${esc(p.sub || '')} · ${esc(REGION[p.region] || '')}${p.rating ? ` · <b>★ ${p.rating}</b>${p.ratingCount ? ` <span style="color:#9B9486">(${p.ratingCount}명)</span>` : ''}` : ''}</div>
         </div>
         <button class="sheet-close" type="button" data-action="close-sheet" aria-label="닫기">✕</button>
       </div>
@@ -306,13 +376,19 @@
   /* ── views ── */
   function viewHome() {
     const now = nowKST();
-    const openCount = DATA.places.filter((p) => ['open', 'always', 'er'].includes(statusOf(p, now).key)).length;
+    const counts = openCountByCat(now);
+    const openCount = counts.all;
     const todays = DATA.deals.items.filter((d) => d.date === DATA.deals.updated);
     const top = todays.slice().sort((a, b) => b.discount - a.discount)[0];
     const openPlaces = DATA.places
-      .filter((p) => ['open', 'er'].includes(statusOf(p, now).key))
-      .sort((a, b) => (b.pick ? 1 : 0) - (a.pick ? 1 : 0))
-      .slice(0, 6);
+      .filter((p) => isOpenNow(p, now))
+      .sort((a, b) => {
+        const ae = EAT_CATS.includes(a.cat) ? 1 : 0, be = EAT_CATS.includes(b.cat) ? 1 : 0;
+        if (ae !== be) return be - ae;
+        return (closeMinutesOf(b, now) || 0) - (closeMinutesOf(a, now) || 0);
+      })
+      .slice(0, 8);
+    const lateNight = DATA.places.filter((p) => EAT_CATS.includes(p.cat) && isOpenNow(p, now) && (p.always || (closeMinutesOf(p, now) || 0) > 24 * 60)).length;
     const weekendIds = ['birdland', 'central-lake-park', 'city-library', 'haemi-fortress', 'hanwoo-trail', 'samgilpo'];
     const weekendPicks = weekendIds.map((id) => DATA.places.find((p) => p.id === id)).filter(Boolean);
     const news = DATA.news.items.slice(0, 3);
@@ -328,12 +404,13 @@
       <div class="hero-inner">
         <span class="kicker"><i></i>충남 서산 · 생활정보 + 특가</span>
         <h1 id="heroTitle">서산 생활의<br>모든 순간을<br><span class="accent">한눈에.</span></h1>
-        <p>병원·약국부터 마트, 아이랑 갈 곳, 나들이 명소까지. 지금 문 연 곳과 오늘의 특가를 한 화면에서 확인하세요.</p>
+        <p>식당·카페·술집부터 병원·약국, 마트, 아이랑 갈 곳까지. 새벽 두 시에 앱을 열어도 지금 문 연 가게가 바로 보입니다.</p>
         <div class="hero-cta">
-          <a class="cta" href="#/life">생활정보 둘러보기
+          <a class="cta hot" href="#/life?open=1">🔥 지금 문 연 가게 보기
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="cta ghost" href="#/deals">🔥 오늘의 특가</a>
+          <a class="cta ghost" href="#/life?cat=food">식당·술집 찾기</a>
+          <a class="cta ghost" href="#/deals">오늘의 특가</a>
         </div>
         <span class="hero-date">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
@@ -345,7 +422,7 @@
     <div class="live-strip">
       <button class="live-stat" type="button" data-action="go" data-tab="life" data-open="1" aria-label="지금 문 연 곳 보기">
         <span class="ico" aria-hidden="true">🟢</span>
-        <span class="live-text"><span class="num open" id="openCount">${openCount}<small>곳</small></span><span class="lbl">지금 영업 중</span></span>
+        <span class="live-text"><span class="num open" id="openCount">${openCount}<small>곳</small></span><span class="lbl">지금 문 연 가게</span></span>
       </button>
       <button class="live-stat" type="button" data-action="go" data-tab="deals">
         <span class="ico" aria-hidden="true">🏷️</span>
@@ -357,11 +434,21 @@
       </button>
     </div>
 
+    <div class="open-cats" role="group" aria-label="지금 문 연 곳 카테고리">
+      <button type="button" data-action="go" data-tab="life" data-open="1" data-cat="food"><span>🍚</span>식당·맛집 <b>${counts.food}</b></button>
+      <button type="button" data-action="go" data-tab="life" data-open="1" data-cat="cafe"><span>☕</span>카페 <b>${counts.cafe}</b></button>
+      <button type="button" data-action="go" data-tab="life" data-open="1" data-cat="bar"><span>🍻</span>술집·야식 <b>${counts.bar}</b></button>
+      ${lateNight ? `<button type="button" class="late" data-action="go" data-tab="life" data-open="1" data-late="1"><span>🌙</span>새벽까지 여는 곳 <b>${lateNight}</b></button>` : ''}
+    </div>
+
     <section class="section" aria-labelledby="quickTitle">
       <div class="section-head">
         <div class="titles"><span class="eyebrow">QUICK</span><h2 id="quickTitle">무엇을 찾으세요?</h2></div>
       </div>
       <div class="quick-grid">
+        <button class="quick eat" type="button" data-action="go" data-tab="life" data-cat="food"><span class="qi">🍚</span><strong>식당·맛집</strong><small>한식·고기·국밥</small></button>
+        <button class="quick eat" type="button" data-action="go" data-tab="life" data-cat="cafe"><span class="qi">☕</span><strong>카페</strong><small>디저트·브런치</small></button>
+        <button class="quick eat" type="button" data-action="go" data-tab="life" data-cat="bar"><span class="qi">🍻</span><strong>술집·야식</strong><small>포차·이자카야</small></button>
         <button class="quick" type="button" data-action="go" data-tab="life" data-cat="medical"><span class="qi">🏥</span><strong>병원·약국</strong><small>야간·주말 진료</small></button>
         <button class="quick" type="button" data-action="go" data-tab="life" data-cat="mart"><span class="qi">🛒</span><strong>마트·시장</strong><small>장보기</small></button>
         <button class="quick" type="button" data-action="go" data-tab="life" data-cat="kids"><span class="qi">🎠</span><strong>아이랑</strong><small>놀이터·키즈카페</small></button>
@@ -373,8 +460,8 @@
 
     <section class="section" aria-labelledby="openTitle">
       <div class="section-head">
-        <div class="titles"><span class="eyebrow">OPEN NOW</span><h2 id="openTitle">🟢 지금 문 연 곳</h2><span class="sub">${now.dateText} ${now.clock} 기준 · 실시간 판정</span></div>
-        <a class="more" href="#/life?open=1">전체 보기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+        <div class="titles"><span class="eyebrow">OPEN NOW</span><h2 id="openTitle">🟢 지금 문 연 가게</h2><span class="sub">${now.dateText} ${now.clock} 기준 · 식당·카페·술집부터 야간 약국까지</span></div>
+        <a class="more" href="#/life?open=1">전체 ${openCount}곳 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
       </div>
       <div class="scroller">${openPlaces.map((p) => placeCard(p)).join('') || '<p class="result-line">지금은 문을 연 곳이 없어요. 영업시간을 확인해 보세요.</p>'}</div>
     </section>
@@ -411,7 +498,8 @@
     let list = DATA.places.filter((p) => {
       if (state.region !== 'all' && p.region !== state.region) return false;
       if (state.cat !== 'all' && p.cat !== state.cat) return false;
-      if (state.openOnly && !['open', 'always', 'er'].includes(statusOf(p).key)) return false;
+      if ((state.openOnly || state.late) && !isOpenNow(p)) return false;
+      if (state.late && !(p.always || (closeMinutesOf(p, nowKST()) || 0) > 24 * 60)) return false;
       if (state.favOnly && !favs.has(p.id)) return false;
       if (q) {
         const hay = [p.name, p.sub, p.addr, p.desc, (p.tags || []).join(' '), CAT[p.cat] && CAT[p.cat].label, REGION[p.region]]
@@ -420,11 +508,17 @@
       }
       return true;
     });
+    const now = nowKST();
     if (state.sort === 'distance') {
       if (state.geo) list.sort((a, b) => haversine(state.geo, a) - haversine(state.geo, b));
       else list.sort((a, b) => (b.pick ? 1 : 0) - (a.pick ? 1 : 0));
     } else if (state.sort === 'name') {
       list.sort((a, b) => a.name.localeCompare(b.name, 'ko'));
+    } else if (state.sort === 'open') {
+      list.sort((a, b) => (closeMinutesOf(b, now) || 0) - (closeMinutesOf(a, now) || 0));
+    } else if (state.openOnly) {
+      // 지금 문 연 곳: 늦게까지 여는 집부터
+      list.sort((a, b) => (closeMinutesOf(b, now) || 0) - (closeMinutesOf(a, now) || 0) || (b.pick ? 1 : 0) - (a.pick ? 1 : 0));
     } else {
       list.sort((a, b) => (b.pick ? 1 : 0) - (a.pick ? 1 : 0) || a.name.localeCompare(b.name, 'ko'));
     }
@@ -434,17 +528,26 @@
   function viewLife() {
     const list = filteredPlaces();
     const now = nowKST();
-    const openCount = DATA.places.filter((p) => ['open', 'always', 'er'].includes(statusOf(p, now).key)).length;
+    const counts = openCountByCat(now);
+    const onlyOpen = state.openOnly || state.late;
+    const cnt = (k) => DATA.places.filter((p) => p.cat === k).length;
     return `
     <section class="section" style="margin-top:14px" aria-labelledby="lifeTitle">
       <div class="section-head">
         <div class="titles"><span class="eyebrow">SEO-SAN LIFE</span><h2 id="lifeTitle">서산 생활정보 <span style="color:#8B948D;font-weight:750;font-size:15px">${DATA.places.length}곳</span></h2>
-        <span class="sub">병의원·약국 ${DATA.places.filter((p) => p.cat === 'medical' || p.cat === 'pharmacy').length} · 마트·시장 ${DATA.places.filter((p) => p.cat === 'mart').length} · 아이랑 ${DATA.places.filter((p) => p.cat === 'kids').length} · 나들이 ${DATA.places.filter((p) => p.cat === 'nature').length}</span></div>
+        <span class="sub">식당·맛집 ${cnt('food')} · 카페 ${cnt('cafe')} · 술집·야식 ${cnt('bar')} · 병의원·약국 ${cnt('medical') + cnt('pharmacy')} · 마트 ${cnt('mart')} · 아이랑 ${cnt('kids')} · 나들이 ${cnt('nature')}</span></div>
+      </div>
+      <div class="open-banner ${onlyOpen ? 'on' : ''}">
+        <button class="open-toggle" type="button" data-action="toggle-open" aria-pressed="${onlyOpen}">
+          <span class="ot-dot" aria-hidden="true"></span>
+          <span class="ot-text"><strong>${onlyOpen ? '지금 문 연 곳만 보고 있어요' : '지금 문 연 곳만 보기'}</strong><small>${now.clock} 기준 · 서산 ${counts.all}곳 영업 중 (식당 ${counts.food} · 카페 ${counts.cafe} · 술집·야식 ${counts.bar})</small></span>
+          <span class="ot-switch" aria-hidden="true"></span>
+        </button>
       </div>
       <div class="toolbar">
         <div class="search-box">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
-          <input id="q" type="search" inputmode="search" placeholder="상호명, 동네, 진료과목, 태그로 검색" value="${esc(state.q)}" aria-label="생활정보 검색" autocomplete="off">
+          <input id="q" type="search" inputmode="search" placeholder="상호명, 메뉴·업종, 동네, 태그로 검색 (예: 해장국, 이자카야)" value="${esc(state.q)}" aria-label="생활정보 검색" autocomplete="off">
           ${state.q ? '<button class="clear-btn" type="button" data-action="clear-q" aria-label="검색어 지우기">✕</button>' : ''}
         </div>
         <div class="segmented" role="group" aria-label="권역 선택">
@@ -454,12 +557,14 @@
           ${CATS.map((c) => `<button class="chip" type="button" data-action="cat" data-cat="${c.key}" aria-pressed="${state.cat === c.key}"><span class="c-emoji">${c.emoji}</span>${c.label}</button>`).join('')}
         </div>
         <div class="filter-row">
-          <button class="fchip" type="button" data-action="toggle-open" aria-pressed="${state.openOnly}">🟢 지금 문 연 곳 <b style="font-weight:850">${openCount}</b></button>
+          <button class="fchip" type="button" data-action="toggle-open" aria-pressed="${onlyOpen}">🟢 지금 문 연 곳 <b style="font-weight:850">${counts.all}</b></button>
+          <button class="fchip" type="button" data-action="toggle-late" aria-pressed="${state.late}">🌙 새벽까지 여는 곳</button>
           <button class="fchip" type="button" data-action="toggle-fav" aria-pressed="${state.favOnly}">★ 즐겨찾기 ${favs.size ? `<b style="font-weight:850">${favs.size}</b>` : ''}</button>
           <span class="sortsel">
             <label for="sort">정렬</label>
             <select id="sort" aria-label="정렬 방식">
               <option value="pick"${state.sort === 'pick' ? ' selected' : ''}>추천순</option>
+              <option value="open"${state.sort === 'open' ? ' selected' : ''}>🌙 늦게까지 여는 순</option>
               <option value="distance"${state.sort === 'distance' ? ' selected' : ''}>📍 가까운 순</option>
               <option value="name"${state.sort === 'name' ? ' selected' : ''}>이름순</option>
             </select>
@@ -469,7 +574,7 @@
       <div class="result-line" id="resultLine">${resultText(list)}</div>
       <div class="places-grid" id="placeList">${list.map((p) => placeCard(p)).join('')}</div>
       ${list.length ? '' : emptyState()}
-      <p class="disclosure" style="margin-top:18px"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>영업시간은 2026-12-02 확인 기준이에요. 표시가 없는 곳은 전화로 확인해 주세요.</p>
+      <p class="disclosure" style="margin-top:18px"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>영업시간은 2026-12-02 구글 지도 표시 기준이에요. 자정을 넘겨 여는 술집·야식집도 반영했지만, 방문 전 전화 한 번으로 확인하시면 헛걸음이 없습니다. 배달앱에 안 올라온 동네 가게도 전화번호로 바로 주문할 수 있어요.</p>
     </section>`;
   }
 
@@ -477,11 +582,14 @@
     const bits = [];
     if (state.region !== 'all') bits.push(REGION[state.region]);
     if (state.cat !== 'all') bits.push(CAT[state.cat].label);
-    if (state.openOnly) bits.push('지금 영업 중');
+    if (state.openOnly && !state.late) bits.push('지금 영업 중');
+    if (state.late) bits.push('새벽까지 영업');
     if (state.favOnly) bits.push('즐겨찾기');
     if (state.sort === 'distance' && state.geo) bits.push('가까운 순');
-    return `<span><b>${list.length}</b>곳${bits.length ? ' · ' + bits.map(esc).join(' · ') : ''}</span>
-      <span>${state.sort === 'distance' && state.geo ? '내 위치 기준' : '2026-12-02 기준'}</span>`;
+    const now = nowKST();
+    const late = state.openOnly ? list.filter((p) => (closeMinutesOf(p, now) || 0) > 24 * 60).length : 0;
+    return `<span><b>${list.length}</b>곳${bits.length ? ' · ' + bits.map(esc).join(' · ') : ''}${late ? ` · 🌙 새벽까지 <b>${late}</b>곳` : ''}</span>
+      <span>${state.sort === 'distance' && state.geo ? '내 위치 기준' : `${now.clock} 기준`}</span>`;
   }
 
   function emptyState() {
@@ -719,6 +827,7 @@
       if (el.dataset.cat) opts.cat = el.dataset.cat;
       if (el.dataset.open) opts.open = true;
       if (el.dataset.fav) opts.fav = true;
+      if (el.dataset.late) { opts.open = true; opts.late = true; }
       go(el.dataset.tab, opts);
     } else if (a === 'fav') {
       e.preventDefault();
@@ -738,6 +847,11 @@
       render();
     } else if (a === 'toggle-open') {
       state.openOnly = !state.openOnly;
+      if (!state.openOnly) state.late = false;
+      render();
+    } else if (a === 'toggle-late') {
+      state.late = !state.late;
+      if (state.late) state.openOnly = true;
       render();
     } else if (a === 'toggle-fav') {
       state.favOnly = !state.favOnly;
@@ -751,7 +865,7 @@
       const q = $('#q');
       if (q) q.focus();
     } else if (a === 'reset') {
-      Object.assign(state, { q: '', region: 'all', cat: 'all', sort: 'pick', openOnly: false, favOnly: false });
+      Object.assign(state, { q: '', region: 'all', cat: 'all', sort: 'pick', openOnly: false, favOnly: false, late: false });
       render();
     } else if (a === 'install') {
       openModal();
@@ -825,7 +939,7 @@
     else if (state.tab === 'home') {
       const n = nowKST();
       const c = $('#openCount');
-      if (c) c.textContent = String(DATA.places.filter((p) => ['open', 'always'].includes(statusOf(p, n).key)).length);
+      if (c) c.innerHTML = `${openCountByCat(n).all}<small>곳</small>`;
     }
   }, 60000);
 

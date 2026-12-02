@@ -534,6 +534,24 @@ meta = {
 }
 
 os.makedirs(DATA, exist_ok=True)
+
+# 식당·카페·술집은 scripts/build_food.py 가 data/places-food.json 으로 따로 만들고,
+# 여기서 합쳐 하나의 places.json 으로 내보낸다.
+food_path = os.path.join(DATA, "places-food.json")
+if os.path.exists(food_path):
+    with open(food_path, encoding="utf-8") as f:
+        food = json.load(f)
+    have = {p["id"] for p in places}
+    for p in food.get("items", []):
+        if p["id"] not in have:
+            places.append(p)
+            have.add(p["id"])
+    meta["placeCount"] = len(places)
+    meta["tagline"] = "지금 문 연 식당·카페·술집부터 병원·마트·특가까지"
+    meta["sources"] = ("카카오맵·구글 지도에서 확인한 주소·전화·영업시간과 서산시 누리집 공고를 바탕으로 했습니다. "
+                       "식당·카페·술집의 요일별 영업시간은 2026-12-02 구글 지도 표시 기준이며, "
+                       "방문 전 전화로 한 번 더 확인하세요.")
+
 for name, obj in (("places", {"updated": "2026-12-02", "items": places}),
                   ("deals", deals), ("news", news), ("meta", meta)):
     with open(os.path.join(DATA, name + ".json"), "w", encoding="utf-8") as f:

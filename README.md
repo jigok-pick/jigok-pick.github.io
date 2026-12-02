@@ -1,7 +1,11 @@
 # 통키의 서산 톡톡
 
-충남 서산 생활정보(병의원·약국·마트·시장·아이랑 갈 곳·나들이)와 오늘의 쿠팡 파트너스 특가를
+충남 서산 생활정보(식당·카페·술집·병의원·약국·마트·시장·아이랑 갈 곳·나들이)와 오늘의 쿠팡 파트너스 특가를
 한 화면에 모은 정적 웹앱입니다. 빌드 도구 없이 HTML/CSS/JS와 JSON 데이터만으로 동작합니다.
+
+핵심 화면은 **'지금 문 연 가게'** 입니다. 홈 상단 초록 카드나 히어로의 `🔥 지금 문 연 가게 보기`를 누르면
+`#/life?open=1` 로 이동해, 그 시각에 실제로 영업 중인 가게만 보여 줍니다. 자정을 넘겨 여는 술집·야식집
+(`19:00~04:00`)은 어제 시작된 영업으로 이어서 판정하고, 24시간 매장은 `always: true`로 표시합니다.
 
 - 앱 진입: `index.html`
 - 모바일은 하단 탭바, 데스크톱은 2~3열 카드 그리드
@@ -14,7 +18,9 @@
 index.html            화면 전체 (앱 셸, 시트, 설치 안내 모달)
 css/style.css         디자인 토큰과 전체 스타일
 js/app.js             라우팅·필터·검색·영업상태·즐겨찾기·거리계산
-data/places.json      51곳 생활정보 (주소·전화·좌표·요일별 영업시간)
+data/places.json      전체 132곳 (생활정보 51 + 식당·카페·술집 81) — build_data.py가 병합해 생성
+data/places-food.json 식당·카페·술집 81곳 원본 (build_food.py가 생성)
+scripts/build_food.py 식당·카페·술집 데이터 빌더 (구글 지도 수집값 + 카카오 역지오코딩 주소)
 data/deals.json       쿠팡 파트너스 특가 (오늘 + 아카이브)
 data/news.json        공연·혜택·교통·생활 소식
 data/meta.json        사이트 이름·기준일·출처
@@ -32,13 +38,13 @@ deploy.sh             조직 저장소 생성 → 푸시 → GitHub Pages 켜기
 {
   "id": "cham-ent",
   "name": "참이비인후과의원",
-  "cat": "medical",            // medical | pharmacy | mart | kids | nature | life
+  "cat": "medical",            // food | cafe | bar | medical | pharmacy | mart | kids | nature | life
   "sub": "이비인후과",
   "region": "city",            // city(시내권) | seongyeon(성연·테크노) | outer(대산·해미·기타)
   "addr": "충남 서산시 호수공원6로 53",
   "phone": "041-669-8275",
   "lat": 36.773348, "lng": 126.449511,
-  "map": "http://place.map.kakao.com/24484011",
+  "map": "http://place.map.kakao.com/24484011",   // 식당·카페·술집은 map.kakao.com 검색 링크
   "hours": {
     "mon": ["09:00", "21:00"],              // 영업 시작, 종료
     "tue": ["09:00", "19:00"],
@@ -55,6 +61,19 @@ deploy.sh             조직 저장소 생성 → 푸시 → GitHub Pages 켜기
 ```
 
 `hours`가 `null`이면 '시간 확인'으로 표시하고 영업 상태를 계산하지 않습니다.
+
+자정을 넘기는 영업은 `["19:00", "04:00"]` 처럼 **마감이 오픈보다 이른 형태**로 적습니다.
+`statusOf()`는 ① 오늘 오픈 시각~23:59는 영업 중, ② 00:00~마감 사이는 어제 요일의 영업이 이어지는지로
+판정해 `지금 영업 중 · 새벽 04:00까지` 로 표시합니다. 24시간 매장은 `always: true`(또는 하루 전부
+`["00:00","24:00"]`)로 두면 `24시간 영업 중`이 됩니다.
+
+## 식당·카페·술집 데이터 갱신
+
+1. `python3 scripts/fetch_food_raw.py`, `fetch_food_raw2.py` 로 `maps places` 수집값을 `data/raw-food/`에 모읍니다.
+2. `scripts/build_food.py` 의 `SEL` 표에 가게를 추가·수정하고 `python3 scripts/build_food.py` 실행.
+   (카카오 역지오코딩 주소는 `data/geo-cache.json`에 캐시, 표기 오류는 `OVERRIDES`에서 보정)
+3. `python3 scripts/build_data.py` 로 `places-food.json`을 `places.json`에 병합,
+   `python3 scripts/check_site.py` 로 검사 후 커밋·푸시.
 
 `deals.json`
 
@@ -97,8 +116,10 @@ deploy.sh             조직 저장소 생성 → 푸시 → GitHub Pages 켜기
 
 ## 정보 출처
 
-- 주소·전화·좌표: 카카오맵 장소 API, 네이버지도, 구글 지도 (2026-12-02 확인)
+- 주소·전화·좌표: 카카오맵 장소 API·역지오코딩, 네이버지도, 구글 지도 (2026-12-02 확인)
 - 요일별 진료·영업시간: 네이버지도 플레이스, 구글 지도, 서산시 보건소 당직 안내
+- 식당·카페·술집 81곳: 구글 지도 장소 검색(가게명·전화·좌표·요일별 영업시간) + 카카오 역지오코딩 도로명 주소
+  — 배달앱 등록 여부는 가게별로 확인할 수 없어 표기하지 않고, 대신 전화번호로 바로 연결되게 했습니다.
 - 공연·혜택·교통 소식: 서산시청·서산문화회관 공고, 지역 언론 보도
 - 특가: 2026-12-02·12-01·11-30·11-29 쿠팡 화면 확인값 (와우할인 여부 포함)
 

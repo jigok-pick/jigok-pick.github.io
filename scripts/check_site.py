@@ -24,8 +24,15 @@ for p in places:
     if p["id"] in ids:
         errors.append(f"중복 id: {p['id']}")
     ids.add(p["id"])
-    if p["cat"] not in ("medical", "pharmacy", "mart", "kids", "nature", "life"):
+    if p["cat"] not in ("food", "cafe", "bar", "medical", "pharmacy", "mart", "kids", "nature", "life"):
         errors.append(f"{p['name']}: 알 수 없는 cat {p['cat']}")
+    if p["cat"] in ("food", "cafe", "bar") and not p.get("phone"):
+        errors.append(f"{p['name']}: 식당·카페·술집은 전화번호 필요")
+    if p.get("hours"):
+        for d in ("mon", "tue", "wed", "thu", "fri", "sat", "sun"):
+            v = (p.get("hours") or {}).get(d)
+            if v and len(v) >= 2 and v[0] == v[1]:
+                warnings.append(f"{p['name']}: {d} 오픈과 마감이 같음")
     if p["region"] not in ("city", "seongyeon", "outer"):
         errors.append(f"{p['name']}: 알 수 없는 region {p['region']}")
     h = p.get("hours")
@@ -69,6 +76,7 @@ html = open(os.path.join(BASE, "index.html"), encoding="utf-8").read()
 for ref in re.findall(r'(?:href|src)="([^"#:]+)"', html):
     if ref.startswith("http"):
         continue
+    ref = ref.split("?")[0]
     if not os.path.exists(os.path.join(BASE, ref)):
         errors.append(f"index.html 참조 파일 없음: {ref}")
 
