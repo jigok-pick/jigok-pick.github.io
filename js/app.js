@@ -397,8 +397,8 @@
     <section class="hero" aria-labelledby="heroTitle">
       <div class="hero-media">
         <picture>
-          <source srcset="assets/hero.jpg?v=20261202-4" type="image/jpeg">
-          <img src="assets/hero.jpg?v=20261202-4" alt="해뜨는 서산 바다와 녹색 산책로를 가족이 걷는 수채화 일러스트" fetchpriority="high" width="1600" height="697">
+          <source srcset="assets/hero.jpg?v=20261202-5" type="image/jpeg">
+          <img src="assets/hero.jpg?v=20261202-5" alt="해뜨는 서산 바다와 녹색 산책로를 가족이 걷는 수채화 일러스트" fetchpriority="high" width="1600" height="697">
         </picture>
       </div>
       <div class="hero-inner">
@@ -493,6 +493,20 @@
     `;
   }
 
+  function haystack(p) {
+    return [p.name, p.sub, p.addr, p.desc, (p.tags || []).join(' '), CAT[p.cat] && CAT[p.cat].label, REGION[p.region]]
+      .join(' ').toLowerCase();
+  }
+  /* 메뉴 이름으로 찾을 때 같은 업종까지 함께 보여 주는 말들 */
+  const SYN = {
+    '삼겹살': ['고기', '구이', '돼지'], '고기': ['삼겹살', '갈비', '구이'], '갈비': ['고기'],
+    '해장': ['국밥', '순대', '콩나물', '해장국'], '해장국': ['해장', '국밥', '순대', '콩나물', '감자탕'],
+    '국밥': ['해장', '순대'], '야식': ['치킨', '족발', '분식', '곱창', '닭발', '야식'],
+    '포차': ['주점', '안주', '호프', '야식'], '술집': ['주점', '호프', '이자카야', '펍', '꼬치'],
+    '이자카야': ['주점', '꼬치', '펍'], '호프': ['맥주', '펍', '주점'], '치킨': ['야식'],
+    '카페': ['커피', '디저트'], '커피': ['카페'], '회식': ['고기', '한식', '회식']
+  };
+
   function filteredPlaces() {
     const q = state.q.trim().toLowerCase();
     let list = DATA.places.filter((p) => {
@@ -501,13 +515,19 @@
       if ((state.openOnly || state.late) && !isOpenNow(p)) return false;
       if (state.late && !(p.always || (closeMinutesOf(p, nowKST()) || 0) > 24 * 60)) return false;
       if (state.favOnly && !favs.has(p.id)) return false;
-      if (q) {
-        const hay = [p.name, p.sub, p.addr, p.desc, (p.tags || []).join(' '), CAT[p.cat] && CAT[p.cat].label, REGION[p.region]]
-          .join(' ').toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
       return true;
     });
+    if (q) {
+      const exact = list.filter((p) => haystack(p).includes(q));
+      const syn = SYN[q] || [];
+      if (exact.length >= 3 || !syn.length) {
+        list = exact;
+      } else {
+        const ids = new Set(exact.map((p) => p.id));
+        const near = list.filter((p) => !ids.has(p.id) && syn.some((t) => haystack(p).includes(t)));
+        list = exact.concat(near);
+      }
+    }
     const now = nowKST();
     if (state.sort === 'distance') {
       if (state.geo) list.sort((a, b) => haversine(state.geo, a) - haversine(state.geo, b));
