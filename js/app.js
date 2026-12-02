@@ -143,7 +143,7 @@
       if (!v || v.length < 2) return false;
       const o = toMin(v[0]), c = toMin(v[1]);
       if (c <= o) return true;
-      return c >= 23 * 60;
+      return c >= 23 * 60 + 30;
     });
   }
   /* 오늘(또는 어제 이어진 영업) 마감이 몇 분인지 — 자정 넘김은 24시 이후로 환산 */
@@ -237,8 +237,8 @@
     if (p.cat === 'medical' || p.cat === 'pharmacy') {
       if (isNight(p)) out.push('<span class="mini-tag night">야간진료</span>');
     } else if (EAT_CATS.includes(p.cat)) {
-      if (p.always) out.push('<span class="mini-tag night">24시간</span>');
-      else if (closesLate(p)) out.push('<span class="mini-tag night">심야</span>');
+      // 24시간 매장은 상태 칩이 이미 '24시간 영업 중'을 말하므로 배지를 겹치지 않는다
+      if (!p.always && closesLate(p)) out.push('<span class="mini-tag night">심야</span>');
     }
     return out.join('');
   }
@@ -587,7 +587,7 @@
     if (state.favOnly) bits.push('즐겨찾기');
     if (state.sort === 'distance' && state.geo) bits.push('가까운 순');
     const now = nowKST();
-    const late = state.openOnly ? list.filter((p) => (closeMinutesOf(p, now) || 0) > 24 * 60).length : 0;
+    const late = state.openOnly ? list.filter((p) => p.always || (closeMinutesOf(p, now) || 0) > 24 * 60).length : 0;
     return `<span><b>${list.length}</b>곳${bits.length ? ' · ' + bits.map(esc).join(' · ') : ''}${late ? ` · 🌙 새벽까지 <b>${late}</b>곳` : ''}</span>
       <span>${state.sort === 'distance' && state.geo ? '내 위치 기준' : `${now.clock} 기준`}</span>`;
   }

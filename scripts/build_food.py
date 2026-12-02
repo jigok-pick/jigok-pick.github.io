@@ -354,7 +354,7 @@ def build():
         if close_min and 23 * 60 + 30 <= close_min < 25 * 60 and "심야영업" not in tags and "야식" not in tags:
             tags.append("심야영업")
         area = area_of(addr, display)
-        if area not in tags and area not in ("서산 시내",):
+        if area not in tags and area not in ("서산 시내", "성연·테크노"):
             tags.append(area)
 
         out.append({
