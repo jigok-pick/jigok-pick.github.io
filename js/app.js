@@ -301,7 +301,7 @@
       else if (!v.length) txt = '휴무';
       else {
         const overnight = v[1] <= v[0];
-        txt = `${v[0]} – ${v[1]}${overnight ? ' <span style="color:#9B9486">(다음 날)</span>' : ''}` + (v[2] ? ` <span style="color:#9B9486">(휴게 ${v[2]}–${v[3]})</span>` : '');
+        txt = `${v[0]} – ${v[1]}${overnight ? ' <span style="color:#8698AA">(다음 날)</span>' : ''}` + (v[2] ? ` <span style="color:#8698AA">(휴게 ${v[2]}–${v[3]})</span>` : '');
       }
       return `<tr class="${d === today ? 'today' : ''}"><th>${DAY_KR[d]}</th><td>${txt}</td></tr>`;
     }).join('');
@@ -313,7 +313,7 @@
         <div>
           <span class="sheet-cat">${CAT_EMOJI[p.cat] || '📍'} ${esc(CAT[p.cat] ? CAT[p.cat].label : '장소')}</span>
           <h2 id="sheetTitle">${esc(p.name)}</h2>
-          <div class="sheet-sub">${esc(p.sub || '')} · ${esc(REGION[p.region] || '')}${p.rating ? ` · <b>★ ${p.rating}</b>${p.ratingCount ? ` <span style="color:#9B9486">(${p.ratingCount}명)</span>` : ''}` : ''}</div>
+          <div class="sheet-sub">${esc(p.sub || '')} · ${esc(REGION[p.region] || '')}${p.rating ? ` · <b>★ ${p.rating}</b>${p.ratingCount ? ` <span style="color:#8698AA">(${p.ratingCount}명)</span>` : ''}` : ''}</div>
         </div>
         <button class="sheet-close" type="button" data-action="close-sheet" aria-label="닫기">✕</button>
       </div>
@@ -534,7 +534,7 @@
     return `
     <section class="section" style="margin-top:14px" aria-labelledby="lifeTitle">
       <div class="section-head">
-        <div class="titles"><span class="eyebrow">SEO-SAN LIFE</span><h2 id="lifeTitle">서산 생활정보 <span style="color:#8B948D;font-weight:750;font-size:15px">${DATA.places.length}곳</span></h2>
+        <div class="titles"><span class="eyebrow">SEO-SAN LIFE</span><h2 id="lifeTitle">서산 생활정보 <span style="color:#7C8F9F;font-weight:750;font-size:15px">${DATA.places.length}곳</span></h2>
         <span class="sub">식당·맛집 ${cnt('food')} · 카페 ${cnt('cafe')} · 술집·야식 ${cnt('bar')} · 병의원·약국 ${cnt('medical') + cnt('pharmacy')} · 마트 ${cnt('mart')} · 아이랑 ${cnt('kids')} · 나들이 ${cnt('nature')}</span></div>
       </div>
       <div class="open-banner ${onlyOpen ? 'on' : ''}">
@@ -650,7 +650,7 @@
 
       <p class="disclosure" style="margin-top:14px"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>${esc(DATA.deals.priceNote)}</p>
 
-      <a class="archive-item" href="https://blog.naver.com/wns9022" target="_blank" rel="noopener" style="margin-top:14px;background:#EAF2EC;border-color:#D6E6DB">
+      <a class="archive-item" href="https://blog.naver.com/wns9022" target="_blank" rel="noopener" style="margin-top:14px;background:#EAF1F8;border-color:#D3E0EE">
         <div class="a-main"><strong>통키의 데일리 브리핑 블로그</strong><small>매일 아침 쿠팡최저가와 서산 소식을 글로 정리해요</small></div>
         <div class="a-price"><b>바로가기 ↗</b></div>
       </a>
@@ -699,7 +699,7 @@
         .filter((d) => d.date === DATA.deals.updated)
         .sort((a, b) => b.discount - a.discount)[0];
       slot.innerHTML = `<button class="ribbon" type="button" data-action="go" data-tab="deals" aria-label="오늘의 쿠팡 특가 보기">
-        <span class="ribbon-flame" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12.2 2.5c.4 3-1.2 4.4-2.6 5.9C8.1 9.9 7 11.6 7 14a5.2 5.2 0 0010.4 0c0-2.2-1-3.8-2.2-5.2-.5 1.1-1.1 1.7-1.9 2.1.4-3.2-.2-6-.9-7.4-.3-.7-.5-1-.2-1z" fill="#FFC978" stroke="none"/></svg></span>
+        <span class="ribbon-flame" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12.2 2.5c.4 3-1.2 4.4-2.6 5.9C8.1 9.9 7 11.6 7 14a5.2 5.2 0 0010.4 0c0-2.2-1-3.8-2.2-5.2-.5 1.1-1.1 1.7-1.9 2.1.4-3.2-.2-6-.9-7.4-.3-.7-.5-1-.2-1z" fill="#FFC08A" stroke="none"/></svg></span>
         <span class="ribbon-copy">
           <small>오늘의 쿠팡 특가</small>
           <strong>${esc(top.name)} <em>${won(top.price)}</em></strong>
