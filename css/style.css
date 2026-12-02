@@ -621,8 +621,8 @@ body[data-tab="home"] .tab[data-tab="deals"] .dot{display:block}
   :root{--pad:16px}
   .brand-text small{display:none}
   .ghost-btn{padding:0 11px;font-size:12px}
-  .hero{min-height:464px;border-radius:24px}
-  .hero-media img{object-position:72% 55%}
+  .hero{min-height:500px;border-radius:24px}
+  .hero-media img{object-position:50% 22%}
   .hero-inner{padding:24px 20px 24px}
   .hero p{font-size:13.5px}
   .live-strip{margin:-26px 8px 0;gap:7px}
