@@ -44,16 +44,16 @@ def run(pw):
     pc["open_now_badge"] = page.locator('button:has-text("지금 영업")').first.inner_text().replace("\n", " ")
     # tab navigation
     for label, sel in (("특가", "#/deals"), ("소식", "#/news"), ("생활정보", "#/life")):
-        page.click(f'nav[aria-label="주요 메뉴"] a:has-text("{label}")')
+        page.click(f'a.htab:has-text("{label}")')
         page.wait_for_timeout(500)
         pc[f"tab_{label}"] = {"hash": page.evaluate("location.hash"), "cards": page.locator("article").count()}
-    page.click('nav[aria-label="주요 메뉴"] a:has-text("홈")')
+    page.click('a.htab:has-text("홈")')
     page.wait_for_timeout(800)
     page.screenshot(path=f"{OUT}/seosan-site-pc.png")
     pc["screenshot"] = f"{OUT}/seosan-site-pc.png"
 
     # search check
-    page.click('nav[aria-label="주요 메뉴"] a:has-text("생활정보")')
+    page.click('a.htab:has-text("생활정보")')
     page.wait_for_timeout(400)
     page.fill('input[type="search"], input[aria-label*="검색"]', "소아")
     page.wait_for_timeout(500)
