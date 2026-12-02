@@ -397,8 +397,8 @@
     <section class="hero" aria-labelledby="heroTitle">
       <div class="hero-media">
         <picture>
-          <source srcset="assets/hero.jpg?v=20261202-5" type="image/jpeg">
-          <img src="assets/hero.jpg?v=20261202-5" alt="해뜨는 서산 바다와 녹색 산책로를 가족이 걷는 수채화 일러스트" fetchpriority="high" width="1600" height="697">
+          <source srcset="assets/hero.jpg?v=20261202-6" type="image/jpeg">
+          <img src="assets/hero.jpg?v=20261202-6" alt="해뜨는 서산 바다와 녹색 산책로를 가족이 걷는 수채화 일러스트" fetchpriority="high" width="1600" height="697">
         </picture>
       </div>
       <div class="hero-inner">
