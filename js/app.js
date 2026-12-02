@@ -579,7 +579,7 @@
     view.classList.add('enter');
     document.body.dataset.tab = state.tab;
 
-    $$('.tab').forEach((a) => {
+    $$('.tab, .htab').forEach((a) => {
       if (a.dataset.tab === state.tab) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
