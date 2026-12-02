@@ -503,6 +503,7 @@ button.live-stat:hover{transform:translateY(-2px)}
 .sortsel select{
   border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 8px;
   font:inherit;font-size:11.5px;font-weight:700;color:var(--ink-soft);
+  min-width:104px;flex:0 0 auto;
 }
 .result-line{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 2px 8px;font-size:12px;color:var(--muted);font-weight:650}
 .result-line b{color:var(--ink);font-weight:850}
@@ -760,6 +761,10 @@ body[data-tab="home"] .tab[data-tab="deals"] .dot{display:block}
 .quick.eat:nth-child(3) .qi{background:#F3EAF6}
 
 @media (max-width:520px){
+  .filter-row{gap:5px}
+  .fchip{font-size:11px;padding:6px 9px}
+  .sortsel{margin-left:0;width:100%;justify-content:flex-end;margin-top:2px}
+  .sortsel select{min-width:120px}
   .open-cats{margin:12px 12px 0}
   .open-cats>button{font-size:12px;padding:8px 11px}
   .ot-text strong{font-size:13.5px}
