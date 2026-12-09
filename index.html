@@ -1247,6 +1247,82 @@ const MENUS = {
     }
   }
 };
+
+// 상단 메인 탭 전환
+document.querySelectorAll('.nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('view-' + btn.dataset.view).classList.add('active');
+  });
+});
+
+// 1. 통근버스 로직
+let busState = { cat: 'all', dir: 'all', q: '' };
+const qEl = document.getElementById('q');
+const clearBtn = document.getElementById('clearQ');
+const listEl = document.getElementById('list');
+const countEl = document.getElementById('countInfo');
+function isFav(id) { try { return localStorage.getItem('fav_' + id) === '1'; } catch { return false; } }
+function toggleFav(id) {
+  try { isFav(id) ? localStorage.removeItem('fav_' + id) : localStorage.setItem('fav_' + id, '1'); } catch {}
+  renderBus();
+}
+function renderBus() {
+  const query = busState.q.trim().toLowerCase();
+  clearBtn.classList.toggle('show', query.length > 0);
+  document.querySelectorAll('.fav-chip').forEach(c => c.classList.toggle('active', query && c.dataset.q.toLowerCase() === query));
+  const filtered = ROUTES.filter(r => {
+    if (busState.cat === 'fav' && !isFav(r.id)) return false;
+    if (busState.cat !== 'all' && busState.cat !== 'fav' && r.cat !== busState.cat) return false;
+    if (busState.dir !== 'all' && r.dir !== busState.dir) return false;
+    if (query) {
+      const hitStop = r.stops.some(s => s[0].toLowerCase().includes(query));
+      const hitMeta = (r.label + ' ' + r.car).toLowerCase().includes(query);
+      if (!hitStop && !hitMeta) return false;
+    }
+    return true;
+  });
+  countEl.textContent = filtered.length + '개 노선';
+  if (!filtered.length) {
+    listEl.innerHTML = '<div class="empty-state">조건에 맞는 노선이 없어요. 다른 정류장 이름이나 조를 눌러보세요.</div>';
+    return;
+  }
+  listEl.innerHTML = filtered.map(r => {
+    const fav = isFav(r.id);
+    const dirCls = r.dir === '출근' ? 'go' : 'home';
+    const stopsHtml = r.stops.map((s, idx) => {
+      const hit = query && s[0].toLowerCase().includes(query);
+      const timeHtml = s[1] ? `<span class="stop-time mono">${s[1]}</span>` : '';
+      const arrow = idx < r.stops.length - 1 ? '<span class="arrow">→</span>' : '';
+      return `<div class="stop${hit ? ' hit' : ''}"><span class="stop-name">${s[0]}</span>${timeHtml}</div>${arrow}`;
+    }).join('');
+    return `<article class="route-card"><div class="route-head"><div class="route-badges"><span class="badge group">${r.label}</span><span class="badge car">${r.car}</span><span class="badge ${dirCls} mono">${r.dir} ${r.time}</span></div><button class="star-btn${fav ? ' on' : ''}" data-id="${r.id}">${fav ? '★' : '☆'}</button></div><div class="stops">${stopsHtml}</div></article>`;
+  }).join('');
+  listEl.querySelectorAll('.star-btn').forEach(btn => btn.addEventListener('click', () => toggleFav(btn.dataset.id)));
+}
+document.getElementById('catStrip').addEventListener('click', e => {
+  const btn = e.target.closest('.pill'); if (!btn) return;
+  document.querySelectorAll('#catStrip .pill').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active'); busState.cat = btn.dataset.cat; renderBus();
+});
+document.getElementById('dirStrip').addEventListener('click', e => {
+  const btn = e.target.closest('.dir-pill'); if (!btn) return;
+  document.querySelectorAll('#dirStrip .dir-pill').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active'); busState.dir = btn.dataset.dir; renderBus();
+});
+document.getElementById('quickFavs').addEventListener('click', e => {
+  const chip = e.target.closest('.fav-chip'); if (!chip) return;
+  const val = chip.dataset.q;
+  qEl.value = (busState.q.trim().toLowerCase() === val.toLowerCase()) ? '' : val;
+  busState.q = qEl.value; renderBus();
+});
+qEl.addEventListener('input', () => { busState.q = qEl.value; renderBus(); });
+clearBtn.addEventListener('click', () => { qEl.value = ''; busState.q = ''; renderBus(); qEl.focus(); });
+renderBus();
+
+// 2. 식단표 비교 로직
 const dateKeys = Object.keys(MENUS);
 const now = new Date();
 const todayStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
