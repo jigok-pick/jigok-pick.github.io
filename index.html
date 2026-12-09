@@ -306,9 +306,16 @@
   }
   .corner-items {
     font-size: 12.5px;
-    color: var(--text);
-    line-height: 1.4;
+    color: var(--text-muted);
+    line-height: 1.45;
     word-break: keep-all;
+  }
+  .corner-main {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 2px;
   }
   .corner-items.off {
     color: var(--text-muted);
@@ -739,7 +746,15 @@ dateStrip.innerHTML = dateKeys.map(k => {
 
 function renderCorners(arr) {
   if (!arr || !arr.length) return '<div class="corner-items off">메뉴 없음</div>';
-  return arr.map(([name, items]) => `<div class="corner"><div class="corner-name">${name}</div><div class="corner-items${items.includes('미운영') ? ' off' : ''}">${items}</div></div>`).join('');
+  return arr.map(([name, items]) => {
+    if (items.includes('미운영')) {
+      return `<div class="corner"><div class="corner-name">${name}</div><div class="corner-items off">${items}</div></div>`;
+    }
+    const parts = items.split(/,\s*/);
+    const main = parts[0] || '';
+    const sub = parts.slice(1).join(', ');
+    return `<div class="corner"><div class="corner-name">${name}</div><div class="corner-items"><span class="corner-main">${main}</span>${sub ? `<span>${sub}</span>` : ''}</div></div>`;
+  }).join('');
 }
 
 const VOTE_NS = 'transys-jigok-2026-v1';
