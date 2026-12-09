@@ -294,7 +294,38 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px;
+    margin-bottom: 6px;
+  }
+  .code-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
     margin-bottom: 12px;
+  }
+  .code-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .code-chip {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .code-chip.copied {
+    background: var(--go-soft);
+    color: var(--go);
+    border-color: var(--go);
   }
   .reserve-btn {
     display: flex;
@@ -806,6 +837,17 @@
         <img class="app-ico" src="assets/welstory.png" alt="3공장 앱">
         <span>3공장 간편식 예약</span>
       </a>
+    </div>
+    <div class="code-bar">
+      <div class="code-group">
+        <span>식당코드</span>
+        <button type="button" class="code-chip mono" data-code="110305" data-label="1공장">1공장 110305</button>
+        <button type="button" class="code-chip mono" data-code="117747" data-label="4공장">4공장 117747</button>
+      </div>
+      <div class="code-group">
+        <span>식당코드</span>
+        <button type="button" class="code-chip mono" data-code="110306" data-label="3공장">3공장 110306</button>
+      </div>
     </div>
 
     <div class="controls">
@@ -2096,6 +2138,23 @@ function renderDeals() {
   modalOk.addEventListener('click', () => modal.classList.remove('open'));
   modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
 })();
+
+document.querySelectorAll('.code-chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const code = btn.dataset.code;
+    const label = btn.dataset.label;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).catch(() => {});
+    }
+    btn.classList.add('copied');
+    btn.textContent = `${label} 복사됨 ✓`;
+    clearTimeout(btn._t);
+    btn._t = setTimeout(() => {
+      btn.classList.remove('copied');
+      btn.textContent = `${label} ${code}`;
+    }, 1500);
+  });
+});
 </script>
 <div id="a2hsModal" class="a2hs-modal" role="dialog" aria-modal="true">
   <div class="a2hs-sheet">
