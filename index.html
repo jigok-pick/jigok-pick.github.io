@@ -304,20 +304,27 @@
   }
   .code-group {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 4px;
+    font-size: 10.5px;
+    color: var(--text-muted);
+  }
+  .code-chips {
+    display: flex;
+    flex-wrap: nowrap;
     align-items: center;
     justify-content: center;
     gap: 4px;
-    font-size: 11px;
-    color: var(--text-muted);
   }
   .code-chip {
     border: 1px solid var(--border);
     background: var(--card);
     color: var(--text);
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
-    padding: 2px 7px;
+    padding: 3px 6px;
     border-radius: 999px;
     cursor: pointer;
     white-space: nowrap;
@@ -841,12 +848,16 @@
     <div class="code-bar">
       <div class="code-group">
         <span>식당코드</span>
-        <button type="button" class="code-chip mono" data-code="110305" data-label="1공장">1공장 110305</button>
-        <button type="button" class="code-chip mono" data-code="117747" data-label="4공장">4공장 117747</button>
+        <div class="code-chips">
+          <button type="button" class="code-chip mono" data-code="110305" data-label="1공장">1공장 110305</button>
+          <button type="button" class="code-chip mono" data-code="117747" data-label="4공장">4공장 117747</button>
+        </div>
       </div>
       <div class="code-group">
         <span>식당코드</span>
-        <button type="button" class="code-chip mono" data-code="110306" data-label="3공장">3공장 110306</button>
+        <div class="code-chips">
+          <button type="button" class="code-chip mono" data-code="110306" data-label="3공장">3공장 110306</button>
+        </div>
       </div>
     </div>
 
