@@ -1261,7 +1261,7 @@ dateStrip.innerHTML = dateKeys.map(k => {
 }).join('');
 
 function estimateKcal(name, items) {
-  if (!items || items.includes('미운영')) return null;
+  if (!items || items.includes('미운영') || /^(PLUS|추가찬|후식|안내|운영)$/.test(name)) return null;
   const s = items;
   let kcal = 0;
   const isTakeout = /Take Out/i.test(name);
