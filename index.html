@@ -69,8 +69,8 @@
   }
   .top-nav {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
     background: var(--card);
     border: 1px solid var(--border);
     padding: 6px;
@@ -520,8 +520,8 @@
 </head>
 <body>
   <div class="top-nav">
-    <button class="nav-btn active" data-view="menu">🍱 오늘 식단 (1·4 vs 3)</button>
-    <button class="nav-btn" data-view="bus">🚌 통근버스 노선</button>
+    <button class="nav-btn active" data-view="menu">🍱 오늘 식단</button>
+    <button class="nav-btn" data-view="bus">🚌 통근버스</button>
     <button class="nav-btn" data-view="deals">🛒 오늘 핫딜</button>
   </div>
 
@@ -1665,7 +1665,8 @@ const CAT_LABELS = {
   appliance: '가전·디지털',
   beauty: '뷰티·케어',
   fashion: '패션·잡화',
-  health: '건강·영양'
+  health: '건강·영양',
+  baby: '육아·유아'
 };
 
 function renderDealCard(item) {
