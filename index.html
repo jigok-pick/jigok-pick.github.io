@@ -272,8 +272,44 @@
     font-weight: 800;
     padding: 4px 8px;
     border-radius: 8px;
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     white-space: nowrap;
+  }
+  .app-ico {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+  .reserve-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .reserve-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 10px 8px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 800;
+    box-shadow: var(--shadow);
+    white-space: nowrap;
+  }
+  .reserve-btn .app-ico {
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
   }
   .thumb-btn {
     border: 1px solid var(--border);
@@ -397,6 +433,17 @@
         <span class="ver-badge">1·4공장 vs 3공장</span>
       </div>
       <div class="strip" id="dateStrip"></div>
+    </div>
+
+    <div class="reserve-bar">
+      <a id="res14" class="reserve-btn" href="https://play.google.com/store/apps/details?id=com.ehyundai.greenfood" target="_blank" rel="noopener">
+        <img class="app-ico" src="assets/hcafeteria.png" alt="1·4공장 앱">
+        <span>1·4공장 간편식 예약</span>
+      </a>
+      <a id="res3" class="reserve-btn" href="https://play.google.com/store/apps/details?id=com.welstory.welplus" target="_blank" rel="noopener">
+        <img class="app-ico" src="assets/welstory.png" alt="3공장 앱">
+        <span>3공장 간편식 예약</span>
+      </a>
     </div>
 
     <div class="controls">
@@ -835,14 +882,14 @@ function renderMenu(doSync = true) {
       <div class="compare-grid">
         <div class="plant-col">
           <div class="plant-head-row">
-            <span class="plant-head p14">🌿 1·4공장</span>
+            <span class="plant-head p14"><img class="app-ico" src="assets/hcafeteria.png" alt="">1·4공장</span>
             <button class="thumb-btn${p14On ? ' picked' : ''}" data-vkey="${k14}">👍 <span class="mono">${v14}</span></button>
           </div>
           ${renderCorners(day.p14[s.key])}
         </div>
         <div class="plant-col">
           <div class="plant-head-row">
-            <span class="plant-head p3">🔷 3공장</span>
+            <span class="plant-head p3"><img class="app-ico" src="assets/welstory.png" alt="">3공장</span>
             <button class="thumb-btn${p3On ? ' picked' : ''}" data-vkey="${k3}">👍 <span class="mono">${v3}</span></button>
           </div>
           ${renderCorners(day.p3[s.key])}
@@ -867,6 +914,24 @@ document.getElementById('mealStrip').addEventListener('click', e => {
   document.querySelectorAll('#mealStrip .pill').forEach(b => b.classList.remove('active'));
   btn.classList.add('active'); menuState.meal = btn.dataset.meal; renderMenu();
 });
+
+// OS별 간편식 예약 앱 링크 설정
+(function() {
+  const ua = navigator.userAgent || '';
+  const isAndroid = /Android/i.test(ua);
+  const isIOS = /iPhone|iPad|iPod/i.test(ua);
+  const r14 = document.getElementById('res14');
+  const r3 = document.getElementById('res3');
+  if (isAndroid) {
+    r14.href = 'intent:#Intent;package=com.ehyundai.greenfood;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.ehyundai.greenfood;end';
+    r3.href = 'intent:#Intent;package=com.welstory.welplus;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.welstory.welplus;end';
+    r14.removeAttribute('target');
+    r3.removeAttribute('target');
+  } else if (isIOS) {
+    r3.href = 'https://apps.apple.com/kr/app/id1604331561';
+  }
+})();
+
 renderMenu();
 </script>
 </body>
