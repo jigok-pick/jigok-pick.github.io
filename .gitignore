@@ -1,7 +1,0 @@
-.tmpserve/
-data/raw/
-__pycache__/
-.DS_Store
-*.log
-data/raw-food/
-data/geo-cache.json
