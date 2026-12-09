@@ -19,10 +19,10 @@
     --go-soft: #d1fae5;
     --home: #d97706;
     --home-soft: #fef3c7;
-    --p14: #2563eb;
-    --p14-soft: #dbeafe;
-    --p3: #059669;
-    --p3-soft: #d1fae5;
+    --p14: #059669;
+    --p14-soft: #d1fae5;
+    --p3: #2563eb;
+    --p3-soft: #dbeafe;
     --star: #eab308;
     --hl: #fef08a;
     --hl-text: #854d0e;
@@ -43,10 +43,10 @@
       --go-soft: rgba(52, 211, 153, 0.16);
       --home: #fbbf24;
       --home-soft: rgba(251, 191, 36, 0.16);
-      --p14: #60a5fa;
-      --p14-soft: rgba(96, 165, 250, 0.16);
-      --p3: #34d399;
-      --p3-soft: rgba(52, 211, 153, 0.16);
+      --p14: #34d399;
+      --p14-soft: rgba(52, 211, 153, 0.16);
+      --p3: #60a5fa;
+      --p3-soft: rgba(96, 165, 250, 0.16);
       --star: #facc15;
       --hl: rgba(250, 204, 21, 0.25);
       --hl-text: #fde047;
@@ -835,14 +835,14 @@ function renderMenu(doSync = true) {
       <div class="compare-grid">
         <div class="plant-col">
           <div class="plant-head-row">
-            <span class="plant-head p14">1·4공장</span>
+            <span class="plant-head p14">🌿 1·4공장</span>
             <button class="thumb-btn${p14On ? ' picked' : ''}" data-vkey="${k14}">👍 <span class="mono">${v14}</span></button>
           </div>
           ${renderCorners(day.p14[s.key])}
         </div>
         <div class="plant-col">
           <div class="plant-head-row">
-            <span class="plant-head p3">3공장</span>
+            <span class="plant-head p3">🔷 3공장</span>
             <button class="thumb-btn${p3On ? ' picked' : ''}" data-vkey="${k3}">👍 <span class="mono">${v3}</span></button>
           </div>
           ${renderCorners(day.p3[s.key])}
