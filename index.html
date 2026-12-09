@@ -2050,6 +2050,9 @@ function renderDeals() {
     const res = await fetch('https://cheongju-pick.github.io/data/deals.json?t=' + Date.now());
     if (!res.ok) throw new Error('fetch failed');
     dealsData = await res.json();
+    if (Array.isArray(dealsData.items)) {
+      dealsData.items.sort((a, b) => (Number(b.discount) || 0) - (Number(a.discount) || 0));
+    }
     if (dealsData.updatedLabel) {
       document.getElementById('dealsUpdated').textContent = dealsData.updatedLabel;
     }
