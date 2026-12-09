@@ -341,11 +341,27 @@
     margin-bottom: 7px;
   }
   .corner:last-child { margin-bottom: 0; }
+  .corner-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
   .corner-name {
     font-size: 11px;
     font-weight: 800;
     color: var(--brand-text);
-    margin-bottom: 4px;
+  }
+  .corner-kcal {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    background: var(--card-sub);
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    border-radius: 999px;
+    white-space: nowrap;
   }
   .corner-main {
     display: block;
@@ -805,16 +821,51 @@ dateStrip.innerHTML = dateKeys.map(k => {
   return `<button class="date-chip${k === menuState.date ? ' active' : ''}" data-date="${k}"><span>${MENUS[k].label}</span>${isToday ? '<span class="today-tag">오늘</span>' : ''}</button>`;
 }).join('');
 
+function estimateKcal(name, items) {
+  if (!items || items.includes('미운영')) return null;
+  const s = items;
+  let kcal = 0;
+  const isTakeout = /Take Out/i.test(name);
+  const isHealthy = /건강도시락|샐러드/.test(name) && !/비빔밥/.test(s);
+  if (isTakeout) {
+    kcal = 380;
+    if (/파니니|샌드위치|버거|모닝빵|또띠아/.test(s)) kcal += 90;
+    if (/샐러드|과일|요거트/.test(s) && !/버거|파니니/.test(s)) kcal -= 40;
+    if (/우유|두유|라떼|에이드|주스/.test(s)) kcal += 60;
+  } else if (isHealthy) {
+    kcal = 490;
+    if (/오징어|닭가슴살|두부|연어|훈제/.test(s)) kcal += 50;
+    if (/돈까스|치킨|튀김|불고기|제육/.test(s)) kcal += 120;
+  } else {
+    kcal = 520;
+    if (/라면/.test(s)) kcal = 560;
+    else if (/우동|국수|소바|파스타|스파게티|차오멘|짬뽕|짜장/.test(s)) kcal = 590;
+    else if (/죽/.test(s)) kcal = 380;
+    else if (/국밥|설렁탕|곰탕|해장국|육개장|순대국|갈비탕|부대찌개|감자탕/.test(s)) kcal = 640;
+    else if (/카레|하이라이스|덮밥|비빔밥|볶음밥|오므라이스|김밥|유부초밥/.test(s)) kcal = 660;
+
+    if (/돈까스|카츠|치킨까스|생선가스|탕수육|깐풍|유린기|치킨|가라아게|강정|고로케|튀김/.test(s)) kcal += 230;
+    if (/제육|삼겹|돈육|보쌈|수육|불고기|갈비|함박|스테이크|소시지|베이컨|떡갈비|닭갈비|오리/.test(s)) kcal += 180;
+    if (/떡볶이|만두|핫바|어묵|잡채|부침|전/.test(s)) kcal += 90;
+    if (/계란|달걀|두부|어묵볶음|생선|고등어|삼치|갈치|꽁치/.test(s)) kcal += 70;
+    if (/샤브|맑은국|된장국|미역국|콩나물국|무국/.test(s)) kcal += 20;
+  }
+  const rounded = Math.round(kcal / 10) * 10;
+  return Math.max(320, Math.min(1150, rounded));
+}
+
 function renderCorners(arr) {
   if (!arr || !arr.length) return '<div class="corner"><div class="corner-items off">메뉴 없음</div></div>';
   return arr.map(([name, items]) => {
     if (items.includes('미운영')) {
-      return `<div class="corner"><div class="corner-name">${name}</div><div class="corner-items off">${items}</div></div>`;
+      return `<div class="corner"><div class="corner-head"><div class="corner-name">${name}</div></div><div class="corner-items off">${items}</div></div>`;
     }
+    const kcal = estimateKcal(name, items);
+    const kcalBadge = kcal ? `<span class="corner-kcal">약 ${kcal} kcal</span>` : '';
     const parts = items.split(/,\s*|\s+\/\s+/).filter(Boolean);
     const main = parts[0] || '';
     const subs = parts.slice(1).map(s => `<li>${s}</li>`).join('');
-    return `<div class="corner"><div class="corner-name">${name}</div><span class="corner-main">${main}</span>${subs ? `<ul class="corner-sub">${subs}</ul>` : ''}</div>`;
+    return `<div class="corner"><div class="corner-head"><div class="corner-name">${name}</div>${kcalBadge}</div><span class="corner-main">${main}</span>${subs ? `<ul class="corner-sub">${subs}</ul>` : ''}</div>`;
   }).join('');
 }
 
