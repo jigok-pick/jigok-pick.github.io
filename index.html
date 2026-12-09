@@ -387,12 +387,142 @@
     color: var(--text-muted);
     font-style: italic;
   }
+  /* 쿠팡 파트너스 핫딜 */
+  .deal-notice {
+    background: var(--card-sub);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    line-height: 1.45;
+    margin-bottom: 12px;
+  }
+  .deal-notice strong { color: var(--text); }
+  .deals-teaser {
+    margin-top: 18px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--shadow);
+  }
+  .teaser-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .teaser-head h2 {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .teaser-more {
+    border: 1px solid var(--border);
+    background: var(--card-sub);
+    color: var(--brand);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .deals-grid {
+    display: grid;
+    gap: 10px;
+  }
+  .deal-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: var(--shadow);
+    transition: transform .08s, border-color .15s;
+  }
+  .deal-card:active { transform: scale(0.99); }
+  .deal-card:hover { border-color: var(--brand); }
+  .deal-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+  }
+  .deal-ico {
+    font-size: 24px;
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .deal-info { min-width: 0; flex: 1; }
+  .deal-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.35;
+    word-break: keep-all;
+    margin-bottom: 4px;
+  }
+  .deal-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 5px;
+  }
+  .deal-tag {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    background: var(--card-sub);
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    border-radius: 999px;
+  }
+  .deal-price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .deal-disc {
+    font-size: 13px;
+    font-weight: 800;
+    color: #DC2626;
+  }
+  .deal-price {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .deal-orig {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    text-decoration: line-through;
+  }
+  .deal-go {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--brand);
+    padding: 7px 11px;
+    border-radius: 9px;
+    white-space: nowrap;
+  }
 </style>
 </head>
 <body>
   <div class="top-nav">
     <button class="nav-btn active" data-view="menu">🍱 오늘 식단 (1·4 vs 3)</button>
     <button class="nav-btn" data-view="bus">🚌 통근버스 노선</button>
+    <button class="nav-btn" data-view="deals">🛒 오늘 핫딜</button>
   </div>
 
   <!-- 1. 통근버스 뷰 -->
@@ -474,6 +604,30 @@
     </div>
 
     <div id="menuBoard"></div>
+    <div id="menuDealsTeaser"></div>
+  </section>
+
+  <!-- 3. 쿠팡 핫딜 뷰 -->
+  <section id="view-deals" class="view">
+    <div class="hero">
+      <div class="hero-top">
+        <h1>🛒 오늘의 쿠팡 최저가 핫딜</h1>
+        <span class="ver-badge" id="dealsUpdated">업데이트 중</span>
+      </div>
+      <div class="deal-notice" id="dealsDisclosure" style="margin-bottom:0;">
+        <strong>안내:</strong> 이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="strip" id="dealCatStrip">
+        <button class="pill active" data-dcat="all">전체</button>
+      </div>
+    </div>
+
+    <div class="deals-grid" id="dealsList">
+      <div class="empty-state">오늘의 최저가 상품을 불러오는 중이에요...</div>
+    </div>
   </section>
 
 <script>
@@ -1500,6 +1654,95 @@ document.getElementById('mealStrip').addEventListener('click', e => {
 })();
 
 renderMenu();
+
+// 3. 쿠팡 파트너스 핫딜 연동 (실시간 deals.json 동기화)
+let dealsData = null;
+let dealCat = 'all';
+const CAT_LABELS = {
+  all: '전체',
+  living: '생활·주방',
+  food: '식품·간식',
+  appliance: '가전·디지털',
+  beauty: '뷰티·케어',
+  fashion: '패션·잡화',
+  health: '건강·영양'
+};
+
+function renderDealCard(item) {
+  const tags = (item.features || []).slice(0, 3).map(t => `<span class="deal-tag">${t}</span>`).join('');
+  const orig = item.original ? `<span class="deal-orig mono">${Number(item.original).toLocaleString()}원</span>` : '';
+  return `<a class="deal-card" href="${item.link}" target="_blank" rel="noopener noreferrer">
+    <div class="deal-left">
+      <div class="deal-ico">${item.emoji || '🛒'}</div>
+      <div class="deal-info">
+        <div class="deal-title">${item.hot ? '🔥 ' : ''}${item.name}</div>
+        ${tags ? `<div class="deal-tags">${tags}</div>` : ''}
+        <div class="deal-price-row">
+          <span class="deal-disc mono">${item.discount}%</span>
+          <span class="deal-price mono">${Number(item.price).toLocaleString()}원</span>
+          ${orig}
+        </div>
+      </div>
+    </div>
+    <span class="deal-go">최저가 보기</span>
+  </a>`;
+}
+
+function renderDeals() {
+  const list = document.getElementById('dealsList');
+  const teaser = document.getElementById('menuDealsTeaser');
+  if (!dealsData || !Array.isArray(dealsData.items) || !dealsData.items.length) {
+    list.innerHTML = '<div class="empty-state">오늘의 핫딜 정보를 불러오지 못했어요.</div>';
+    return;
+  }
+  const items = dealCat === 'all' ? dealsData.items : dealsData.items.filter(x => x.cat === dealCat);
+  list.innerHTML = items.map(renderDealCard).join('');
+
+  // 식단표 하단 TOP 3 티저
+  const top3 = dealsData.items.slice(0, 3);
+  teaser.innerHTML = `<div class="deals-teaser">
+    <div class="teaser-head">
+      <h2>🛒 오늘의 쿠팡 최저가 TOP 3</h2>
+      <button type="button" class="teaser-more" id="goDealsTab">전체 ${dealsData.items.length}개 보기 →</button>
+    </div>
+    <div class="deal-notice" style="margin-bottom:10px;">
+      ${dealsData.disclosure || '이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'}
+    </div>
+    <div class="deals-grid">${top3.map(renderDealCard).join('')}</div>
+  </div>`;
+  document.getElementById('goDealsTab').addEventListener('click', () => {
+    const btn = document.querySelector('.nav-btn[data-view="deals"]');
+    if (btn) btn.click();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
+(async function loadDeals() {
+  try {
+    const res = await fetch('https://cheongju-pick.github.io/data/deals.json?t=' + Date.now());
+    if (!res.ok) throw new Error('fetch failed');
+    dealsData = await res.json();
+    if (dealsData.updatedLabel) {
+      document.getElementById('dealsUpdated').textContent = dealsData.updatedLabel;
+    }
+    if (dealsData.disclosure) {
+      document.getElementById('dealsDisclosure').innerHTML = `<strong>안내:</strong> ${dealsData.disclosure}`;
+    }
+    const cats = ['all', ...new Set((dealsData.items || []).map(x => x.cat).filter(Boolean))];
+    const strip = document.getElementById('dealCatStrip');
+    strip.innerHTML = cats.map((c, idx) => `<button class="pill${idx === 0 ? ' active' : ''}" data-dcat="${c}">${CAT_LABELS[c] || c}</button>`).join('');
+    strip.addEventListener('click', e => {
+      const btn = e.target.closest('.pill'); if (!btn) return;
+      strip.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      dealCat = btn.dataset.dcat;
+      renderDeals();
+    });
+    renderDeals();
+  } catch (e) {
+    document.getElementById('dealsList').innerHTML = '<div class="empty-state">핫딜 목록을 불러오는 중 오류가 발생했어요. 잠시 후 새로고침해 주세요.</div>';
+  }
+})();
 </script>
 </body>
 </html>
