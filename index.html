@@ -516,24 +516,81 @@
     border-radius: 9px;
     white-space: nowrap;
   }
-  .coupang-home-btn {
+  .coupang-search-bar {
+    margin-top: 10px;
     display: flex;
     align-items: center;
-    justify-content: center;
     gap: 8px;
-    margin-top: 10px;
-    width: 100%;
-    padding: 12px 14px;
-    background: var(--brand);
-    color: #fff;
-    border-radius: 11px;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    box-shadow: 0 2px 6px rgba(15, 76, 129, 0.22);
+    background: #fff;
+    border: 2px solid #111827;
+    border-radius: 999px;
+    padding: 5px 6px 5px 14px;
+    box-shadow: 0 2px 6px rgba(17, 24, 39, 0.08);
   }
-  .coupang-home-btn:active { opacity: 0.9; }
+  .coupang-search-bar .cs-ico {
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .coupang-search-bar input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    font-family: inherit;
+  }
+  .coupang-search-bar input::placeholder {
+    color: #6B7280;
+    font-weight: 500;
+  }
+  .coupang-search-bar .cs-clear {
+    display: none;
+    border: none;
+    background: #E5E7EB;
+    color: #374151;
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    font-size: 12px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .coupang-search-bar .cs-go {
+    flex-shrink: 0;
+    text-decoration: none;
+    background: #0F4C81;
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 8px 13px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .coupang-search-bar .cs-go:active { opacity: 0.9; }
+  .deal-direct-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #EFF6FF;
+    border: 1.5px solid #93C5FD;
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    text-decoration: none;
+    color: var(--brand);
+    font-weight: 700;
+    font-size: 13.5px;
+  }
+  .deal-direct-card small {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
 </style>
 </head>
 <body>
@@ -635,10 +692,12 @@
       <div class="deal-notice" id="dealsDisclosure" style="margin-bottom:0;">
         <strong>안내:</strong> 이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
       </div>
-      <a class="coupang-home-btn" href="https://link.coupang.com/a/jlgCzcwn3Q" target="_blank" rel="noopener noreferrer">
-        <span>🔍 쿠팡에서 원하는 상품 검색·구매하기</span>
-        <span>→</span>
-      </a>
+      <div class="coupang-search-bar">
+        <span class="cs-ico">🔍</span>
+        <input id="dealSearchInput" type="search" placeholder="쿠팡에서 검색하세요!" autocomplete="off">
+        <button id="dealSearchClear" class="cs-clear" type="button" aria-label="검색어 지우기">✕</button>
+        <a id="dealCoupangGo" class="cs-go" href="https://link.coupang.com/a/jlgCzcwn3Q" target="_blank" rel="noopener noreferrer">쿠팡 열기 →</a>
+      </div>
     </div>
 
     <div class="controls">
@@ -1680,6 +1739,8 @@ renderMenu();
 // 3. 쿠팡 파트너스 핫딜 연동 (실시간 deals.json 동기화)
 let dealsData = null;
 let dealCat = 'all';
+let dealQuery = '';
+const COUPANG_HOME_LINK = 'https://link.coupang.com/a/jlgCzcwn3Q';
 const CAT_LABELS = {
   all: '전체',
   living: '생활·주방',
@@ -1690,6 +1751,13 @@ const CAT_LABELS = {
   health: '건강·영양',
   baby: '육아·유아'
 };
+
+function copyDealQuery() {
+  const q = dealQuery.trim();
+  if (q && navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(q).catch(() => {});
+  }
+}
 
 function renderDealCard(item) {
   const tags = (item.features || []).slice(0, 3).map(t => `<span class="deal-tag">${t}</span>`).join('');
@@ -1718,8 +1786,31 @@ function renderDeals() {
     list.innerHTML = '<div class="empty-state">오늘의 핫딜 정보를 불러오지 못했어요.</div>';
     return;
   }
-  const items = dealCat === 'all' ? dealsData.items : dealsData.items.filter(x => x.cat === dealCat);
-  list.innerHTML = items.map(renderDealCard).join('');
+  const q = dealQuery.trim().toLowerCase();
+  let items = dealCat === 'all' ? dealsData.items : dealsData.items.filter(x => x.cat === dealCat);
+  if (q) {
+    items = items.filter(x => {
+      const hay = (x.name + ' ' + (x.features || []).join(' ')).toLowerCase();
+      return hay.includes(q);
+    });
+  }
+
+  let html = '';
+  if (q) {
+    html += `<a class="deal-direct-card" href="${COUPANG_HOME_LINK}" target="_blank" rel="noopener noreferrer" onclick="copyDealQuery()">
+      <div>
+        <span>🔍 ‘${dealQuery.trim()}’ 쿠팡에서 직접 찾기</span>
+        <small>누르면 검색어가 복사되고 쿠팡이 열려요 (붙여넣기만 하세요!)</small>
+      </div>
+      <span class="deal-go">쿠팡 열기</span>
+    </a>`;
+  }
+  if (items.length) {
+    html += items.map(renderDealCard).join('');
+  } else if (q) {
+    html += '<div class="empty-state">오늘 핫딜 목록엔 없는 상품이에요. 위 버튼을 눌러 쿠팡에서 바로 찾아보세요!</div>';
+  }
+  list.innerHTML = html;
 
   // 식단표 하단 TOP 3 티저
   const top3 = dealsData.items.slice(0, 3);
@@ -1739,6 +1830,36 @@ function renderDeals() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 }
+
+(function bindDealSearch() {
+  const input = document.getElementById('dealSearchInput');
+  const clearBtn = document.getElementById('dealSearchClear');
+  const goBtn = document.getElementById('dealCoupangGo');
+  input.addEventListener('input', () => {
+    dealQuery = input.value;
+    clearBtn.style.display = dealQuery.trim() ? 'block' : 'none';
+    renderDeals();
+  });
+  clearBtn.addEventListener('click', () => {
+    input.value = '';
+    dealQuery = '';
+    clearBtn.style.display = 'none';
+    renderDeals();
+    input.focus();
+  });
+  goBtn.addEventListener('click', copyDealQuery);
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      copyDealQuery();
+      const q = dealQuery.trim().toLowerCase();
+      const hasMatch = dealsData && (dealsData.items || []).some(x => (x.name + ' ' + (x.features || []).join(' ')).toLowerCase().includes(q));
+      if (!hasMatch && q) {
+        window.open(COUPANG_HOME_LINK, '_blank', 'noopener,noreferrer');
+      }
+    }
+  });
+})();
 
 (async function loadDeals() {
   try {
