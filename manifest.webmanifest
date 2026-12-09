@@ -1,0 +1,18 @@
+{
+  "name": "지곡픽 · 통근버스 & 식단표",
+  "short_name": "지곡픽",
+  "description": "현대트랜시스 지곡 1·4공장, 3공장 식단 비교 및 통근버스 노선표",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6f9",
+  "theme_color": "#0f4c81",
+  "icons": [
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

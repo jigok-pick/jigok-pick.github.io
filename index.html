@@ -3,6 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f4c81">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="지곡픽">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-512.png">
 <title>지곡 통근버스 · 식단표</title>
 <style>
   :root {
@@ -591,6 +597,89 @@
     color: var(--text-muted);
     margin-top: 2px;
   }
+  .a2hs-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 8px 10px 8px 12px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+  .a2hs-bar.hidden { display: none; }
+  .a2hs-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: left;
+    padding: 2px 0;
+  }
+  .a2hs-btn .a2hs-tag {
+    margin-left: auto;
+    background: var(--brand);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .a2hs-close {
+    border: none;
+    background: var(--card-sub);
+    color: var(--text-muted);
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    font-size: 12px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .a2hs-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.52);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 16px;
+    z-index: 9999;
+  }
+  .a2hs-modal.open { display: flex; }
+  .a2hs-sheet {
+    width: 100%;
+    max-width: 440px;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  }
+  .a2hs-sheet h3 { font-size: 16px; font-weight: 800; margin-bottom: 8px; }
+  .a2hs-sheet p { font-size: 13.5px; color: var(--text-muted); line-height: 1.55; margin-bottom: 14px; }
+  .a2hs-sheet strong { color: var(--text); }
+  .a2hs-ok {
+    width: 100%;
+    border: none;
+    background: var(--brand);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 11px;
+    border-radius: 12px;
+    cursor: pointer;
+  }
 </style>
 </head>
 <body>
@@ -598,6 +687,14 @@
     <button class="nav-btn active" data-view="menu">🍱 오늘 식단</button>
     <button class="nav-btn" data-view="bus">🚌 통근버스</button>
     <button class="nav-btn" data-view="deals">🛒 오늘 핫딜</button>
+  </div>
+  <div id="a2hsBar" class="a2hs-bar">
+    <button id="a2hsBtn" class="a2hs-btn" type="button">
+      <span>📲</span>
+      <span>홈 화면에 바로가기 추가</span>
+      <span class="a2hs-tag">앱처럼 쓰기</span>
+    </button>
+    <button id="a2hsClose" class="a2hs-close" type="button" aria-label="닫기">✕</button>
   </div>
 
   <!-- 1. 통근버스 뷰 -->
@@ -1887,6 +1984,70 @@ function renderDeals() {
     document.getElementById('dealsList').innerHTML = '<div class="empty-state">핫딜 목록을 불러오는 중 오류가 발생했어요. 잠시 후 새로고침해 주세요.</div>';
   }
 })();
+
+(function initA2HS() {
+  const bar = document.getElementById('a2hsBar');
+  const btn = document.getElementById('a2hsBtn');
+  const closeBtn = document.getElementById('a2hsClose');
+  const modal = document.getElementById('a2hsModal');
+  const modalDesc = document.getElementById('a2hsDesc');
+  const modalOk = document.getElementById('a2hsOk');
+
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (isStandalone || localStorage.getItem('jigok_a2hs_hide') === '1') {
+    bar.classList.add('hidden');
+  }
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+
+  let deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+  window.addEventListener('appinstalled', () => {
+    bar.classList.add('hidden');
+    deferredPrompt = null;
+  });
+
+  closeBtn.addEventListener('click', () => {
+    bar.classList.add('hidden');
+    localStorage.setItem('jigok_a2hs_hide', '1');
+  });
+
+  btn.addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') bar.classList.add('hidden');
+      deferredPrompt = null;
+      return;
+    }
+    const ua = navigator.userAgent;
+    const isIOS = /iPhone|iPad|iPod/i.test(ua);
+    const isKakao = /KAKAOTALK/i.test(ua);
+    if (isKakao) {
+      modalDesc.innerHTML = '카카오톡 안에서는 바로 추가가 안 될 수 있어요.<br>오른쪽 아래 <strong>⋮</strong> → <strong>다른 브라우저로 열기</strong>를 누른 뒤,<br>브라우저 메뉴에서 <strong>홈 화면에 추가</strong>를 선택해 주세요!';
+    } else if (isIOS) {
+      modalDesc.innerHTML = '사파리 하단의 <strong>공유 버튼 (□↑)</strong>을 누른 뒤,<br>아래로 내려 <strong>홈 화면에 추가</strong>를 눌러 주세요!';
+    } else {
+      modalDesc.innerHTML = '크롬/삼성 인터넷 오른쪽 위 <strong>⋮ (또는 ☰)</strong> 메뉴에서<br><strong>홈 화면에 추가</strong>(또는 <strong>앱 설치</strong>)를 눌러 주세요!';
+    }
+    modal.classList.add('open');
+  });
+
+  modalOk.addEventListener('click', () => modal.classList.remove('open'));
+  modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+})();
 </script>
+<div id="a2hsModal" class="a2hs-modal" role="dialog" aria-modal="true">
+  <div class="a2hs-sheet">
+    <h3>📲 홈 화면에 지곡픽 추가하기</h3>
+    <p id="a2hsDesc"></p>
+    <button id="a2hsOk" class="a2hs-ok" type="button">확인</button>
+  </div>
+</div>
 </body>
 </html>
