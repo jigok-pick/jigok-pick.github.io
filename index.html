@@ -680,6 +680,50 @@
     border-radius: 12px;
     cursor: pointer;
   }
+  .report-box {
+    margin-top: 18px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .report-copy { flex: 1 1 240px; }
+  .report-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--brand-text);
+    background: var(--brand-soft);
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .report-copy h2 { font-size: 15.5px; font-weight: 800; margin-bottom: 4px; }
+  .report-copy p { font-size: 12.5px; color: var(--text-muted); line-height: 1.5; }
+  .report-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: var(--brand);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 11px 16px;
+    border-radius: 12px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  @media (max-width: 520px) {
+    .report-cta { width: 100%; }
+  }
 </style>
 </head>
 <body>
@@ -806,6 +850,17 @@
     <div class="deals-grid" id="dealsList">
       <div class="empty-state">오늘의 최저가 상품을 불러오는 중이에요...</div>
     </div>
+  </section>
+
+  <section class="report-box" aria-labelledby="reportTitle">
+    <div class="report-copy">
+      <span class="report-tag">지곡픽 제보</span>
+      <h2 id="reportTitle">💬 바뀐 정보나 아이디어, 편하게 알려주세요</h2>
+      <p>달라진 식단·버스 노선이나 빠진 내용, 추가됐으면 하는 기능이 있으면 10초 만에 보낼 수 있어요. 로그인 없이 바로 접수됩니다!</p>
+    </div>
+    <a class="report-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfNDmM_WlI0324XlK3maqqz07fgFL9hdYVnmHFtOJ1870GNiQ/viewform" target="_blank" rel="noopener noreferrer">
+      ✏️ 지곡픽 정보 제보하기
+    </a>
   </section>
 
 <script>
