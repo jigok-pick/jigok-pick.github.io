@@ -2155,14 +2155,15 @@ document.querySelectorAll('.code-chip').forEach(btn => {
     }, 1500);
   });
 });
-
+</script>
+<script>
 (function () {
   try {
     if (location.search.includes('notrack') || /bot|crawl|spider|slurp|facebookexternalhit|kakaotalk-scrap/i.test(navigator.userAgent)) return;
     const ns = 'jigok-pick.github.io';
     const base = 'https://abacus.jasoncameron.dev/hit/' + ns + '/';
     const kst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
-    const ping = key => fetch(base + key, { mode: 'cors', keepalive: true }).catch(() => {});
+    const ping = key => fetch(base + key).catch(() => {});
     ping('total');
     ping('day-' + kst);
     if (localStorage.getItem('jigok_uv_date') !== kst) {
