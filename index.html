@@ -203,6 +203,49 @@
   .stop.hit .stop-name { color: var(--hl-text); }
   .stop-time { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
   .arrow { color: var(--text-muted); font-size: 11px; user-select: none; }
+  /* 정류장 → 지도 팝업 */
+  .stop { cursor: pointer; transition: transform .12s ease, border-color .12s ease; }
+  .stop:active { transform: translateY(1px); }
+  .stop:hover, .stop:focus-visible { border-color: var(--brand); }
+  .stop .stop-name { text-decoration: underline dotted rgba(100, 116, 139, .45); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .stop:hover .stop-name { text-decoration-color: var(--brand); }
+  .map-tip { display: flex; align-items: center; gap: 4px; margin-top: 8px; font-size: 11.5px; color: var(--text-muted); }
+  .map-modal {
+    position: fixed; inset: 0; background: rgba(0, 0, 0, 0.52); display: none;
+    align-items: flex-end; justify-content: center; padding: 16px; z-index: 10001;
+  }
+  .map-modal.open { display: flex; }
+  .map-sheet {
+    width: 100%; max-width: 440px; background: var(--card); color: var(--text);
+    border: 1px solid var(--border); border-radius: 20px;
+    padding: 16px 14px calc(14px + env(safe-area-inset-bottom));
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25); max-height: calc(100vh - 32px); overflow: auto;
+  }
+  .map-head { display: flex; align-items: flex-start; gap: 8px; }
+  .map-title { flex: 1; font-size: 16.5px; font-weight: 800; line-height: 1.3; word-break: keep-all; }
+  .map-x {
+    flex: 0 0 auto; width: 28px; height: 28px; border: none; border-radius: 999px;
+    background: var(--card-sub); color: var(--text-muted); font-size: 13px; font-weight: 800; cursor: pointer; line-height: 1;
+  }
+  .map-sub { margin-top: 5px; font-size: 12.5px; color: var(--text-muted); line-height: 1.45; }
+  .map-canvas { height: 240px; margin-top: 10px; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--card-sub); }
+  .map-loading { display: grid; place-items: center; height: 100%; padding: 12px; text-align: center; font-size: 12.5px; color: var(--text-muted); }
+  .map-actions { display: flex; gap: 8px; margin-top: 10px; }
+  .map-link {
+    flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 10px;
+    border-radius: 12px; font-size: 13px; font-weight: 800; text-decoration: none; border: 1px solid var(--border);
+  }
+  .map-link.kakao { background: #fee500; border-color: #fee500; color: #3c1e1e; }
+  .map-link.naver { background: #03c75a; border-color: #03c75a; color: #ffffff; }
+  .map-close { width: 100%; margin-top: 8px; padding: 12px; border: none; border-radius: 12px; background: var(--card-sub); color: var(--text); font-size: 14px; font-weight: 800; cursor: pointer; }
+  .map-pin-wrap { background: none; border: none; }
+  .map-pin-label {
+    background: var(--brand); color: #ffffff; border: none; border-radius: 8px;
+    font-size: 11.5px; font-weight: 800; padding: 3px 7px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  }
+  .map-pin-label::before { border-top-color: var(--brand); }
+  .leaflet-container { font-family: inherit; }
+  @media (prefers-color-scheme: dark) { .map-pin-label { color: #0d1117; } }
   .empty-state {
     grid-column: 1 / -1; text-align: center; padding: 34px 16px;
     background: var(--card); border: 1px dashed var(--border); border-radius: 16px;
@@ -808,6 +851,7 @@
         </div>
         <span class="count-info mono" id="countInfo"></span>
       </div>
+      <p class="map-tip"><span aria-hidden="true">📍</span> 정류장 이름을 누르면 지도에서 위치를 볼 수 있어요</p>
     </div>
 
     <div class="grid" id="list"></div>
@@ -1715,7 +1759,7 @@ function renderBus() {
       const hit = query && s[0].toLowerCase().includes(query);
       const timeHtml = s[1] ? `<span class="stop-time mono">${s[1]}</span>` : '';
       const arrow = idx < r.stops.length - 1 ? '<span class="arrow">→</span>' : '';
-      return `<div class="stop${hit ? ' hit' : ''}"><span class="stop-name">${s[0]}</span>${timeHtml}</div>${arrow}`;
+      return `<div class="stop${hit ? ' hit' : ''}" data-stop="${encodeURIComponent(s[0])}" title="지도에서 위치 보기"><span class="stop-name">${s[0]}</span>${timeHtml}</div>${arrow}`;
     }).join('');
     return `<article class="route-card"><div class="route-head"><div class="route-badges"><span class="badge group">${r.label}</span><span class="badge car">${r.car}</span><span class="badge ${dirCls} mono">${r.dir} ${r.time}</span></div><button class="star-btn${fav ? ' on' : ''}" data-id="${r.id}">${fav ? '★' : '☆'}</button></div><div class="stops">${stopsHtml}</div></article>`;
   }).join('');
@@ -2083,7 +2127,7 @@ function renderDeals() {
   }
 })();
 
-(function initA2HS() {
+function initA2HS() {
   const bar = document.getElementById('a2hsBar');
   const btn = document.getElementById('a2hsBtn');
   const closeBtn = document.getElementById('a2hsClose');
@@ -2138,7 +2182,10 @@ function renderDeals() {
 
   modalOk.addEventListener('click', () => modal.classList.remove('open'));
   modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
-})();
+}
+/* a2hs 모달(#a2hsModal)은 문서 맨 끝에 있어서 파싱이 끝난 뒤 연결한다 */
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initA2HS);
+else initA2HS();
 
 document.querySelectorAll('.code-chip').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -2193,6 +2240,218 @@ document.querySelectorAll('.code-chip').forEach(btn => {
       }
     });
   } catch (_) {}
+})();
+</script>
+<div id="mapModal" class="map-modal" role="dialog" aria-modal="true" aria-labelledby="mapTitle">
+  <div class="map-sheet">
+    <div class="map-head">
+      <h3 class="map-title" id="mapTitle">정류장</h3>
+      <button id="mapX" class="map-x" type="button" aria-label="닫기">✕</button>
+    </div>
+    <p class="map-sub" id="mapSub"></p>
+    <div class="map-canvas" id="mapCanvas"></div>
+    <div class="map-actions">
+      <a id="mapKakao" class="map-link kakao" href="#" target="_blank" rel="noopener noreferrer">카카오맵 열기</a>
+      <a id="mapNaver" class="map-link naver" href="#" target="_blank" rel="noopener noreferrer">네이버지도 열기</a>
+    </div>
+    <button id="mapClose" class="map-close" type="button">닫기</button>
+  </div>
+</div>
+<script>
+/* ───────────────────────────────────────────────
+   정류장 지도 팝업
+   STOP_COORDS[name] = [위도, 경도, 지역, 기준 지형지물]
+   좌표는 카카오맵·구글지도 등록 지점(도로명주소) 기준으로 확인한 값.
+   Ⓐ는 노선도 원문 표기 그대로 둔다.
+   ─────────────────────────────────────────────── */
+const STOP_COORDS = {
+  /* 당진 (평일 1호차 출근) */
+  '호반써밋Ⓐ': [36.88953, 126.64923, '당진 수청동', '호반써밋시그니처1아파트 (수청3로 20)'],
+  '당진시청': [36.88967, 126.64589, '당진 수청동', '당진시청 (시청1로 1)'],
+  '당진터미널': [36.90214, 126.64584, '당진 수청동', '당진종합버스터미널 (밤절로 149)'],
+  '당진푸르지오Ⓐ': [36.89905, 126.62584, '당진 읍내동', '당진푸르지오1차아파트 (북문로 15)'],
+  '당진푸루지오Ⓐ': [36.89905, 126.62584, '당진 읍내동', '당진푸르지오1차아파트 (북문로 15)'],
+  /* 서산 성연·대산·지곡 */
+  '고운라피네Ⓐ': [36.82350, 126.44688, '서산 성연면', '고운라피네 서산테크노밸리 (성연3로 57-30)'],
+  '고운하이츠Ⓐ': [36.81995, 126.45212, '서산 성연면', '고운하이츠 (성연3로 11)'],
+  '금호어울림Ⓐ': [36.82508, 126.44489, '서산 성연면', '금호어울림 에듀퍼스트 (성연5로 92-7)'],
+  '이안Ⓐ': [36.82390, 126.45200, '서산 성연면', '이안 서산테크노밸리 (성연3로 36)'],
+  '힐스테이트Ⓐ': [36.82598, 126.44977, '서산 성연면', '힐스테이트 서산 (성연3로 76)'],
+  '오스카빌Ⓐ': [36.84228, 126.44610, '서산 지곡면', '오스카빌아파트 (무장리)'],
+  '대산하나로마트': [36.94202, 126.42869, '서산 대산읍', '하나로마트 대산점'],
+  /* 서산 음암·해미·덕산 */
+  '음암한성Ⓐ': [36.80741, 126.47523, '서산 음암면', '한성스위트빌 (서령로 325-23)'],
+  '음암한성': [36.80741, 126.47523, '서산 음암면', '한성스위트빌 (서령로 325-23)'],
+  '공무원Ⓐ': [36.78940, 126.50760, '서산 음암면 도당리', '공무원아파트 (서림·한아름아파트 옆)'],
+  '하늘빛주유소': [36.79995, 126.47045, '서산 음암면', '하늘빛주유소 (서령로 249)'],
+  '미지엔Ⓐ': [36.79324, 126.46201, '서산 동문동', '신한미지엔아파트 (서령로 157)'],
+  '미지앤Ⓐ': [36.79324, 126.46201, '서산 동문동', '신한미지엔아파트 (서령로 157)'],
+  '해미읍성': [36.71266, 126.54822, '서산 해미면', '해미읍성 (남문2로 143)'],
+  '윤봉길기념관': [36.68656, 126.65140, '예산 덕산면', '윤봉길의사기념관 (덕산온천로 183-5)'],
+  /* 서산 예천·석림 */
+  'e편한세상Ⓐ': [36.76817, 126.44519, '서산 예천동', 'e편한세상 서산예천 (동서1로 230)'],
+  'e편한세상Ⓐ정문': [36.76782, 126.44562, '서산 예천동', 'e편한세상 서산예천 정문'],
+  'e편한세상Ⓐ 맞은편': [36.76782, 126.44562, '서산 예천동', 'e편한세상 서산예천 건너편'],
+  '공원마트': [36.77216, 126.45177, '서산 예천동', '공원마트 (호수공원9로 78)'],
+  '노브랜드': [36.76854, 126.45205, '서산 예천동', '노브랜드 서산예천점 (남부순환로 1035)'],
+  '삼성프라자': [36.77297, 126.44285, '서산 예천동', '삼성스토어 서산 (고운로 6-6)'],
+  '새마을금고': [36.77293, 126.45122, '서산 예천동', '서산중앙새마을금고 (호수공원6로 69)'],
+  '서산보건소': [36.77449, 126.44451, '서산 예천동', '서산시보건소 (호수공원6로 6)'],
+  '서산보건소 건너편': [36.77449, 126.44451, '서산 예천동', '서산시보건소 건너편'],
+  '서산보건소 맞은편': [36.77449, 126.44451, '서산 예천동', '서산시보건소 맞은편'],
+  '예천주공Ⓐ정문': [36.76924, 126.44808, '서산 예천동', '예천주공1단지 정문 (예천1로 23)'],
+  '예천주공큰도로': [36.77073, 126.44629, '서산 예천동', '예천주공2단지 앞 큰길 (예천3로 10)'],
+  '예천한성필Ⓐ': [36.76850, 126.45100, '서산 예천동', '예천한성필하우스 (동서1로 182)'],
+  '예천현대Ⓐ': [36.77498, 126.43799, '서산 예천동', '예천현대아파트 (충의로 39)'],
+  '푸르지오센트럴Ⓐ': [36.77137, 126.44175, '서산 예천동', '푸르지오 더 센트럴 (예천3로 72)'],
+  '효성Ⓐ': [36.76885, 126.44276, '서산 예천동', '효성해링턴플레이스 (예천3로 43)'],
+  '효성Ⓐ후문': [36.76971, 126.44249, '서산 예천동', '효성해링턴플레이스 후문'],
+  '중흥Ⓐ': [36.76311, 126.45134, '서산 예천동', '중흥S클래스 더퍼스트 (예천5로 32)'],
+  '라온Ⓐ': [36.76925, 126.46204, '서산 석림동', '라온프라이빗 (석림1로 77)'],
+  '라온Ⓐ(통계청)': [36.76925, 126.46204, '서산 석림동', '라온프라이빗 (국가데이터처 서산사무소 옆)'],
+  '신주공Ⓐ': [36.77153, 126.46375, '서산 석림동', '석림주공3단지 (석림4로 83)'],
+  '신주공Ⓐ 건너편': [36.77153, 126.46375, '서산 석림동', '석림주공3단지 건너편'],
+  '중앙하이츠Ⓐ': [36.76720, 126.46781, '서산 석림동', '석림중앙하이츠빌 (석림1로 20)'],
+  '석림중학교': [36.77353, 126.46840, '서산 석림동', '서산석림중학교 (동서2로 8)'],
+  '석림성당앞(서산여고)': [36.77093, 126.46990, '서산 석림동', '석림성당 (서산여고 옆)'],
+  '의료원정문': [36.77573, 126.46504, '서산 석림동', '충청남도서산의료원 정문 (중앙로 149)'],
+  '의료원정문약국': [36.77573, 126.46504, '서산 석림동', '서산의료원 정문 앞 약국'],
+  '의료원사거리': [36.77573, 126.46504, '서산 석림동', '서산의료원 앞 사거리'],
+  '오성주유소': [36.77614, 126.46218, '서산 석림동', '오성주유소 (성림동 603)'],
+  '센스빌Ⓐ': [36.76757, 126.45749, '서산 동문동', '센스빌아파트 (동서1로 130)'],
+  '영진크로바Ⓐ': [36.76996, 126.45529, '서산 석남동', '영진크로바아파트 (석남1로 12)'],
+  '보석사우나': [36.76898, 126.45350, '서산 석남동', '금강산보석사우나 (서해로 3370)'],
+  '서산중학교 정류장': [36.76895, 126.45880, '서산 동문동', '서산중학교 (덕지천로 90)'],
+  '서산중학교정류장': [36.76895, 126.45880, '서산 동문동', '서산중학교 (덕지천로 90)'],
+  /* 서산 읍내·동문·부춘 */
+  '공림삼거리': [36.77106, 126.43660, '서산 예천동', '공림삼거리'],
+  '광장': [36.78369, 126.45226, '서산 읍내동', '1호광장'],
+  '교육청': [36.78707, 126.44320, '서산 읍내동', '서산교육지원청 (문화로 112)'],
+  '놀부보쌈': [36.77735, 126.44556, '서산 읍내동', '놀부보쌈 서산점 (안견로 341)'],
+  '대림Ⓐ': [36.78956, 126.45676, '서산 동문동', '대림아파트 (향교1로 12)'],
+  '더웨딩홀': [36.77714, 126.46721, '서산 동문동', '더웨딩홀 (벌말1길 46-8)'],
+  '동문한성Ⓐ': [36.78512, 126.45573, '서산 동문동', '동문한성필하우스 (서령로 36)'],
+  '동신Ⓐ': [36.78494, 126.44163, '서산 읍내동', '동신아파트 (문화로 131)'],
+  '동신Ⓐ윗길': [36.78494, 126.44163, '서산 읍내동', '동신아파트 윗길'],
+  '롯데캐슬Ⓐ': [36.77818, 126.44135, '서산 부춘동', '서산롯데캐슬 (안견로 365-10)'],
+  '부영Ⓐ': [36.78384, 126.44333, '서산 읍내동', '부영아파트 (부춘1로 19)'],
+  '부영Ⓐ윗길': [36.78384, 126.44333, '서산 읍내동', '부영아파트 윗길'],
+  '서동사거리': [36.78413, 126.46403, '서산 동문동', '서동사거리'],
+  '서동사거리(코아루·비발디)': [36.78413, 126.46403, '서산 동문동', '서동사거리 (코아루·비발디 방면)'],
+  '서령고삼거리': [36.79121, 126.45999, '서산 동문동', '서령고삼거리'],
+  '서령고삼거리(대림·영진훼미리)': [36.79121, 126.45999, '서산 동문동', '서령고삼거리 (대림·영진훼미리 방면)'],
+  '서산CGV': [36.77821, 126.45650, '서산 동문동', 'CGV 서산 (안견로 242)'],
+  '서산마트': [36.78404, 126.45871, '서산 동문동', '서산마트 (동문동 421-1)'],
+  '서산터미널': [36.78185, 126.45855, '서산 동문동', '서산공용버스터미널 (안견로 190)'],
+  '세창Ⓐ': [36.78627, 126.43156, '서산 갈산동', '세창리베하우스 (갓고개길 14)'],
+  '세창Ⓐ윗길': [36.78627, 126.43156, '서산 갈산동', '세창아파트 윗길'],
+  '시민회관': [36.78684, 126.44900, '서산 부춘동', '서산문화원·부춘공원 앞'],
+  '양유정': [36.78117, 126.44891, '서산 읍내동', '양유정공원'],
+  '영진훼미리Ⓐ': [36.79108, 126.45909, '서산 동문동', '영진훼밀리아파트 (서령로 107)'],
+  '코아루Ⓐ': [36.78627, 126.46517, '서산 동문동', '학마을 동문코아루 (고운로 275-14)'],
+  /* 서산 죽성·수석·인지 */
+  '동남Ⓐ': [36.75971, 126.48460, '서산 수석동', '동남아파트 1단지'],
+  '동아Ⓐ': [36.75490, 126.45022, '서산 죽성동', '동아1차아파트 (남부순환로 876)'],
+  '아진Ⓐ': [36.75775, 126.42878, '서산 인지면', '아진아파트 (무학로 1742)'],
+  '종합운동장': [36.79788, 126.43419, '서산 갈산동', '서산종합운동장 (갈산1길 84)'],
+  '죽성삼성Ⓐ': [36.74598, 126.44735, '서산 죽성동', '죽성삼성아파트 (남부순환로 767)'],
+  '청구Ⓐ': [36.75643, 126.42157, '서산 인지면', '서산청구제네스 (둔당로 105-9)'],
+  'LG베스트샵': [36.76949, 126.45203, '서산 예천동', 'LG전자베스트샵 서산점 (남부순환로 1045)']
+};
+
+(function () {
+  const modal = document.getElementById('mapModal');
+  const titleEl = document.getElementById('mapTitle');
+  const subEl = document.getElementById('mapSub');
+  const canvas = document.getElementById('mapCanvas');
+  const kakaoEl = document.getElementById('mapKakao');
+  const naverEl = document.getElementById('mapNaver');
+  let leafletPromise = null;
+  let mapObj = null;
+  let lastFocus = null;
+
+  function loadLeaflet() {
+    if (window.L) return Promise.resolve();
+    if (leafletPromise) return leafletPromise;
+    leafletPromise = new Promise((resolve, reject) => {
+      const css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';
+      document.head.appendChild(css);
+      const js = document.createElement('script');
+      js.src = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';
+      js.async = true;
+      js.onload = () => resolve();
+      js.onerror = () => { leafletPromise = null; reject(new Error('leaflet-load-failed')); };
+      document.head.appendChild(js);
+    });
+    return leafletPromise;
+  }
+
+  function drawMap(name, lat, lng) {
+    canvas.innerHTML = '<div class="map-loading">지도를 불러오는 중…</div>';
+    loadLeaflet().then(() => {
+      if (!modal.classList.contains('open') || titleEl.dataset.name !== name) return;
+      canvas.innerHTML = '';
+      mapObj = L.map(canvas, { zoomControl: true, scrollWheelZoom: false }).setView([lat, lng], 16);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap contributors'
+      }).addTo(mapObj);
+      if (mapObj.attributionControl) mapObj.attributionControl.setPrefix('');
+      const icon = L.divIcon({
+        className: 'map-pin-wrap',
+        html: '<svg width="30" height="40" viewBox="0 0 30 40" aria-hidden="true"><path d="M15 1C7.3 1 1 7.2 1 14.9 1 25.4 15 39 15 39s14-13.6 14-24.1C29 7.2 22.7 1 15 1z" fill="#0f4c81" stroke="#ffffff" stroke-width="2"/><circle cx="15" cy="14.5" r="5" fill="#ffffff"/></svg>',
+        iconSize: [30, 40],
+        iconAnchor: [15, 39]
+      });
+      L.marker([lat, lng], { icon }).addTo(mapObj)
+        .bindTooltip(name, { permanent: true, direction: 'top', offset: [0, -34], className: 'map-pin-label', opacity: 1 })
+        .openTooltip();
+      setTimeout(() => { if (mapObj) mapObj.invalidateSize(); }, 120);
+    }).catch(() => {
+      canvas.innerHTML = '<div class="map-loading">지도를 불러오지 못했어요.<br>아래 버튼으로 지도 앱에서 열 수 있어요.</div>';
+    });
+  }
+
+  function openStopMap(name) {
+    const info = STOP_COORDS[name];
+    lastFocus = document.activeElement;
+    titleEl.dataset.name = name;
+    titleEl.textContent = '📍 ' + name;
+    subEl.textContent = info
+      ? info[2] + ' · ' + info[3]
+      : '등록된 좌표가 없어 지도를 띄울 수 없어요. 아래 지도 앱에서 검색해 보세요.';
+    kakaoEl.href = info
+      ? 'https://map.kakao.com/link/map/' + encodeURIComponent(name) + ',' + info[0] + ',' + info[1]
+      : 'https://map.kakao.com/?q=' + encodeURIComponent(name);
+    naverEl.href = 'https://map.naver.com/p/search/' + encodeURIComponent(info ? (info[3] || name) : name);
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    if (info) drawMap(name, info[0], info[1]);
+    else canvas.innerHTML = '<div class="map-loading">좌표를 확인하지 못한 정류장이에요.</div>';
+    if (window.trackJigok) window.trackJigok('stop-map');
+  }
+
+  function closeStopMap() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+    if (mapObj) { mapObj.remove(); mapObj = null; }
+    canvas.innerHTML = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+
+  document.getElementById('list').addEventListener('click', (e) => {
+    const chip = e.target.closest('.stop[data-stop]');
+    if (!chip) return;
+    openStopMap(decodeURIComponent(chip.dataset.stop));
+  });
+  document.getElementById('mapX').addEventListener('click', closeStopMap);
+  document.getElementById('mapClose').addEventListener('click', closeStopMap);
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeStopMap(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('open')) closeStopMap();
+  });
 })();
 </script>
 <div id="a2hsModal" class="a2hs-modal" role="dialog" aria-modal="true">
