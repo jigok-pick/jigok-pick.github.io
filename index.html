@@ -1754,6 +1754,12 @@ dateStrip.innerHTML = dateKeys.map(k => {
   const isToday = k === todayStr;
   return `<button class="date-chip${k === menuState.date ? ' active' : ''}" data-date="${k}"><span>${MENUS[k].label}</span>${isToday ? '<span class="today-tag">오늘</span>' : ''}</button>`;
 }).join('');
+function centerDateChip(btn, smooth) {
+  if (!btn) return;
+  const left = btn.offsetLeft - (dateStrip.clientWidth / 2) + (btn.offsetWidth / 2);
+  dateStrip.scrollTo({ left: Math.max(0, left), behavior: smooth ? 'smooth' : 'auto' });
+}
+requestAnimationFrame(() => centerDateChip(dateStrip.querySelector('.date-chip.active'), false));
 
 function estimateKcal(name, items) {
   if (!items || items.includes('미운영') || /^(PLUS|추가찬|후식|안내|운영)$/.test(name)) return null;
@@ -1893,6 +1899,7 @@ dateStrip.addEventListener('click', e => {
   const btn = e.target.closest('.date-chip'); if (!btn) return;
   document.querySelectorAll('.date-chip').forEach(b => b.classList.remove('active'));
   btn.classList.add('active'); menuState.date = btn.dataset.date; renderMenu();
+  centerDateChip(btn, true);
 });
 document.getElementById('mealStrip').addEventListener('click', e => {
   const btn = e.target.closest('.pill'); if (!btn) return;
