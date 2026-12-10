@@ -2103,7 +2103,16 @@ function renderDeals() {
     if (!res.ok) throw new Error('fetch failed');
     dealsData = await res.json();
     if (Array.isArray(dealsData.items)) {
-      dealsData.items.sort((a, b) => (Number(b.discount) || 0) - (Number(a.discount) || 0));
+      const BOOST_RE = /(남성용|마스크|면도기|탈모|핸드|멀티탭|건전지|두유|커피|샘물|생수|즉석|잡곡밥|스팸|닭가슴살|참치|수건|전기요|감귤|견과|프링글스|물만두|무국|미역국|에어프라이어|차렵이불|디퓨저|치약|칫솔|바디워시)/;
+      const DEMOTE_RE = /(수세미|고무장갑|주방세제|락스|밀폐용기|김치통|반찬통|도마|프라이팬|냄비|종이호일|유아물티슈|아기물티슈|마스크팩|트리트먼트|여성용|키친타올)/;
+      const dealScore = (it) => {
+        const base = Number(it && it.discount) || 0;
+        const name = (it && it.name) || '';
+        if (DEMOTE_RE.test(name)) return base - 35;
+        if (BOOST_RE.test(name)) return base + 25;
+        return base;
+      };
+      dealsData.items.sort((a, b) => dealScore(b) - dealScore(a) || (Number(b.discount) || 0) - (Number(a.discount) || 0));
     }
     if (dealsData.updatedLabel) {
       document.getElementById('dealsUpdated').textContent = dealsData.updatedLabel;
