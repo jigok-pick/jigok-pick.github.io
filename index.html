@@ -538,6 +538,20 @@
     flex-shrink: 0;
     margin-top: 2px;
   }
+  .deal-ico.deal-thumb {
+    width: 54px;
+    height: 54px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--card-sub);
+    border: 1px solid var(--border);
+  }
+  .deal-ico.deal-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
   .deal-info { min-width: 0; flex: 1; }
   .deal-title {
     font-size: 13.5px;
@@ -1978,6 +1992,7 @@ let dealQuery = '';
 const COUPANG_HOME_LINK = 'https://link.coupang.com/a/jlgCzcwn3Q';
 const CAT_LABELS = {
   all: '전체',
+  pantry: '☕ 탕비실·비품',
   living: '생활·주방',
   food: '식품·간식',
   appliance: '가전·디지털',
@@ -1996,16 +2011,24 @@ function copyDealQuery() {
 
 function renderDealCard(item) {
   const tags = (item.features || []).slice(0, 3).map(t => `<span class="deal-tag">${t}</span>`).join('');
-  const orig = item.original ? `<span class="deal-orig mono">${Number(item.original).toLocaleString()}원</span>` : '';
+  const price = Number(item.price) || 0;
+  const origPrice = Number(item.original) || 0;
+  const rate = Number(item.discount) || 0;
+  const orig = origPrice > price ? `<span class="deal-orig mono">${origPrice.toLocaleString()}원</span>` : '';
+  const disc = rate > 0 ? `<span class="deal-disc mono">${rate}%</span>` : '';
+  const emoji = item.emoji || '🛒';
+  const ico = item.image
+    ? `<div class="deal-ico deal-thumb"><img src="${item.image}" alt="" width="54" height="54" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('deal-thumb');this.outerHTML='${emoji}'"></div>`
+    : `<div class="deal-ico">${emoji}</div>`;
   return `<a class="deal-card" href="${item.link}" target="_blank" rel="noopener noreferrer">
     <div class="deal-left">
-      <div class="deal-ico">${item.emoji || '🛒'}</div>
+      ${ico}
       <div class="deal-info">
         <div class="deal-title">${item.hot ? '🔥 ' : ''}${item.name}</div>
         ${tags ? `<div class="deal-tags">${tags}</div>` : ''}
         <div class="deal-price-row">
-          <span class="deal-disc mono">${item.discount}%</span>
-          <span class="deal-price mono">${Number(item.price).toLocaleString()}원</span>
+          ${disc}
+          <span class="deal-price mono">${price.toLocaleString()}원</span>
           ${orig}
         </div>
       </div>
@@ -2047,8 +2070,9 @@ function renderDeals() {
   }
   list.innerHTML = html;
 
-  // 식단표 하단 TOP 3 티저
-  const top3 = dealsData.items.slice(0, 3);
+  // 식단표 하단 TOP 3 티저 (지곡픽 추천 🔥 우선, 없으면 첫 3개)
+  const hotItems = dealsData.items.filter(x => x.hot);
+  const top3 = (hotItems.length ? hotItems : dealsData.items).slice(0, 3);
   teaser.innerHTML = `<div class="deals-teaser">
     <div class="teaser-head">
       <h2>🛒 오늘의 쿠팡 최저가 TOP 3</h2>
@@ -2098,31 +2122,47 @@ function renderDeals() {
 })();
 
 (async function loadDeals() {
+  const LOCAL_DEALS_URL = './data/deals.json';
+  const REMOTE_DEALS_URL = 'https://cheongju-pick.github.io/data/deals.json';
+  const fetchJson = url => fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Date.now())
+    .then(res => (res.ok ? res.json() : null))
+    .catch(() => null);
   try {
-    const res = await fetch('https://cheongju-pick.github.io/data/deals.json?t=' + Date.now());
-    if (!res.ok) throw new Error('fetch failed');
-    dealsData = await res.json();
-    if (Array.isArray(dealsData.items)) {
-      const OFFICE_RE = /(종이컵|카누|맥심|커피|믹스|두유|프링글스|견과|과자|초코|캔디|사탕|젤리|컵라면|샘물|생수)/;
-      const BOOST_RE = /(남성용|마스크|면도기|탈모|핸드|멀티탭|건전지|즉석|잡곡밥|스팸|닭가슴살|참치|수건|전기요|감귤|물만두|무국|미역국|에어프라이어|차렵이불|디퓨저|치약|칫솔|바디워시)/;
-      const DEMOTE_RE = /(수세미|고무장갑|주방세제|락스|밀폐용기|김치통|반찬통|도마|프라이팬|냄비|종이호일|유아물티슈|아기물티슈|마스크팩|트리트먼트|여성용|키친타올)/;
-      const dealScore = (it) => {
-        const base = Number(it && it.discount) || 0;
-        const name = (it && it.name) || '';
-        if (DEMOTE_RE.test(name)) return base - 35;
-        if (OFFICE_RE.test(name)) return base + 45;
-        if (BOOST_RE.test(name)) return base + 25;
-        return base;
-      };
-      dealsData.items.sort((a, b) => dealScore(b) - dealScore(a) || (Number(b.discount) || 0) - (Number(a.discount) || 0));
-    }
+    // 1) 지곡픽 전용 15건(로컬)을 먼저, 2) 청주픽 실시간 핫딜은 링크/상품명이 겹치지 않는 것만 뒤에 이어 붙인다.
+    const [local, remote] = await Promise.all([fetchJson(LOCAL_DEALS_URL), fetchJson(REMOTE_DEALS_URL)]);
+    const localItems = (local && Array.isArray(local.items)) ? local.items.slice() : [];
+    const remoteItems = (remote && Array.isArray(remote.items)) ? remote.items.slice() : [];
+    if (!localItems.length && !remoteItems.length) throw new Error('no deals');
+
+    const OFFICE_RE = /(종이컵|카누|맥심|커피|믹스|두유|프링글스|견과|과자|초코|캔디|사탕|젤리|컵라면|샘물|생수)/;
+    const BOOST_RE = /(남성용|마스크|면도기|탈모|핸드|멀티탭|건전지|즉석|잡곡밥|스팸|닭가슴살|참치|수건|전기요|감귤|물만두|무국|미역국|에어프라이어|차렵이불|디퓨저|치약|칫솔|바디워시)/;
+    const DEMOTE_RE = /(수세미|고무장갑|주방세제|락스|밀폐용기|김치통|반찬통|도마|프라이팬|냄비|종이호일|유아물티슈|아기물티슈|마스크팩|트리트먼트|여성용|키친타올)/;
+    const dealScore = (it) => {
+      const base = Number(it && it.discount) || 0;
+      const name = (it && it.name) || '';
+      if (DEMOTE_RE.test(name)) return base - 35;
+      if (OFFICE_RE.test(name)) return base + 45;
+      if (BOOST_RE.test(name)) return base + 25;
+      return base;
+    };
+    remoteItems.sort((a, b) => dealScore(b) - dealScore(a) || (Number(b.discount) || 0) - (Number(a.discount) || 0));
+
+    const localLinks = new Set(localItems.map(x => x.link).filter(Boolean));
+    const localNames = new Set(localItems.map(x => (x.name || '').trim()));
+    const extraItems = remoteItems.filter(x => !localLinks.has(x.link) && !localNames.has((x.name || '').trim()));
+
+    dealsData = {
+      updatedLabel: (local && local.updatedLabel) || (remote && remote.updatedLabel) || '',
+      disclosure: (local && local.disclosure) || (remote && remote.disclosure) || '',
+      items: localItems.concat(extraItems)
+    };
     if (dealsData.updatedLabel) {
       document.getElementById('dealsUpdated').textContent = dealsData.updatedLabel;
     }
     if (dealsData.disclosure) {
       document.getElementById('dealsDisclosure').innerHTML = `<strong>안내:</strong> ${dealsData.disclosure}`;
     }
-    const cats = ['all', ...new Set((dealsData.items || []).map(x => x.cat).filter(Boolean))];
+    const cats = ['all', ...new Set(dealsData.items.map(x => x.cat).filter(Boolean))];
     const strip = document.getElementById('dealCatStrip');
     strip.innerHTML = cats.map((c, idx) => `<button class="pill${idx === 0 ? ' active' : ''}" data-dcat="${c}">${CAT_LABELS[c] || c}</button>`).join('');
     strip.addEventListener('click', e => {
