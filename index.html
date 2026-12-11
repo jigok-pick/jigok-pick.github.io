@@ -2304,7 +2304,11 @@ document.querySelectorAll('.code-chip').forEach(btn => {
     document.addEventListener('click', function (e) {
       const t = e.target;
       if (!t || !t.closest) return;
-      if (t.closest('.nav-btn[data-view="deals"]')) {
+      if (t.closest('.nav-btn[data-view="menu"]')) {
+        window.trackJigok('menu-tab');
+      } else if (t.closest('.nav-btn[data-view="bus"]')) {
+        window.trackJigok('bus-tab');
+      } else if (t.closest('.nav-btn[data-view="deals"]')) {
         window.trackJigok('deals-tab');
       } else if (t.closest('.deal-card')) {
         window.trackJigok('deals-click');
