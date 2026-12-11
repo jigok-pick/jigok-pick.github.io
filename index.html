@@ -1744,15 +1744,31 @@ const MENUS = {
   }
 };
 
-// 상단 메인 탭 전환
+// 상단 메인 탭 전환 (새로고침해도 현재 탭 유지)
+function activateView(view, updateHash) {
+  const btn = document.querySelector(`.nav-btn[data-view="${view}"]`);
+  const panel = document.getElementById('view-' + view);
+  if (!btn || !panel) return;
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  btn.classList.add('active');
+  panel.classList.add('active');
+  try { localStorage.setItem('jigok_active_view', view); } catch {}
+  if (updateHash && history.replaceState) {
+    history.replaceState(null, '', '#' + view);
+  }
+}
 document.querySelectorAll('.nav-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById('view-' + btn.dataset.view).classList.add('active');
-  });
+  btn.addEventListener('click', () => activateView(btn.dataset.view, true));
 });
+(function restoreView() {
+  const hashView = (location.hash || '').replace(/^#/, '');
+  let saved = '';
+  try { saved = localStorage.getItem('jigok_active_view') || ''; } catch {}
+  const target = (hashView && document.getElementById('view-' + hashView)) ? hashView
+    : (saved && document.getElementById('view-' + saved)) ? saved : '';
+  if (target) activateView(target, !hashView);
+})();
 
 // 1. 통근버스 로직
 let busState = { cat: 'all', dir: 'all', q: '' };
