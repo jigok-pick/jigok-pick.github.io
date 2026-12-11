@@ -2157,11 +2157,18 @@ function renderDeals() {
 
     const seenLinks = new Set();
     const seenNames = new Set();
+    const normName = (s) => (s || '').replace(/[^0-9A-Za-z가-힣]/g, '');
     const allItems = [];
     for (const it of localItems.concat(remoteItems)) {
       const link = it && it.link;
       const name = ((it && it.name) || '').trim();
       if ((link && seenLinks.has(link)) || (name && seenNames.has(name))) continue;
+      // 가격이 같고 이름이 한쪽을 포함하면 같은 상품의 다른 표기로 보고 하나만 남긴다.
+      const nn = normName(name);
+      if (nn && allItems.some(x => Number(x.price) === Number(it.price) && (() => {
+        const xn = normName(x.name);
+        return xn && (xn.startsWith(nn) || nn.startsWith(xn));
+      })())) continue;
       if (link) seenLinks.add(link);
       if (name) seenNames.add(name);
       allItems.push(it);
