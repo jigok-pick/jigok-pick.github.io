@@ -512,6 +512,22 @@
     display: grid;
     gap: 10px;
   }
+  .deal-split {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 2px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .deal-split::before, .deal-split::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
   .deal-card {
     display: flex;
     align-items: center;
@@ -2067,7 +2083,9 @@ function renderDeals() {
     </a>`;
   }
   if (items.length) {
-    html += items.map(renderDealCard).join('');
+    const splitAt = (dealCat === 'all' && !q && dealsData.localCount > 0 && dealsData.localCount < items.length) ? dealsData.localCount : -1;
+    const splitHTML = '<div class="deal-split"><span>여기부터 청주픽 실시간 핫딜</span></div>';
+    html += items.map((it, i) => (i === splitAt ? splitHTML : '') + renderDealCard(it)).join('');
   } else if (q) {
     html += '<div class="empty-state">오늘 핫딜 목록엔 없는 상품이에요. 위 버튼을 눌러 쿠팡에서 바로 찾아보세요!</div>';
   }
@@ -2157,6 +2175,7 @@ function renderDeals() {
     dealsData = {
       updatedLabel: (local && local.updatedLabel) || (remote && remote.updatedLabel) || '',
       disclosure: (local && local.disclosure) || (remote && remote.disclosure) || '',
+      localCount: localItems.length,
       items: localItems.concat(extraItems)
     };
     if (dealsData.updatedLabel) {
