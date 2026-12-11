@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-11T09:30:00+09:00",
+  "updated": "2026-12-11T11:05:00+09:00",
   "updatedLabel": "2026년 12월 11일 오전 · 지곡픽 탕비실·현장 특선",
   "disclosure": "이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-  "source": "쿠팡파트너스 상품검색 · 지곡픽 전용 탕비실·현장 비품 15건 (2026-12-11 오전 확인)",
+  "source": "쿠팡파트너스 상품검색 · 지곡픽 전용 탕비실·현장 비품 21건 (2026-12-11 오전 확인)",
   "items": [
     {
       "cat": "pantry",
@@ -38,6 +38,23 @@
     },
     {
       "cat": "pantry",
+      "emoji": "☕",
+      "name": "모카씨엔티 골드 마일드 커피믹스, 12g, 330개입, 1개",
+      "features": [
+        "330개입 1개",
+        "1개입당 약 127원",
+        "부드러운 골드 마일드"
+      ],
+      "price": 41900,
+      "original": 58500,
+      "discount": 28,
+      "link": "https://link.coupang.com/a/jnRLUGFMAu",
+      "image": "https://t2a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/29340267059319-a6b9190f-16ae-4784-a957-4e51f52756a8.jpg",
+      "hot": true,
+      "note": "맥심 화이트골드는 판매사가 파트너스 링크 생성을 제한해 대체 상품으로 넣음"
+    },
+    {
+      "cat": "pantry",
       "emoji": "🍵",
       "name": "동서 현미녹차, 1.5g, 180개입, 1개",
       "features": [
@@ -50,6 +67,66 @@
       "discount": 0,
       "link": "https://link.coupang.com/a/jnNaUdLXb2",
       "image": "https://t3c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/3027974168441940-547a531d-b08d-4e34-955e-5b60ab8c5bcc.jpg"
+    },
+    {
+      "cat": "pantry",
+      "emoji": "🍵",
+      "name": "대한다업 유기농 보성녹차, 1.2g, 100개입, 1개",
+      "features": [
+        "100개입 1개",
+        "1티백당 132원",
+        "유기농 보성녹차"
+      ],
+      "price": 13240,
+      "original": 0,
+      "discount": 0,
+      "link": "https://link.coupang.com/a/jnRO3guYdE",
+      "image": "https://thumbnail4.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/67278949381777-bc6be81d-b849-4602-8739-952c2d23f3a3.jpg"
+    },
+    {
+      "cat": "pantry",
+      "emoji": "🥣",
+      "name": "담터 호두 아몬드 율무차, 18g, 130개입, 1개",
+      "features": [
+        "130개입 1개",
+        "1개입당 약 225원",
+        "호두·아몬드 고소한 맛"
+      ],
+      "price": 29220,
+      "original": 34900,
+      "discount": 16,
+      "link": "https://link.coupang.com/a/jnROf7dHLo",
+      "image": "https://t3a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/53294713369217-14686102-4a23-491d-9141-2c3f16f1bfc4.jpg"
+    },
+    {
+      "cat": "pantry",
+      "emoji": "🌿",
+      "name": "우리차 콘푸레이크 천마차 150T, 18g, 150개입, 1개",
+      "features": [
+        "150개입 1개",
+        "1개입당 166원",
+        "고소한 콘푸레이크 천마차"
+      ],
+      "price": 24900,
+      "original": 41000,
+      "discount": 39,
+      "link": "https://link.coupang.com/a/jnRPSGJvci",
+      "image": "https://thumbnail3.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/f2c6/2ebf99131f8eb30f236fa89f7616475c2836a6fb56de5579033e19f1faf8.jpg"
+    },
+    {
+      "cat": "pantry",
+      "emoji": "🍋",
+      "name": "오뚜기 유자차, 1kg, 1개입, 1개",
+      "features": [
+        "1kg 1병",
+        "100g당 576원",
+        "따뜻한 물에 타는 유자차"
+      ],
+      "price": 5760,
+      "original": 9880,
+      "discount": 41,
+      "link": "https://link.coupang.com/a/jnRMUF0gbA",
+      "image": "https://thumbnail9.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2362609179084875-a1d8dec6-23e7-411e-8b61-086eb486cd25.jpg"
     },
     {
       "cat": "pantry",
@@ -66,6 +143,21 @@
       "link": "https://link.coupang.com/a/jnNcZtpc8y",
       "image": "https://t4a.coupangcdn.com/thumbnails/remote/212x212ex/image/1025_amir_coupang_oct_80k/f7b6/4aa098afb2e7d3bc8f02de8f6384772771cab4e73f975f50f0d62df2234e.jpg",
       "hot": true
+    },
+    {
+      "cat": "pantry",
+      "emoji": "🥢",
+      "name": "생활을그리다 우드커피스틱 벌크포장 178mm, 1,000개입, 1개",
+      "features": [
+        "1,000개입 벌크포장",
+        "1개당 약 15원",
+        "178mm 나무 스틱"
+      ],
+      "price": 14860,
+      "original": 33200,
+      "discount": 55,
+      "link": "https://link.coupang.com/a/jnRQJflhAa",
+      "image": "https://t1c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/689898979550712-2cf01bb3-cc61-4e42-a4c6-edf02162f5be.png"
     },
     {
       "cat": "pantry",
