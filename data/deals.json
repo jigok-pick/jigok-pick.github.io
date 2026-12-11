@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-11T11:05:00+09:00",
-  "updatedLabel": "2026년 12월 11일 오전 · 지곡픽 탕비실·현장 특선",
+  "updated": "2026-12-11T12:54:16+09:00",
+  "updatedLabel": "2026년 12월 11일 · 쿠팡 인기 핫딜",
   "disclosure": "이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-  "source": "쿠팡파트너스 상품검색 · 지곡픽 전용 탕비실·현장 비품 21건 (2026-12-11 오전 확인)",
+  "source": "쿠팡파트너스 상품검색 · 지곡픽 전용 탕비실·현장 비품 21건 (2026-12-11 오전 확인) / 2026-12-11 낮 쿠팡 파트너스 상품검색(쿠팡랭킹순) 인기 TOP 추가: 가전·뷰티·패션·건강 5건",
   "items": [
     {
       "cat": "pantry",
@@ -324,6 +324,78 @@
       "discount": 39,
       "link": "https://link.coupang.com/a/jnNzIpImZw",
       "image": "https://t1c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/248051330756147-00527289-d877-45ff-b76a-2d921855338c.jpg"
+    },
+    {
+      "cat": "appliance",
+      "emoji": "🍳",
+      "name": "홈플래닛 에어프라이어 4L, 블랙, AF-4041",
+      "features": [
+        "로켓배송",
+        "쿠팡랭킹 상위"
+      ],
+      "price": 29990,
+      "original": 129000,
+      "discount": 76,
+      "link": "https://link.coupang.com/a/jn0mYHAC8i",
+      "image": "https://t1a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/7727798137757-da595e50-2d64-4f96-a2eb-cf44872a7013.jpg"
+    },
+    {
+      "cat": "beauty",
+      "emoji": "🧴",
+      "name": "미샤 올 어라운드 세이프 블록 아쿠아 선크림 SPF50+ PA++++, 50ml, 2개",
+      "features": [
+        "로켓배송",
+        "쿠팡랭킹 상위"
+      ],
+      "price": 10490,
+      "original": 34000,
+      "discount": 69,
+      "link": "https://link.coupang.com/a/jn0lRhG9Qq",
+      "image": "https://t2a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/32910992841524-d2f54322-14f2-47a4-9246-db2a8ba196e4.jpg"
+    },
+    {
+      "cat": "beauty",
+      "emoji": "🧴",
+      "name": "닥터지 그린 마일드 업 선 플러스 SPF50+ PA++++, 35ml, 2개",
+      "features": [
+        "로켓배송",
+        "쿠팡랭킹 상위"
+      ],
+      "price": 17520,
+      "original": 48000,
+      "discount": 63,
+      "link": "https://link.coupang.com/a/jn0kDtdcXI",
+      "image": "https://t1c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/941994092456749-1b0118a5-b44f-43ce-9e7b-8396c0fd02a8.png"
+    },
+    {
+      "cat": "fashion",
+      "emoji": "🧣",
+      "name": "캐럿 이지 넥워머, 블랙, 1개",
+      "features": [
+        "로켓배송",
+        "상품평 5,307",
+        "한 달 700명 이상 구매"
+      ],
+      "price": 4850,
+      "original": 10900,
+      "discount": 55,
+      "link": "https://link.coupang.com/a/jn0o04HaZU",
+      "image": "https://t4a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/157680773291873-cad39e1d-c3c9-42e8-b497-18876c8f85de.png"
+    },
+    {
+      "cat": "health",
+      "emoji": "💊",
+      "name": "락토핏 다이어트 유산균 60p, 120g, 1개",
+      "features": [
+        "로켓배송",
+        "60포입",
+        "쿠팡랭킹 상위"
+      ],
+      "price": 13930,
+      "original": 25900,
+      "discount": 46,
+      "link": "https://link.coupang.com/a/jn0jpMQfJc",
+      "image": "https://thumbnail9.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2025/01/08/11/2/a35ab0df-94b5-4a99-8d20-6bd818d0d55b.jpg"
     }
   ]
 }
