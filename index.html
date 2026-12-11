@@ -593,12 +593,6 @@
     padding: 1px 6px;
     border-radius: 999px;
   }
-  .deal-tag.deal-tag-pin {
-    color: #B45309;
-    background: #FEF3C7;
-    border-color: #FCD34D;
-    font-weight: 800;
-  }
   .deal-price-row {
     display: flex;
     align-items: baseline;
@@ -2051,8 +2045,7 @@ function copyDealQuery() {
 }
 
 function renderDealCard(item) {
-  const pinTag = item.pinned ? '<span class="deal-tag deal-tag-pin">정가거부 픽</span>' : '';
-  const tags = pinTag + (item.features || []).slice(0, 3).map(t => `<span class="deal-tag">${t}</span>`).join('');
+  const tags = (item.features || []).slice(0, 3).map(t => `<span class="deal-tag">${t}</span>`).join('');
   const price = Number(item.price) || 0;
   const origPrice = Number(item.original) || 0;
   const rate = Number(item.discount) || 0;
