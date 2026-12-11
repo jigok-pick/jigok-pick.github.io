@@ -2064,7 +2064,9 @@ function renderDeals() {
     return;
   }
   const q = dealQuery.trim().toLowerCase();
-  let items = dealCat === 'all' ? dealsData.items : dealsData.items.filter(x => x.cat === dealCat);
+  let items = dealCat === 'all'
+    ? dealsData.items.filter(x => x.cat !== 'pantry')
+    : dealsData.items.filter(x => x.cat === dealCat);
   if (q) {
     items = items.filter(x => {
       const hay = (x.name + ' ' + (x.features || []).join(' ')).toLowerCase();
@@ -2083,21 +2085,19 @@ function renderDeals() {
     </a>`;
   }
   if (items.length) {
-    const splitAt = (dealCat === 'all' && !q && dealsData.localCount > 0 && dealsData.localCount < items.length) ? dealsData.localCount : -1;
-    const splitHTML = '<div class="deal-split"><span>여기부터 청주픽 실시간 핫딜</span></div>';
-    html += items.map((it, i) => (i === splitAt ? splitHTML : '') + renderDealCard(it)).join('');
+    html += items.map(renderDealCard).join('');
   } else if (q) {
     html += '<div class="empty-state">오늘 핫딜 목록엔 없는 상품이에요. 위 버튼을 눌러 쿠팡에서 바로 찾아보세요!</div>';
   }
   list.innerHTML = html;
 
-  // 식단표 하단 TOP 3 티저 (지곡픽 추천 🔥 우선, 없으면 첫 3개)
-  const hotItems = dealsData.items.filter(x => x.hot);
-  const top3 = (hotItems.length ? hotItems : dealsData.items).slice(0, 3);
+  // 식단표 하단 TOP 3 티저 (탕비실 제외, 할인율 높은 순 TOP 3)
+  const mainItems = dealsData.items.filter(x => x.cat !== 'pantry');
+  const top3 = (mainItems.length ? mainItems : dealsData.items).slice(0, 3);
   teaser.innerHTML = `<div class="deals-teaser">
     <div class="teaser-head">
       <h2>🛒 오늘의 쿠팡 최저가 TOP 3</h2>
-      <button type="button" class="teaser-more" id="goDealsTab">전체 ${dealsData.items.length}개 보기 →</button>
+      <button type="button" class="teaser-more" id="goDealsTab">전체 ${mainItems.length || dealsData.items.length}개 보기 →</button>
     </div>
     <div class="deal-notice" style="margin-bottom:10px;">
       ${dealsData.disclosure || '이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'}
@@ -2149,34 +2149,32 @@ function renderDeals() {
     .then(res => (res.ok ? res.json() : null))
     .catch(() => null);
   try {
-    // 1) 지곡픽 전용 15건(로컬)을 먼저, 2) 청주픽 실시간 핫딜은 링크/상품명이 겹치지 않는 것만 뒤에 이어 붙인다.
+    // 1) 로컬(지곡픽)과 원격(청주픽)을 합치되 중복을 빼고, 전체를 순수 할인율 높은 순(동률 시 상품평 순)으로 정렬한다.
     const [local, remote] = await Promise.all([fetchJson(LOCAL_DEALS_URL), fetchJson(REMOTE_DEALS_URL)]);
     const localItems = (local && Array.isArray(local.items)) ? local.items.slice() : [];
     const remoteItems = (remote && Array.isArray(remote.items)) ? remote.items.slice() : [];
     if (!localItems.length && !remoteItems.length) throw new Error('no deals');
 
-    const OFFICE_RE = /(종이컵|카누|맥심|커피|믹스|두유|프링글스|견과|과자|초코|캔디|사탕|젤리|컵라면|샘물|생수)/;
-    const BOOST_RE = /(남성용|마스크|면도기|탈모|핸드|멀티탭|건전지|즉석|잡곡밥|스팸|닭가슴살|참치|수건|전기요|감귤|물만두|무국|미역국|에어프라이어|차렵이불|디퓨저|치약|칫솔|바디워시)/;
-    const DEMOTE_RE = /(수세미|고무장갑|주방세제|락스|밀폐용기|김치통|반찬통|도마|프라이팬|냄비|종이호일|유아물티슈|아기물티슈|마스크팩|트리트먼트|여성용|키친타올)/;
-    const dealScore = (it) => {
-      const base = Number(it && it.discount) || 0;
-      const name = (it && it.name) || '';
-      if (DEMOTE_RE.test(name)) return base - 35;
-      if (OFFICE_RE.test(name)) return base + 45;
-      if (BOOST_RE.test(name)) return base + 25;
-      return base;
-    };
-    remoteItems.sort((a, b) => dealScore(b) - dealScore(a) || (Number(b.discount) || 0) - (Number(a.discount) || 0));
-
-    const localLinks = new Set(localItems.map(x => x.link).filter(Boolean));
-    const localNames = new Set(localItems.map(x => (x.name || '').trim()));
-    const extraItems = remoteItems.filter(x => !localLinks.has(x.link) && !localNames.has((x.name || '').trim()));
+    const seenLinks = new Set();
+    const seenNames = new Set();
+    const allItems = [];
+    for (const it of localItems.concat(remoteItems)) {
+      const link = it && it.link;
+      const name = ((it && it.name) || '').trim();
+      if ((link && seenLinks.has(link)) || (name && seenNames.has(name))) continue;
+      if (link) seenLinks.add(link);
+      if (name) seenNames.add(name);
+      allItems.push(it);
+    }
+    allItems.sort((a, b) =>
+      (Number(b && b.discount) || 0) - (Number(a && a.discount) || 0) ||
+      (Number(b && b.ratingCount) || 0) - (Number(a && a.ratingCount) || 0)
+    );
 
     dealsData = {
-      updatedLabel: (local && local.updatedLabel) || (remote && remote.updatedLabel) || '',
-      disclosure: (local && local.disclosure) || (remote && remote.disclosure) || '',
-      localCount: localItems.length,
-      items: localItems.concat(extraItems)
+      updatedLabel: (remote && remote.updatedLabel) || (local && local.updatedLabel) || '',
+      disclosure: (remote && remote.disclosure) || (local && local.disclosure) || '',
+      items: allItems
     };
     if (dealsData.updatedLabel) {
       document.getElementById('dealsUpdated').textContent = dealsData.updatedLabel;
