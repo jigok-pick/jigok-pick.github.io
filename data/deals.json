@@ -1,9 +1,139 @@
 {
-  "updated": "2026-12-11T12:54:16+09:00",
-  "updatedLabel": "2026년 12월 11일 · 쿠팡 인기 핫딜",
+  "updated": "2026-12-11T23:20:00+09:00",
+  "updatedLabel": "2026년 12월 11일 · 정가거부·쿠팡 인기 핫딜",
   "disclosure": "이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-  "source": "쿠팡파트너스 상품검색 · 지곡픽 전용 탕비실·현장 비품 21건 (2026-12-11 오전 확인) / 2026-12-11 낮 쿠팡 파트너스 상품검색(쿠팡랭킹순) 인기 TOP 추가: 가전·뷰티·패션·건강 5건",
+  "source": "쿠팡파트너스 상품검색 · 지곡픽 전용 탕비실·현장 비품 21건 (2026-12-11 오전 확인) / 2026-12-11 낮 쿠팡 파트너스 상품검색 인기 TOP 5건 / 2026-12-11 밤 인스타 '정가거부' 쿠팡 스토어프론트(influencers.coupang.com/s/wjdrkrjqn) 최신 8건",
   "items": [
+    {
+      "cat": "appliance",
+      "emoji": "🎧",
+      "name": "삼성전자 갤럭시 버즈4 프로 블루투스 이어폰, 블랙, SM-R640",
+      "features": [
+        "로켓직구",
+        "무료배송(29,800원 이상)",
+        "상품평 1,298"
+      ],
+      "price": 199500,
+      "original": 289140,
+      "discount": 31,
+      "link": "https://link.coupang.com/a/joG7CnkFdk",
+      "image": "https://t3a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/2d3e/abfce41fec751d226ec4caac23733307bdca2ef3bb2440c0381ccc2754a2.png",
+      "hot": true,
+      "pinned": true
+    },
+    {
+      "cat": "appliance",
+      "emoji": "🧺",
+      "name": "LG전자 트롬 오브제컬렉션 세탁기 + 건조기 세트 24kg + 19kg 방문설치, F24WDWPR9WL",
+      "features": [
+        "카드할인가",
+        "방문설치",
+        "24kg + 19kg 세트"
+      ],
+      "price": 1667130,
+      "original": 0,
+      "discount": 0,
+      "link": "https://link.coupang.com/a/joG9DCqGk0",
+      "image": "https://thumbnail11.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2026/03/23/10/8/e7de32cc-06a3-4905-8f73-7e4a8776762b.png",
+      "hot": true,
+      "pinned": true
+    },
+    {
+      "cat": "living",
+      "emoji": "🪑",
+      "name": "허먼밀러 뉴 에어론 풀 의자 방문설치, 그라파이트",
+      "features": [
+        "무료배송·설치배송",
+        "상품평 745",
+        "방문설치"
+      ],
+      "price": 1000000,
+      "original": 2540000,
+      "discount": 60,
+      "link": "https://link.coupang.com/a/joHb4FMKqq",
+      "image": "https://thumbnail12.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/161340061496955-2adf7dc7-ab11-4ed0-a857-4dc214d5bbc9.png",
+      "pinned": true
+    },
+    {
+      "cat": "beauty",
+      "emoji": "🪒",
+      "name": "파나소닉 람대쉬 5중날 팜인쉐이버 전기면도기, ES-PV6B, 화이트",
+      "features": [
+        "5중날",
+        "팜인쉐이버",
+        "ES-PV6B"
+      ],
+      "price": 228650,
+      "original": 0,
+      "discount": 0,
+      "link": "https://link.coupang.com/a/joHeCU9Loq",
+      "image": "https://thumbnail7.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2024/07/16/9/8/9d3c53dd-afff-4988-9669-af4aa1019a13.jpg",
+      "pinned": true
+    },
+    {
+      "cat": "living",
+      "emoji": "🦷",
+      "name": "2080 퓨어치약 핑크마일드민트향, 150g, 6개",
+      "features": [
+        "150g × 6개",
+        "1개당 975원",
+        "핑크마일드민트"
+      ],
+      "price": 5850,
+      "original": 0,
+      "discount": 0,
+      "link": "https://link.coupang.com/a/joHgE4NN5o",
+      "image": "https://thumbnail13.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/1842737200743764-732d396e-3133-4196-b15d-063b78dfbf57.jpg",
+      "pinned": true
+    },
+    {
+      "cat": "beauty",
+      "emoji": "☀️",
+      "name": "비플레인 레몬씨 글루타치온 톤업 선크림 SPF 50+ PA++++, 50ml, 2개",
+      "features": [
+        "50ml × 2개",
+        "SPF50+ PA++++",
+        "1개당 4,115원"
+      ],
+      "price": 8230,
+      "original": 0,
+      "discount": 0,
+      "link": "https://link.coupang.com/a/joHiU1kw1s",
+      "image": "https://thumbnail5.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/222523782275766-91c74462-73d5-4668-805c-2c3621afd410.jpg",
+      "pinned": true
+    },
+    {
+      "cat": "food",
+      "emoji": "🥖",
+      "name": "널담 고단백 저당 네모바게트 크랜베리호두 (냉동), 90g, 20개",
+      "features": [
+        "90g × 20개",
+        "고단백·저당",
+        "1개당 약 797원"
+      ],
+      "price": 15930,
+      "original": 0,
+      "discount": 0,
+      "link": "https://link.coupang.com/a/joHk8DDK1Z",
+      "image": "https://thumbnail7.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/181891988489303-ca798ca6-6a23-4813-8d48-79660b3ef79d.jpg",
+      "pinned": true
+    },
+    {
+      "cat": "food",
+      "emoji": "🥖",
+      "name": "널담 고단백 저당 네모바게트 치즈올리브 (냉동), 90g, 20개",
+      "features": [
+        "90g × 20개",
+        "고단백·저당",
+        "1개당 약 797원"
+      ],
+      "price": 15930,
+      "original": 0,
+      "discount": 0,
+      "link": "https://link.coupang.com/a/joHnkUfRm1",
+      "image": "https://thumbnail6.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/181349866774907-ca153a83-8f59-40be-8dee-102826c4924c.jpg",
+      "pinned": true
+    },
     {
       "cat": "pantry",
       "emoji": "☕",

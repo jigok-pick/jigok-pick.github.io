@@ -593,6 +593,12 @@
     padding: 1px 6px;
     border-radius: 999px;
   }
+  .deal-tag.deal-tag-pin {
+    color: #B45309;
+    background: #FEF3C7;
+    border-color: #FCD34D;
+    font-weight: 800;
+  }
   .deal-price-row {
     display: flex;
     align-items: baseline;
@@ -2045,7 +2051,8 @@ function copyDealQuery() {
 }
 
 function renderDealCard(item) {
-  const tags = (item.features || []).slice(0, 3).map(t => `<span class="deal-tag">${t}</span>`).join('');
+  const pinTag = item.pinned ? '<span class="deal-tag deal-tag-pin">정가거부 픽</span>' : '';
+  const tags = pinTag + (item.features || []).slice(0, 3).map(t => `<span class="deal-tag">${t}</span>`).join('');
   const price = Number(item.price) || 0;
   const origPrice = Number(item.original) || 0;
   const rate = Number(item.discount) || 0;
@@ -2081,7 +2088,7 @@ function renderDeals() {
   }
   const q = dealQuery.trim().toLowerCase();
   let items = dealCat === 'all'
-    ? dealsData.items.filter(x => x.cat !== 'pantry')
+    ? dealsData.items.filter(x => x.cat !== 'pantry' || x.pinned)
     : dealsData.items.filter(x => x.cat === dealCat);
   if (q) {
     items = items.filter(x => {
@@ -2107,13 +2114,15 @@ function renderDeals() {
   }
   list.innerHTML = html;
 
-  // 식단표 하단 TOP 3 티저 (탕비실 제외, 할인율 높은 순 TOP 3)
-  const mainItems = dealsData.items.filter(x => x.cat !== 'pantry');
-  const top3 = (mainItems.length ? mainItems : dealsData.items).slice(0, 3);
+  // 식단표 하단 TOP 3 티저 (고정 상품 먼저 → 탕비실 제외 할인율 높은 순 TOP 3)
+  const pinnedDeals = dealsData.items.filter(x => x.pinned);
+  const restDeals = dealsData.items.filter(x => !x.pinned && x.cat !== 'pantry');
+  const allTabCount = pinnedDeals.length + restDeals.length;
+  const top3 = pinnedDeals.concat(restDeals).slice(0, 3);
   teaser.innerHTML = `<div class="deals-teaser">
     <div class="teaser-head">
       <h2>🛒 오늘의 쿠팡 최저가 TOP 3</h2>
-      <button type="button" class="teaser-more" id="goDealsTab">전체 ${mainItems.length || dealsData.items.length}개 보기 →</button>
+      <button type="button" class="teaser-more" id="goDealsTab">전체 ${allTabCount || dealsData.items.length}개 보기 →</button>
     </div>
     <div class="deal-notice" style="margin-bottom:10px;">
       ${dealsData.disclosure || '이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'}
@@ -2189,7 +2198,9 @@ function renderDeals() {
       if (name) seenNames.add(name);
       allItems.push(it);
     }
+    // 고정(pinned) 상품은 항상 최상단에 두고 그 안에서는 등록 순서를 지킨다. 나머지는 할인율·상품평 순.
     allItems.sort((a, b) =>
+      (b && b.pinned ? 1 : 0) - (a && a.pinned ? 1 : 0) ||
       (Number(b && b.discount) || 0) - (Number(a && a.discount) || 0) ||
       (Number(b && b.ratingCount) || 0) - (Number(a && a.ratingCount) || 0)
     );
