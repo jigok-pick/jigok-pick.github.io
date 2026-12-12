@@ -2208,9 +2208,11 @@ function renderDeals() {
     };
     const remoteLabel = (remote && remote.updatedLabel) || '';
     const localLabel = (local && local.updatedLabel) || '';
-    const label = (localLabel && labelDate(localLabel) && labelDate(localLabel) === labelDate(remoteLabel))
-      ? localLabel
-      : (remoteLabel || localLabel);
+    const remoteDate = labelDate(remoteLabel);
+    const localDate = labelDate(localLabel);
+    const label = !remoteDate ? (localLabel || remoteLabel)
+      : !localDate ? remoteLabel
+      : (localDate >= remoteDate ? localLabel : remoteLabel);
 
     dealsData = {
       updatedLabel: label,
