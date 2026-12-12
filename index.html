@@ -2040,7 +2040,8 @@ function activateView(view, updateHash) {
   }
   setNavH();
   // 새벽 탭은 열 때 목록·"지금 영업 중" 카운트를 현재 시각으로 다시 그린다.
-  if (view === 'night' && typeof renderNight === 'function') renderNight();
+  // (스크립트 로드 중 #night 로 바로 열린 경우를 대비해 다음 프레임으로 미룬다)
+  if (view === 'night') requestAnimationFrame(() => { if (typeof renderNight === 'function') renderNight(); });
   if (view === 'menu') requestAnimationFrame(() => centerDateChip(dateStrip.querySelector('.date-chip.active'), false));
 }
 document.querySelectorAll('.nav-btn').forEach(btn => {
