@@ -2800,12 +2800,13 @@ function nightList() {
     list.sort((a, b) => ((nBusFor(a) || {}).dist ?? 99999) - ((nBusFor(b) || {}).dist ?? 99999));
   } else {
     // 추천순: 새벽에 당장 갈 수 있는 곳이 먼저. 영업 중 → 브레이크 → 그 외(휴무·종료·확인) 순으로 묶고,
-    // 각 묶음 안에서는 기존 베이지안 추천 점수 순으로 정렬한다.
+    // 각 묶음 안에서는 네이버 별점이 공개된 매장을 먼저, 그 안에서 기존 베이지안 추천 점수 순으로 정렬한다.
     const openTier = (p) => {
       const st = nOpenState(p, now);
       return st === 'open' ? 0 : st === 'break' ? 1 : 2;
     };
-    list.sort((a, b) => (openTier(a) - openTier(b)) || (nRecommend(b) - nRecommend(a)) || (nReviewSum(b) - nReviewSum(a)));
+    const ratedTier = (p) => p.naverRating != null ? 0 : 1;
+    list.sort((a, b) => (openTier(a) - openTier(b)) || (ratedTier(a) - ratedTier(b)) || (nRecommend(b) - nRecommend(a)) || (nReviewSum(b) - nReviewSum(a)));
   }
   return list;
 }
