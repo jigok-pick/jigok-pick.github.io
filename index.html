@@ -987,6 +987,13 @@
     background: var(--card-sub); padding: 2px 6px; border-radius: 6px; white-space: nowrap;
   }
   .n-hours .lo { font-size: 11.5px; font-weight: 700; color: var(--home); }
+  .n-notice {
+    margin: 7px 0 0; font-size: 11.5px; font-weight: 700; line-height: 1.45;
+    color: #8a4b00; background: var(--home-soft); border-radius: 8px; padding: 6px 9px;
+    word-break: keep-all;
+  }
+  @media (prefers-color-scheme: dark) { .n-notice { color: var(--home); } }
+  .night-search { margin-top: 8px; }
   .n-rate { margin-top: 9px; display: flex; align-items: center; gap: 6px 8px; flex-wrap: wrap; }
   .n-soju {
     display: inline-flex; align-items: center; gap: 2px;
@@ -1192,6 +1199,11 @@
           <h1>🌙 서산 새벽 식당</h1>
           <span class="ver-badge" id="nightUpdated">불러오는 중</span>
           <button class="share-btn" type="button" data-share aria-label="지곡픽을 동료에게 공유하기">🔗 공유</button>
+        </div>
+        <div class="search-wrap night-search">
+          <span class="search-icon">🔍</span>
+          <input id="nightQ" class="search-input" type="search" placeholder="가게명·메뉴·동네 검색 (예: 순대, 국밥, 예천)" autocomplete="off" enterkeyhint="search">
+          <button id="nightQClear" class="clear-btn" type="button" aria-label="검색어 지우기">✕</button>
         </div>
         <div class="strip night-status" id="nightStatusStrip">
           <button class="pill active" data-ns="all">전체</button>
@@ -2540,7 +2552,7 @@ const N_EMBLEM = {
   google: '<svg class="rt-ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="4" fill="#fff" stroke="#E2E8F0" stroke-width="1"/><path d="M12.6 8.1c0-.3 0-.7-.1-1H8v1.9h2.6c-.1.6-.4 1.1-.9 1.4v1.2h1.5c.9-.8 1.4-2 1.4-3.5z" fill="#4285F4"/><path d="M8 12.8c1.3 0 2.4-.4 3.2-1.2l-1.5-1.2c-.4.3-1 .5-1.7.5-1.3 0-2.4-.9-2.8-2.1H3.6v1.2c.8 1.6 2.5 2.8 4.4 2.8z" fill="#34A853"/><path d="M5.2 8.8c-.1-.3-.2-.6-.2-.9s.1-.6.2-.9V5.8H3.6c-.3.6-.5 1.4-.5 2.1s.2 1.5.5 2.1l1.6-1.2z" fill="#FBBC05"/><path d="M8 5c.7 0 1.3.2 1.8.7l1.4-1.4C10.4 3.5 9.3 3.1 8 3.1 6.1 3.1 4.4 4.2 3.6 5.8l1.6 1.2C5.6 5.9 6.7 5 8 5z" fill="#EA4335"/></svg>'
 };
 let nightData = null;
-let nightState = { status: 'all', area: 'all', cat: 'all', sort: 'recommend' };
+let nightState = { status: 'all', area: 'all', cat: 'all', sort: 'recommend', q: '' };
 
 /* ── 퇴근버스 매칭 ─────────────────────────────────────────
    ROUTES의 dir:'퇴근' 노선 정류장(STOP_COORDS 좌표) 중 매장에서 가장 가까운 곳과,
@@ -2694,24 +2706,23 @@ function nCloseAt(p, now) {
 }
 function nStatusBadge(p, now) {
   const st = nOpenState(p, now);
-  if (p.is24) return '<span class="st st-always">🕒 24시간</span>';
-  if (st === 'open') {
-    const t = p.sched[String(now.day)];
-    let end = null;
-    if (t && !t.closed && now.min >= t.open && now.min < t.close) end = t.close;
-    else {
-      const y = p.sched[String((now.day + 6) % 7)];
-      if (y && !y.closed && y.close > 1440 && now.min < y.close - 1440) end = y.close - 1440;
-    }
-    if (end != null && end - now.min > 0 && end - now.min <= 60) return '<span class="st st-soon">곧 마감</span>';
-    return '<span class="st st-open">영업 중</span>';
+  // 24시간 매장도 정기휴무일(요일 휴무)에는 닫는다 → 휴무 판정을 is24보다 먼저 한다.
+  if (st === 'closed' || st === null) {
+    const t = p.sched && p.sched[String(now.day)];
+    if (!t) return '<span class="st st-closed">영업시간 확인</span>';
+    return '<span class="st st-closed">' + (t.closed ? '오늘 휴무' : '영업 종료') + '</span>';
   }
   if (st === 'break') return '<span class="st st-soon">브레이크</span>';
-  if (st === 'closed') {
-    const t = p.sched && p.sched[String(now.day)];
-    return '<span class="st st-closed">' + (t && t.closed ? '오늘 휴무' : '영업 종료') + '</span>';
+  if (p.is24) return '<span class="st st-always">🕒 24시간</span>';
+  const t = p.sched[String(now.day)];
+  let end = null;
+  if (t && !t.closed && now.min >= t.open && now.min < t.close) end = t.close;
+  else {
+    const y = p.sched[String((now.day + 6) % 7)];
+    if (y && !y.closed && y.close > 1440 && now.min < y.close - 1440) end = y.close - 1440;
   }
-  return '<span class="st st-closed">영업시간 확인</span>';
+  if (end != null && end - now.min > 0 && end - now.min <= 60) return '<span class="st st-soon">곧 마감</span>';
+  return '<span class="st st-open">영업 중</span>';
 }
 function nRatings(p) {
   const items = [];
@@ -2741,10 +2752,15 @@ function nRecommend(p) {
 function nightList() {
   if (!nightData) return [];
   const now = nKstNow();
+  const q = (nightState.q || '').trim().toLowerCase();
   let list = nightData.items.filter(p => {
     if (nightState.area !== 'all' && p.area !== nightState.area) return false;
     if (nightState.cat !== 'all' && p.catGroup !== nightState.cat) return false;
-    if (nightState.status === 'open') { const st = nOpenState(p, now); return st === 'open' || p.is24; }
+    if (q) {
+      const hay = [p.name, p.cat, p.catLabel, p.areaLabel, p.dong, p.addr].filter(Boolean).join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    if (nightState.status === 'open') return nOpenState(p, now) === 'open';
     if (nightState.status === '24') return !!p.is24;
     if (nightState.status === 'dawn') return !p.is24 && p.maxClose <= 360;
     if (nightState.status === 'soju4') return p.sojuPrice != null && p.sojuPrice <= 4900;
@@ -2771,15 +2787,31 @@ function nightList() {
 }
 function nHoursHtml(p) {
   if (!p.hours) return '';
-  const lo = p.lastOrder && p.lastOrder !== '' ? '<span class="lo">라스트오더 ' + p.lastOrder + '</span>' : '';
-  return '<div class="n-hours"><span class="hd">영업시간</span>' + nStatusBadge(p, nKstNow()) + '<span>' + p.hours + '</span>' + lo + '</div>';
+  const now = nKstNow();
+  const t = p.sched && p.sched[String(now.day)];
+  // 라스트오더는 오늘 영업시간(sched[요일].lo)을 먼저 쓰고, 없을 때만 매장 공통값으로 대체한다.
+  const los = (t && !t.closed) ? (t.lo || []) : [];
+  let loText = '';
+  if (los.length) {
+    const pick = los.map(x => x % 1440).sort((a, b) => b - a)[0];
+    if (pick > 0) loText = String(Math.floor(pick / 60)).padStart(2, '0') + ':' + String(pick % 60).padStart(2, '0');
+  }
+  if (!loText && p.lastOrder) loText = p.lastOrder;
+  const lo = loText ? '<span class="lo">라스트오더 ' + loText + '</span>' : '';
+  const notice = p.notice ? '<p class="n-notice">⚠️ ' + p.notice + '</p>' : '';
+  return '<div class="n-hours"><span class="hd">영업시간</span>' + nStatusBadge(p, nKstNow()) + '<span>' + p.hours + '</span>' + lo + '</div>' + notice;
 }
 function nSojuHtml(p) { return ''; }
 function nightCard(p) {
   const now = nKstNow();
   const tel = p.phone ? '<a href="tel:' + p.phone.replace(/[^0-9+]/g, '') + '"><span class="btn-emoji">📞</span><span class="btn-txt">전화</span></a>' : '';
-  const kakao = 'https://map.kakao.com/link/map/' + encodeURIComponent(p.name) + ',' + p.lat + ',' + p.lng;
-  const naver = 'https://map.naver.com/p/search/' + encodeURIComponent(p.name);
+  // 지도는 이름 검색이 아니라 플레이스 ID 직접 링크 (ID가 없을 때만 이름 검색으로 대체)
+  const naver = p.id
+    ? 'https://map.naver.com/p/entry/place/' + encodeURIComponent(String(p.id))
+    : 'https://map.naver.com/p/search/' + encodeURIComponent(p.name);
+  const kakao = p.kakaoUrl
+    ? p.kakaoUrl.replace(/^http:\/\//, 'https://')
+    : 'https://map.kakao.com/link/map/' + encodeURIComponent(p.name) + ',' + p.lat + ',' + p.lng;
   return '<article class="night-card">' +
     '<div class="n-top"><div><div class="n-name">' + p.name + '</div>' +
     '<div class="n-sub">' + (p.cat || '') + (p.dong ? ' · ' + p.dong : '') + '</div></div>' +
@@ -2801,11 +2833,14 @@ function renderNight() {
   const now = nKstNow();
   document.getElementById('nightCount').textContent = list.length + '곳';
   if (!list.length) {
-    wrap.innerHTML = '<div class="empty-state">조건에 맞는 새벽 식당이 없어요. 다른 필터를 눌러보세요.</div>';
+    wrap.innerHTML = '<div class="empty-state">' + ((nightState.q || '').trim()
+      ? '&quot;' + (nightState.q || '').trim().replace(/[<>&]/g, '') + '&quot; 검색 결과가 없어요. 다른 이름이나 동네로 찾아보세요.'
+      : '조건에 맞는 새벽 식당이 없어요. 다른 필터를 눌러보세요.') + '</div>';
   } else {
     wrap.innerHTML = list.map(nightCard).join('');
   }
-  const openNow = nightData.items.filter(p => nOpenState(p, now) === 'open' || p.is24).length;
+  // 휴무일(정기휴무)인 24시간 매장은 '영업 중'으로 세지 않는다.
+  const openNow = nightData.items.filter(p => nOpenState(p, now) === 'open').length;
   document.getElementById('nightLive').innerHTML =
     '<span class="dot"></span><span class="txt">지금 영업 중 <b>' + openNow + '곳</b> / 전체 ' + nightData.items.length + '곳</span>' +
     '<span class="time">' + String(Math.floor(now.min / 60)).padStart(2, '0') + ':' + String(now.min % 60).padStart(2, '0') + ' 기준</span>';
@@ -2834,6 +2869,20 @@ function buildNightChips() {
       const b = e.target.closest('.pill'); if (!b) return;
       document.querySelectorAll('#nightStatusStrip .pill').forEach(x => x.classList.remove('active'));
       b.classList.add('active'); nightState.status = b.dataset.ns; renderNight();
+    });
+    const nqEl = document.getElementById('nightQ');
+    const nqClear = document.getElementById('nightQClear');
+    nqEl.addEventListener('input', () => {
+      nightState.q = nqEl.value;
+      nqClear.classList.toggle('show', nqEl.value.length > 0);
+      renderNight();
+    });
+    nqEl.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); nqEl.blur(); }
+      if (e.key === 'Escape') { nqEl.value = ''; nightState.q = ''; nqClear.classList.remove('show'); renderNight(); }
+    });
+    nqClear.addEventListener('click', () => {
+      nqEl.value = ''; nightState.q = ''; nqClear.classList.remove('show'); renderNight(); nqEl.focus();
     });
     document.getElementById('nightAreaStrip').addEventListener('click', e => {
       const b = e.target.closest('.pill'); if (!b) return;
@@ -3054,7 +3103,11 @@ document.querySelectorAll('.code-chip').forEach(btn => {
     if (navigator.share) {
       try {
         navigator.share({ title: SHARE_TITLE, text: SHARE_TEXT, url: SHARE_URL })
-          .catch(function () { shareFallback(); });
+          .catch(function (err) {
+            // 사용자가 공유 시트를 닫기만 한 경우(AbortError)는 실패가 아니므로 토스트를 띄우지 않는다.
+            if (err && err.name === 'AbortError') return;
+            shareFallback();
+          });
         return;
       } catch (_) { /* 공유 시트를 못 열면 복사로 넘어간다 */ }
     }
