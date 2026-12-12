@@ -2727,14 +2727,17 @@ function nStatusBadge(p, now) {
 }
 function nRatings(p) {
   const items = [];
-  if (p.naverRating != null) items.push(['naver', p.naverRating, p.naverRatingCount]);
-  if (p.kakaoRating != null) items.push(['kakao', p.kakaoRating, p.kakaoRatingCount]);
-  if (p.googleRating != null) items.push(['google', p.googleRating, p.googleRatingCount]);
+  if (p.naverRating != null || p.naverRatingCount) items.push(['naver', p.naverRating, p.naverRatingCount]);
+  if (p.kakaoRating != null || p.kakaoRatingCount) items.push(['kakao', p.kakaoRating, p.kakaoRatingCount]);
+  if (p.googleRating != null || p.googleRatingCount) items.push(['google', p.googleRating, p.googleRatingCount]);
   if (!items.length) return '<span class="ratings"><span class="rt-none">별점 정보 없음</span></span>';
-  return '<span class="ratings">' + items.map(([k, v, c]) =>
-    '<span class="rt rt-' + k + '" title="' + (k === 'naver' ? '네이버' : k === 'kakao' ? '카카오' : '구글') + ' 별점 ' + v + (c ? ' · 후기 ' + c + '건' : '') + '">' +
-    N_EMBLEM[k] + '<b>' + v + '</b>' + (c ? '<i>(' + (c >= 1000 ? (Math.round(c / 100) / 10) + '천' : cntFmt(c)) + ')</i>' : '') + '</span>')
-    .join('') + '</span>';
+  return '<span class="ratings">' + items.map(([k, v, c]) => {
+    const nm = k === 'naver' ? '네이버' : k === 'kakao' ? '카카오' : '구글';
+    const val = v != null ? '<b>' + v + '</b>' : '';
+    const cnt = c ? '<i>' + (v != null ? '(' : '리뷰 ') + (c >= 1000 ? (Math.round(c / 100) / 10) + '천' : cntFmt(c)) + (v != null ? ')' : '') + '</i>' : '';
+    return '<span class="rt rt-' + k + '" title="' + nm + (v != null ? ' 별점 ' + v : ' 별점 비공개') + (c ? ' · 후기 ' + c + '건' : '') + '">' +
+      N_EMBLEM[k] + val + cnt + '</span>';
+  }).join('') + '</span>';
 }
 function cntFmt(n) { return String(n); }
 function nAvg(p) {
@@ -2745,10 +2748,18 @@ function nAvg(p) {
 function nReviewSum(p) {
   return (Number(p.naverRatingCount) || 0) + (Number(p.kakaoRatingCount) || 0) + (Number(p.googleRatingCount) || 0);
 }
+function nRatedReviewSum(p) {
+  return (p.naverRating != null ? (Number(p.naverRatingCount) || 0) : 0) +
+    (p.kakaoRating != null ? (Number(p.kakaoRatingCount) || 0) : 0) +
+    (p.googleRating != null ? (Number(p.googleRatingCount) || 0) : 0);
+}
 function nRecommend(p) {
   const r = nAvg(p);
-  if (r == null) return -1;
-  return r * Math.log10(nReviewSum(p) + 10);
+  const cnt = nReviewSum(p);
+  if (r == null) return cnt > 0 ? Math.log10(cnt + 1) * 0.5 : -1;
+  // 베이지안 보정(리뷰 1~2개짜리 5.0 뻥튀기 방지) + 리뷰 수 가중치
+  const bayes = (r * cnt + 4.1 * 15) / (cnt + 15);
+  return bayes * Math.log10(cnt + 10);
 }
 function nightList() {
   if (!nightData) return [];
@@ -2768,7 +2779,13 @@ function nightList() {
     return true;
   });
   if (nightState.sort === 'rating') {
-    list.sort((a, b) => ((nAvg(b) ?? -1) - (nAvg(a) ?? -1)) || (nReviewSum(b) - nReviewSum(a)));
+    // 별점이 실제 매겨진 리뷰가 최소 5건 이상인 검증 매장을 우선 정렬(리뷰 1~2개짜리 5.0 독식 방지)
+    const rTier = (p) => {
+      const a = nAvg(p);
+      if (a == null) return 0;
+      return nRatedReviewSum(p) >= 5 ? 2 : 1;
+    };
+    list.sort((a, b) => (rTier(b) - rTier(a)) || ((nAvg(b) ?? -1) - (nAvg(a) ?? -1)) || (nReviewSum(b) - nReviewSum(a)));
   } else if (nightState.sort === 'reviews') {
     list.sort((a, b) => (nReviewSum(b) - nReviewSum(a)) || ((nAvg(b) ?? 0) - (nAvg(a) ?? 0)));
   } else if (nightState.sort === 'soju') {
