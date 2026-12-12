@@ -1041,13 +1041,13 @@
   }
   .n-actions { display: flex; gap: 6px; margin-top: 10px; }
   .n-actions a, .n-actions button {
-    flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    flex: 1 1 0; display: flex; align-items: center; justify-content: center; gap: 5px;
     text-decoration: none; border: 1px solid var(--border); background: var(--card-sub);
     color: var(--text); font-size: 12.5px; font-weight: 800; line-height: 1; padding: 10px 4px; border-radius: 10px; cursor: pointer;
   }
-  .n-actions .btn-ico { width: 13px; height: 13px; display: block; flex: 0 0 auto; }
-  .n-actions .btn-emoji { display: inline-block; font-size: 13px; line-height: 1; transform: translateY(1.5px); }
-  .n-actions .btn-txt { display: inline-block; transform: translateY(2px); }
+  .n-actions .btn-ico { width: 13px; height: 13px; display: block; flex-shrink: 0; }
+  .n-actions .btn-emoji { display: block; flex-shrink: 0; font-size: 13px; line-height: 1; }
+  .n-actions .btn-txt { display: block; }
   .n-actions .kakao { background: #fee500; border-color: #fee500; color: #3c1e1e; }
   .n-actions .naver { background: #03c75a; border-color: #03c75a; color: #ffffff; }
   .night-note { margin-top: 12px; font-size: 11.5px; color: var(--text-muted); line-height: 1.6; }
