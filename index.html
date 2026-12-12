@@ -2788,15 +2788,20 @@ function nightList() {
 function nHoursHtml(p) {
   if (!p.hours) return '';
   const now = nKstNow();
-  const t = p.sched && p.sched[String(now.day)];
-  // 라스트오더는 오늘 영업시간(sched[요일].lo)을 먼저 쓰고, 없을 때만 매장 공통값으로 대체한다.
+  const sched = p.sched || {};
+  const y = sched[String((now.day + 6) % 7)];
+  const spill = !!(y && !y.closed && y.close > 1440 && now.min < y.close - 1440);
+  const t = spill ? y : sched[String(now.day)];
+  // 라스트오더는 지금 열려 있는 그 영업일(자정 넘김 포함)의 값을 먼저 쓰고, 없을 때만 매장 공통값으로 대체한다.
+  const st = nOpenState(p, now);
+  const openNow = st === 'open' || st === 'break';
   const los = (t && !t.closed) ? (t.lo || []) : [];
   let loText = '';
-  if (los.length) {
+  if (openNow && los.length) {
     const pick = los.map(x => x % 1440).sort((a, b) => b - a)[0];
     if (pick > 0) loText = String(Math.floor(pick / 60)).padStart(2, '0') + ':' + String(pick % 60).padStart(2, '0');
   }
-  if (!loText && p.lastOrder) loText = p.lastOrder;
+  if (openNow && !loText && p.lastOrder) loText = p.lastOrder;
   const lo = loText ? '<span class="lo">라스트오더 ' + loText + '</span>' : '';
   const notice = p.notice ? '<p class="n-notice">⚠️ ' + p.notice + '</p>' : '';
   return '<div class="n-hours"><span class="hd">영업시간</span>' + nStatusBadge(p, nKstNow()) + '<span>' + p.hours + '</span>' + lo + '</div>' + notice;
