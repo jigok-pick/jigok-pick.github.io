@@ -2668,10 +2668,16 @@ function nBusHtml(p) {
   const stopBtn = '<button type="button" class="n-bus-stop" data-nstop="' + encodeURIComponent(m.stop) + '">📍 ' + m.stop + '</button>';
   if (m.dist >= 1500) {
     const nearPlant = p.km != null && p.km <= 3;
-    const walkTxt = m.dist <= 3000 ? '도보 약 ' + walk + '분' : '도보로는 무리';
+    if (m.dist > 3000) {
+      const plantTxt = p.km != null ? (nearPlant ? ' · 공장 인근' : ' · 공장에서 ' + p.km + 'km') : '';
+      return '<div class="n-bus far">' +
+        '<div class="n-bus-main"><span class="bi">🚗</span>자차 권장' + plantTxt + '</div>' +
+        '<div class="n-bus-sub">가장 가까운 정류장 ' + car + ' · ' + stopBtn + ' (' + (m.dist / 1000).toFixed(1) + 'km)</div>' +
+        '</div>';
+    }
     return '<div class="n-bus far">' +
       '<div class="n-bus-main"><span class="bi">🚌</span>가장 가까운 정류장: ' + car + ' · ' + stopBtn + '</div>' +
-      '<div class="n-bus-sub">' + (nearPlant ? '공장 인근 · ' : '') + (m.dist / 1000).toFixed(1) + 'km · ' + walkTxt + (days ? ' · ' + days : '') + '</div>' +
+      '<div class="n-bus-sub">' + (nearPlant ? '공장 인근 · ' : '') + (m.dist / 1000).toFixed(1) + 'km · 도보 약 ' + walk + '분' + (days ? ' · ' + days : '') + '</div>' +
       '</div>';
   }
   return '<div class="n-bus">' +
