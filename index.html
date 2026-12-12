@@ -2748,6 +2748,10 @@ function nAvg(p) {
 function nReviewSum(p) {
   return (Number(p.naverRatingCount) || 0) + (Number(p.kakaoRatingCount) || 0) + (Number(p.googleRatingCount) || 0);
 }
+// 네이버·카카오·구글 중 하나라도 별점 3.0 이하가 있으면 추천순에서 제일 뒤로 보낸다(영업 중 여부와 무관).
+function hasLowRating(p) {
+  return [p.naverRating, p.kakaoRating, p.googleRating].some(x => x != null && x > 0 && x <= 3.0);
+}
 function nRatedReviewSum(p) {
   return (p.naverRating != null ? (Number(p.naverRatingCount) || 0) : 0) +
     (p.kakaoRating != null ? (Number(p.kakaoRatingCount) || 0) : 0) +
@@ -2799,14 +2803,17 @@ function nightList() {
   } else if (nightState.sort === 'distance') {
     list.sort((a, b) => ((nBusFor(a) || {}).dist ?? 99999) - ((nBusFor(b) || {}).dist ?? 99999));
   } else {
-    // 추천순: 새벽에 당장 갈 수 있는 곳이 먼저. 영업 중 → 브레이크 → 그 외(휴무·종료·확인) 순으로 묶고,
+    // 추천순: 새벽에 당장 갈 수 있는 곳이 먼저. 네이버·카카오·구글 중 별점 3.0 이하가 하나라도 있는 매장은
+    // 영업 중이어도 제일 뒷 그룹으로 보내고, 나머지는 영업 중 → 브레이크 → 그 외(휴무·종료·확인) 순으로 묶는다.
     // 각 묶음 안에서는 네이버 별점이 공개된 매장을 먼저, 그 안에서 기존 베이지안 추천 점수 순으로 정렬한다.
     const openTier = (p) => {
       const st = nOpenState(p, now);
       return st === 'open' ? 0 : st === 'break' ? 1 : 2;
     };
     const ratedTier = (p) => p.naverRating != null ? 0 : 1;
-    list.sort((a, b) => (openTier(a) - openTier(b)) || (ratedTier(a) - ratedTier(b)) || (nRecommend(b) - nRecommend(a)) || (nReviewSum(b) - nReviewSum(a)));
+    // 별점 3.0 이하가 한 곳이라도 있는 매장은 영업 중/휴무와 상관없이 제일 뒷 그룹으로 내린다.
+    const lowTier = (p) => hasLowRating(p) ? 1 : 0;
+    list.sort((a, b) => (lowTier(a) - lowTier(b)) || (openTier(a) - openTier(b)) || (ratedTier(a) - ratedTier(b)) || (nRecommend(b) - nRecommend(a)) || (nReviewSum(b) - nReviewSum(a)));
   }
   return list;
 }
