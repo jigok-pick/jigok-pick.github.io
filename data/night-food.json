@@ -931,9 +931,9 @@
   {
    "id": "2087095808",
    "name": "방울호프",
-   "cat": "포장마차",
-   "catGroup": "etc",
-   "catLabel": "기타",
+   "cat": "맥주·호프",
+   "catGroup": "ju",
+   "catLabel": "포차·주점",
    "area": "town",
    "areaLabel": "서산 시내",
    "dong": "읍내동",
