@@ -2876,10 +2876,21 @@ function renderNight() {
   } else {
     wrap.innerHTML = list.map(nightCard).join('');
   }
+  // 요약 줄은 지금 화면에 적용된 지역·업종·검색어 범위 기준으로 센다(상태 필터 '영업 중' 토글과는 무관).
+  const scoped = nightData.items.filter(p => {
+    if (nightState.area !== 'all' && p.area !== nightState.area) return false;
+    if (nightState.cat !== 'all' && p.catGroup !== nightState.cat) return false;
+    const qq = (nightState.q || '').trim().toLowerCase();
+    if (qq) {
+      const hay = [p.name, p.cat, p.catLabel, p.areaLabel, p.dong, p.addr].filter(Boolean).join(' ').toLowerCase();
+      if (!hay.includes(qq)) return false;
+    }
+    return true;
+  });
   // 휴무일(정기휴무)인 24시간 매장은 '영업 중'으로 세지 않는다.
-  const openNow = nightData.items.filter(p => nOpenState(p, now) === 'open').length;
+  const openNow = scoped.filter(p => nOpenState(p, now) === 'open').length;
   document.getElementById('nightLive').innerHTML =
-    '<span class="dot"></span><span class="txt">지금 영업 중 <b>' + openNow + '곳</b> / 전체 ' + nightData.items.length + '곳</span>' +
+    '<span class="dot"></span><span class="txt">지금 영업 중 <b>' + openNow + '곳</b> / 전체 ' + scoped.length + '곳</span>' +
     '<span class="time">' + String(Math.floor(now.min / 60)).padStart(2, '0') + ':' + String(now.min % 60).padStart(2, '0') + ' 기준</span>';
 }
 function buildNightChips() {
@@ -2890,7 +2901,9 @@ function buildNightChips() {
     return '<button class="pill' + (nightState.area === k ? ' active' : '') + '" data-na="' + k + '">' + l + (k === 'all' ? ' ' + n : '') + '</button>';
   }).join('');
   catStrip.innerHTML = N_CATS.map(([k, l]) => {
-    const n = k === 'all' ? nightData.items.length : nightData.items.filter(p => p.catGroup === k).length;
+    // 업종 칩 숫자는 선택된 지역 범위 기준(지역을 바꾸면 함께 갱신된다)
+    const base = nightState.area === 'all' ? nightData.items : nightData.items.filter(p => p.area === nightState.area);
+    const n = k === 'all' ? base.length : base.filter(p => p.catGroup === k).length;
     return '<button class="pill' + (nightState.cat === k ? ' active' : '') + '" data-nc="' + k + '">' + (k === 'all' ? '업종 전체 ' + n : l) + '</button>';
   }).join('');
 }
@@ -3058,6 +3071,11 @@ document.querySelectorAll('.code-chip').forEach(btn => {
       localStorage.setItem('jigok_uv_ever', '1');
       ping('uv-total');
     }
+    // #night 로 바로 들어오거나 마지막 탭이 새벽이어서 새벽 탭이 열린 채 로드된 경우도 한 번 센다.
+    (function () {
+      const p = document.getElementById('view-night');
+      if (p && p.classList.contains('active')) window.trackJigok('night-tab');
+    })();
     document.addEventListener('click', function (e) {
       const t = e.target;
       if (!t || !t.closest) return;
@@ -3069,6 +3087,12 @@ document.querySelectorAll('.code-chip').forEach(btn => {
         window.trackJigok('night-tab');
       } else if (t.closest('.nav-btn[data-view="deals"]')) {
         window.trackJigok('deals-tab');
+      } else if (t.closest('.night-card a[href^="tel:"]')) {
+        window.trackJigok('night-call');
+      } else if (t.closest('.night-card a.naver')) {
+        window.trackJigok('night-naver');
+      } else if (t.closest('.night-card a.kakao')) {
+        window.trackJigok('night-kakao');
       } else if (t.closest('.deal-card')) {
         window.trackJigok('deals-click');
       } else if (t.closest('#dealCoupangGo, .deal-direct-card')) {
