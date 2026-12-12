@@ -1,0 +1,4416 @@
+{
+ "updated": "2026-12-12",
+ "updatedLabel": "2026-12-12 기준 · 50곳",
+ "source": "네이버 플레이스·카카오맵·구글 지도·공공데이터(지방행정 인허가) (영업시간 2026-12-11 · 별점 2026-12-12 · 전화번호 2026-12-12 확인)",
+ "plant": {
+  "name": "현대트랜시스 지곡공장",
+  "lat": 36.85743,
+  "lng": 126.439667
+ },
+ "note": "서산시 음식점 2,495곳의 영업시간을 네이버 플레이스·카카오맵·구글 지도에서 2026-12-11에 하나씩 확인해, 문 닫는 시각이 새벽 3시(03:00) 이후인 곳만 남겼어요. 별점은 2026-12-12에 카카오맵 52곳·구글 지도 52곳을 매장 주소까지 대조해 다시 확인해, 각 플랫폼에 공개된 값만 넣었어요. 별점을 공개하지 않거나(네이버 일부), 리뷰가 없거나, 그 플랫폼에 매장이 등록되지 않은 곳은 그 항목을 비워 두었고 사유는 ratingNotes에 적었어요. 매장 사정(휴무·재료 소진·라스트오더)에 따라 달라질 수 있으니 출발 전에 전화로 한 번 확인하는 걸 권해요. 비어 있던 전화번호 24곳은 2026-12-12에 네이버 플레이스 안심번호·카카오맵 매장 등록번호·지방행정 인허가 데이터를 교차 확인해 실제로 공개된 번호만 넣었고, 번호를 공개하지 않은 매장은 비워 두고 사유를 phoneNotes에 적었어요. 0507로 시작하는 번호는 네이버 안심번호로, 매장 대표번호로 연결돼요. 소주 가격은 2026-12-12에 메뉴판 사진·플레이스 메뉴로 확인된 24곳만 표시하고, 확인되지 않은 곳은 가격을 비워 두었어요.",
+ "counts": {
+  "total": 50,
+  "is24": 8,
+  "withPhone": 50,
+  "withSoju": 24
+ },
+ "items": [
+  {
+   "id": "2081791619",
+   "name": "돼지꽁꽁",
+   "cat": "돼지고기구이",
+   "catGroup": "gogi",
+   "catLabel": "고기·구이",
+   "area": "jigok",
+   "areaLabel": "지곡·성연",
+   "dong": "지곡면",
+   "addr": "충청남도 서산시 지곡면 충의로 762-78 상가동 1층 115호",
+   "phone": "041-664-4958",
+   "lat": 36.8416997,
+   "lng": 126.4462197,
+   "km": 1.8,
+   "sched": {
+    "5": {
+     "open": 960,
+     "close": 1680,
+     "br": [],
+     "lo": [
+      1620
+     ]
+    },
+    "6": {
+     "open": 960,
+     "close": 1680,
+     "br": [],
+     "lo": [
+      1620
+     ]
+    },
+    "0": {
+     "closed": true
+    },
+    "1": {
+     "open": 960,
+     "close": 1680,
+     "br": [],
+     "lo": [
+      1620
+     ]
+    },
+    "2": {
+     "open": 960,
+     "close": 1680,
+     "br": [],
+     "lo": [
+      1620
+     ]
+    },
+    "3": {
+     "open": 960,
+     "close": 1680,
+     "br": [],
+     "lo": [
+      1620
+     ]
+    },
+    "4": {
+     "open": 960,
+     "close": 1680,
+     "br": [],
+     "lo": [
+      1620
+     ]
+    }
+   },
+   "is24": false,
+   "lateDays": [
+    5,
+    6,
+    1,
+    2,
+    3,
+    4
+   ],
+   "maxClose": 1680,
+   "hours": "월·화·수·목·금·토 16:00~04:00 · 일 휴무",
+   "lastOrder": "03:00",
+   "src": "naver",
+   "naverRating": null,
+   "naverRatingCount": 17,
+   "kakaoRating": null,
+   "kakaoRatingCount": null,
+   "kakaoUrl": "http://place.map.kakao.com/1637596328",
+   "googleRating": null,
+   "googleRatingCount": null,
+   "googlePlaceId": "ChIJL93KTABbejURJKT90iyyz2o",
+   "sojuPrice": 5000,
+   "sojuEvidenceDate": "2026-08-12",
+   "sojuEvidenceType": "카카오맵 메뉴 사진"
+  },
+  {
+   "id": "1664571989",
+   "name": "본가왕뼈감자탕 서산테크노점",
+   "cat": "감자탕",
+   "catGroup": "gamjatang",
+   "catLabel": "감자탕·탕",
+   "area": "jigok",
+   "areaLabel": "지곡·성연",
+   "dong": "성연면",
+   "addr": "충청남도 서산시 성연면 성연2로 35-3",
+   "phone": "041-666-1223",
+   "lat": 36.8277212,
+   "lng": 126.4444649,
+   "km": 3.3,
+   "sched": {
+    "5": {
+     "open": 0,
+     "close": 1440,
+     "br": [],
+     "lo": []
+    },
+    "6": {
+     "open": 0,
+     "close": 1440,
+     "br": [],
+     "lo": []
+    },
+    "0": {
+     "open": 0,
+     "close": 1440,
+     "br": [],
+     "lo": []
+    },
+    "1": {
+     "closed": true
+    },
+    "2": {
+     "open": 0,
+     "close": 1440,
+     "br": [],
+     "lo": []
+    },
+    "3": {
+     "open": 0,
+     "close": 1440,
+     "br": [],
+     "lo": []
+    },
+    "4": {
+     "open": 0,
+     "close": 1440,
+     "br": [],
+     "lo": []
+    }
+   },
+   "is24": true,
+   "lateDays": [
+    5,
+    6,
+    0,
+    2,
+    3,
+    4
+   ],
+   "maxClose": 1440,
+   "hours": "일·화·수·목·금·토 24시간 · 월 휴무",
+   "lastOrder": "",
+   "src": "naver",
+   "naverRating": null,
+   "naverRatingCount": 102,
+   "kakaoRating": 4.0,
+   "kakaoRatingCount": 4,
+   "kakaoUrl": "http://place.map.kakao.com/335103527",
+   "googleRating": 4.5,
+   "googleRatingCount": 6,
+   "googlePlaceId": "ChIJu3RDclhRejURvS_5VBTjuQg",
+   "sojuPrice": null
+  },
+  {
+   "id": "1326884566",
+   "name": "닭장수후라이드 성연점",
+   "cat": "치킨,닭강정",
+   "catGroup": "chicken",
+   "catLabel": "치킨·닭",
+   "area": "jigok",
+   "areaLabel": "지곡·성연",
+   "dong": "성연면",
+   "addr": "충청남도 서산시 성연면 성연2로 6-5 다안빌 1층",
+   "phone": "041-663-7774",
+   "lat": 36.8273048,
+   "lng": 126.4466416,
+   "km": 3.4,
+   "sched": {
+    "1": {
+     "open": 900,
+     "close": 1650,
+     "br": [],
+     "lo": []
+    },
+    "2": {
+     "open": 900,
+     "close": 1650,
+     "br": [],
+     "lo": []
+    },
+    "3": {
+     "open": 900,
+     "close": 1650,
+     "br": [],
+     "lo": []
+    },
+    "4": {
+     "open": 900,
+     "close": 1650,
+     "br": [],
+     "lo": []
+    },
+    "5": {
+     "open": 900,
+     "close": 1650,
+     "br": [],
+     "lo": []
+    },
+    "6": {
+     "open": 900,
+     "close": 1650,
+     "br": [],
+     "lo": []
+    },
+    "0": {
+     "open": 900,
+     "close": 1650,
+     "br": [],
+     "lo": []
+    }
+   },
+   "is24": false,
+   "lateDays": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    0
+   ],
+   "maxClose": 1650,
+   "hours": "일·월·화·수·목·금·토 15:00~03:30",
+   "lastOrder": "",
+   "src": "google",
+   "naverRating": null,
+   "naverRatingCount": 153,
+   "kakaoRating": null,
+   "kakaoRatingCount": null,
+   "kakaoUrl": "http://place.map.kakao.com/1841287247",
+   "googleRating": null,
+   "googleRatingCount": null,
+   "googlePlaceId": "ChIJ-62W9ktbejUR4UME6_35U6U",
+   "sojuPrice": null
+  },
+  {
+   "id": "1679738354",
+   "name": "대동집 테크노밸리점",
+   "cat": "요리주점",
+   "catGroup": "ju",
+   "catLabel": "포차·주점",
+   "area": "jigok",
+   "areaLabel": "지곡·성연",
+   "dong": "성연면",
+   "addr": "충청남도 서산시 성연면 성연3로 105",
+   "phone": "041-681-5629",
+   "lat": 36.8278431,
+   "lng": 126.4470458,
+   "km": 3.4,
+   "sched": {
+    "5": {
+     "open": 990,
+     "close": 1740,
+     "br": [],
+     "lo": [
+      1620
+     ]
+    },
+    "6": {
+     "open": 990,
+     "close": 1740,
+     "br": [],
+     "lo": [
+      1620
+     ]
+    },
+    "0": {
+     "closed": true
+    },
+    "1": {
+     "open": 990,
+     "close": 1740,
+     "br": [],
+     "lo": [
+      1620
+     ]
+    },
+    "2": {
+     "open": 990,
+     "close": 1740,
+     "br": [],
+     "lo": [
+      1620
+     ]
+    },
+    "3": {
+     "open": 990,
+     "close": 1740,
+     "br": [],
+     "lo": [
+      1620
+     ]
+    },
+    "4": {
+     "open": 990,
+     "close": 1740,
+     "br": [],
+     "lo": [
+      1620
+     ]
+    }
+   },
+   "is24": false,
+   "lateDays": [
+    5,
+    6,
+    1,
+    2,
+    3,
+    4
+   ],
+   "maxClose": 1740,
+   "hours": "월·화·수·목·금·토 16:30~05:00 · 일 휴무",
+   "lastOrder": "03:00",
+   "src": "naver",
+   "naverRating": null,
+   "naverRatingCount": 186,
+   "kakaoRating": 2.3,
+   "kakaoRatingCount": 3,
+   "kakaoUrl": "http://place.map.kakao.com/708471186",
+   "googleRating": 4.1,
+   "googleRatingCount": 21,
+   "googlePlaceId": "ChIJCZXD4etbejURvw35WQZqD14",
+   "sojuPrice": null
+  },
+  {
+   "id": "1961097008",
+   "name": "서산수육국밥앤돈까스 성연점",
+   "cat": "한식",
+   "catGroup": "etc",
+   "catLabel": "기타",
+   "area": "jigok",
+   "areaLabel": "지곡·성연",
+   "dong": "성연면",
+   "addr": "충청남도 서산시 성연면 성연5로 25 1층",
+   "phone": "041-665-3034",
+   "lat": 36.8192306,
+   "lng": 126.4492314,
+   "km": 4.3,
+   "sched": {
+    "5": {
+     "open": 1020,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "6": {
+     "open": 1020,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "0": {
+     "closed": true
+    },
+    "1": {
+     "open": 1020,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "2": {
+     "open": 1020,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "3": {
+     "open": 1020,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "4": {
+     "open": 1020,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    }
+   },
+   "is24": false,
+   "lateDays": [
+    5,
+    6,
+    1,
+    2,
+    3,
+    4
+   ],
+   "maxClose": 1740,
+   "hours": "월·화·수·목·금·토 17:00~05:00 · 일 휴무",
+   "lastOrder": "",
+   "src": "naver",
+   "naverRating": null,
+   "naverRatingCount": 3,
+   "kakaoRating": null,
+   "kakaoRatingCount": null,
+   "kakaoUrl": null,
+   "googleRating": null,
+   "googleRatingCount": null,
+   "sojuPrice": null
+  },
+  {
+   "id": "2083031851",
+   "name": "족발참잘하는집",
+   "cat": "족발,보쌈",
+   "catGroup": "gamjatang",
+   "catLabel": "감자탕·탕",
+   "area": "town",
+   "areaLabel": "서산 시내",
+   "dong": "읍내동",
+   "addr": "충청남도 서산시 문화로 83 1층",
+   "phone": "0507-1304-2744",
+   "lat": 36.7876424,
+   "lng": 126.4458196,
+   "km": 7.8,
+   "sched": {
+    "5": {
+     "open": 900,
+     "close": 1620,
+     "br": [],
+     "lo": [
+      1590
+     ]
+    },
+    "6": {
+     "open": 900,
+     "close": 1560,
+     "br": [],
+     "lo": [
+      1530
+     ]
+    },
+    "0": {
+     "open": 720,
+     "close": 1560,
+     "br": [],
+     "lo": [
+      1530
+     ]
+    },
+    "1": {
+     "open": 900,
+     "close": 1620,
+     "br": [],
+     "lo": [
+      1590
+     ]
+    },
+    "2": {
+     "open": 900,
+     "close": 1620,
+     "br": [],
+     "lo": [
+      1590
+     ]
+    },
+    "3": {
+     "open": 900,
+     "close": 1620,
+     "br": [],
+     "lo": [
+      1590
+     ]
+    },
+    "4": {
+     "open": 900,
+     "close": 1620,
+     "br": [],
+     "lo": [
+      1590
+     ]
+    }
+   },
+   "is24": false,
+   "lateDays": [
+    5,
+    1,
+    2,
+    3,
+    4
+   ],
+   "maxClose": 1620,
+   "hours": "일 12:00~02:00 · 월·화·수·목·금 15:00~03:00 · 토 15:00~02:00",
+   "lastOrder": "02:30",
+   "src": "naver",
+   "naverRating": null,
+   "naverRatingCount": 5,
+   "kakaoRating": null,
+   "kakaoRatingCount": null,
+   "kakaoUrl": "http://place.map.kakao.com/133239328",
+   "googleRating": null,
+   "googleRatingCount": null,
+   "sojuPrice": null
+  },
+  {
+   "id": "1099112023",
+   "name": "반뜰",
+   "cat": "생선회",
+   "catGroup": "etc",
+   "catLabel": "기타",
+   "area": "town",
+   "areaLabel": "서산 시내",
+   "dong": "읍내동",
+   "addr": "충청남도 서산시 문화로 69 1층",
+   "phone": "041-664-6203",
+   "lat": 36.7871927,
+   "lng": 126.4471845,
+   "km": 7.8,
+   "sched": {
+    "5": {
+     "open": 990,
+     "close": 1680,
+     "br": [],
+     "lo": []
+    },
+    "6": {
+     "open": 990,
+     "close": 1680,
+     "br": [],
+     "lo": []
+    },
+    "0": {
+     "open": 990,
+     "close": 1680,
+     "br": [],
+     "lo": []
+    },
+    "1": {
+     "open": 990,
+     "close": 1680,
+     "br": [],
+     "lo": []
+    },
+    "2": {
+     "closed": true
+    },
+    "3": {
+     "open": 990,
+     "close": 1680,
+     "br": [],
+     "lo": []
+    },
+    "4": {
+     "open": 990,
+     "close": 1680,
+     "br": [],
+     "lo": []
+    }
+   },
+   "is24": false,
+   "lateDays": [
+    5,
+    6,
+    0,
+    1,
+    3,
+    4
+   ],
+   "maxClose": 1680,
+   "hours": "일·월·수·목·금·토 16:30~04:00 · 화 휴무",
+   "lastOrder": "",
+   "src": "naver",
+   "naverRating": 4.58,
+   "naverRatingCount": 71,
+   "kakaoRating": null,
+   "kakaoRatingCount": null,
+   "kakaoUrl": "http://place.map.kakao.com/421570229",
+   "googleRating": 4.2,
+   "googleRatingCount": 18,
+   "googlePlaceId": "ChIJZ9xpwyVdejUREq-21Q5QSdA",
+   "sojuPrice": 5000,
+   "sojuEvidenceDate": "2025-12-27",
+   "sojuEvidenceType": "네이버 블로그 주문내역"
+  },
+  {
+   "id": "1860294657",
+   "name": "정안이네야식",
+   "cat": "한식",
+   "catGroup": "etc",
+   "catLabel": "기타",
+   "area": "town",
+   "areaLabel": "서산 시내",
+   "dong": "읍내동",
+   "addr": "충남 서산시 부춘1로 28 1층",
+   "phone": "041-665-1535",
+   "lat": 36.7841222,
+   "lng": 126.445156,
+   "km": 8.2,
+   "sched": {
+    "5": {
+     "open": 990,
+     "close": 1680,
+     "br": [],
+     "lo": []
+    },
+    "6": {
+     "open": 990,
+     "close": 1680,
+     "br": [],
+     "lo": []
+    },
+    "0": {
+     "open": 990,
+     "close": 1680,
+     "br": [],
+     "lo": []
+    },
+    "1": {
+     "open": 990,
+     "close": 1680,
+     "br": [],
+     "lo": []
+    },
+    "2": {
+     "open": 990,
+     "close": 1680,
+     "br": [],
+     "lo": []
+    },
+    "3": {
+     "open": 990,
+     "close": 1680,
+     "br": [],
+     "lo": []
+    },
+    "4": {
+     "open": 990,
+     "close": 1680,
+     "br": [],
+     "lo": []
+    }
+   },
+   "is24": false,
+   "lateDays": [
+    5,
+    6,
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "maxClose": 1680,
+   "hours": "일·월·화·수·목·금·토 16:30~04:00",
+   "lastOrder": "",
+   "src": "kakao",
+   "naverRating": null,
+   "naverRatingCount": 7,
+   "kakaoRating": 5.0,
+   "kakaoRatingCount": 1,
+   "kakaoUrl": "http://place.map.kakao.com/1265031943",
+   "googleRating": null,
+   "googleRatingCount": null,
+   "sojuPrice": 4000,
+   "sojuEvidenceDate": "2024-05-24",
+   "sojuEvidenceType": "카카오맵 메뉴 사진"
+  },
+  {
+   "id": "1174836261",
+   "name": "노걸대 감자탕 대산점",
+   "cat": "감자탕",
+   "catGroup": "gamjatang",
+   "catLabel": "감자탕·탕",
+   "area": "daesan",
+   "areaLabel": "대산",
+   "dong": "대산읍",
+   "addr": "충청남도 서산시 대산읍 충의로 1889",
+   "phone": "041-663-8600",
+   "lat": 36.9342297,
+   "lng": 126.4368557,
+   "km": 8.5,
+   "sched": {
+    "5": {
+     "open": 0,
+     "close": 1440,
+     "br": [],
+     "lo": []
+    },
+    "6": {
+     "open": 0,
+     "close": 1440,
+     "br": [],
+     "lo": []
+    },
+    "0": {
+     "open": 0,
+     "close": 1440,
+     "br": [],
+     "lo": []
+    },
+    "1": {
+     "open": 0,
+     "close": 1440,
+     "br": [],
+     "lo": []
+    },
+    "2": {
+     "open": 0,
+     "close": 1440,
+     "br": [],
+     "lo": []
+    },
+    "3": {
+     "closed": true
+    },
+    "4": {
+     "open": 0,
+     "close": 1440,
+     "br": [],
+     "lo": []
+    }
+   },
+   "is24": true,
+   "lateDays": [
+    5,
+    6,
+    0,
+    1,
+    2,
+    4
+   ],
+   "maxClose": 1440,
+   "hours": "일·월·화·목·금·토 24시간 · 수 휴무",
+   "lastOrder": "",
+   "src": "naver",
+   "naverRating": null,
+   "naverRatingCount": 30,
+   "kakaoRating": null,
+   "kakaoRatingCount": null,
+   "kakaoUrl": "http://place.map.kakao.com/20167490",
+   "googleRating": 4.2,
+   "googleRatingCount": 5,
+   "googlePlaceId": "ChIJAWgudgBRejUR3EPLy3wnO9o",
+   "sojuPrice": 5000,
+   "sojuEvidenceDate": "2025-12-25",
+   "sojuEvidenceType": "카카오맵 메뉴 사진"
+  },
+  {
+   "id": "17260175",
+   "name": "서산야식",
+   "cat": "야식",
+   "catGroup": "ju",
+   "catLabel": "포차·주점",
+   "area": "town",
+   "areaLabel": "서산 시내",
+   "dong": "동문동",
+   "addr": "충남 서산시 율지11로 22",
+   "phone": "+82 41-667-7573",
+   "lat": 36.7817057,
+   "lng": 126.4609103,
+   "km": 8.6,
+   "sched": {
+    "5": {
+     "open": 1020,
+     "close": 1680,
+     "br": [],
+     "lo": []
+    },
+    "6": {
+     "open": 1020,
+     "close": 1680,
+     "br": [],
+     "lo": []
+    },
+    "0": {
+     "open": 1020,
+     "close": 1680,
+     "br": [],
+     "lo": []
+    },
+    "1": {
+     "open": 1020,
+     "close": 1680,
+     "br": [],
+     "lo": []
+    },
+    "2": {
+     "open": 1020,
+     "close": 1680,
+     "br": [],
+     "lo": []
+    },
+    "3": {
+     "open": 1020,
+     "close": 1680,
+     "br": [],
+     "lo": []
+    },
+    "4": {
+     "open": 1020,
+     "close": 1680,
+     "br": [],
+     "lo": []
+    }
+   },
+   "is24": false,
+   "lateDays": [
+    5,
+    6,
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "maxClose": 1680,
+   "hours": "일·월·화·수·목·금·토 17:00~04:00",
+   "lastOrder": "",
+   "src": "kakao",
+   "naverRating": null,
+   "naverRatingCount": 140,
+   "kakaoRating": 4.3,
+   "kakaoRatingCount": 4,
+   "kakaoUrl": "http://place.map.kakao.com/9105200",
+   "googleRating": 3.7,
+   "googleRatingCount": 29,
+   "googlePlaceId": "ChIJyXt84OZcejURWcB3ZrPLPZw",
+   "sojuPrice": 5000,
+   "sojuEvidenceDate": "2025-02-14",
+   "sojuEvidenceType": "카카오맵 메뉴 사진"
+  },
+  {
+   "id": "2011210847",
+   "name": "마루생고기",
+   "cat": "육류,고기요리",
+   "catGroup": "gogi",
+   "catLabel": "고기·구이",
+   "area": "town",
+   "areaLabel": "서산 시내",
+   "dong": "읍내동",
+   "addr": "충청남도 서산시 번화2로 13 1층",
+   "phone": "0507-1346-7664",
+   "lat": 36.7805735,
+   "lng": 126.4502501,
+   "km": 8.6,
+   "sched": {
+    "5": {
+     "open": 960,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "6": {
+     "open": 960,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "0": {
+     "closed": true
+    },
+    "1": {
+     "open": 960,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "2": {
+     "open": 960,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "3": {
+     "open": 960,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "4": {
+     "open": 960,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    }
+   },
+   "is24": false,
+   "lateDays": [
+    5,
+    6,
+    1,
+    2,
+    3,
+    4
+   ],
+   "maxClose": 1740,
+   "hours": "월·화·수·목·금·토 16:00~05:00 · 일 휴무",
+   "lastOrder": "",
+   "src": "naver",
+   "naverRating": null,
+   "naverRatingCount": 17,
+   "kakaoRating": null,
+   "kakaoRatingCount": null,
+   "kakaoUrl": "http://place.map.kakao.com/1832402758",
+   "googleRating": null,
+   "googleRatingCount": null,
+   "sojuPrice": null
+  },
+  {
+   "id": "1005128227",
+   "name": "금호연탄갈비",
+   "cat": "육류,고기요리",
+   "catGroup": "gogi",
+   "catLabel": "고기·구이",
+   "area": "town",
+   "areaLabel": "서산 시내",
+   "dong": "읍내동",
+   "addr": "충청남도 서산시 번화2로 15",
+   "phone": "041-669-8479",
+   "lat": 36.7806252,
+   "lng": 126.4504654,
+   "km": 8.6,
+   "sched": {
+    "5": {
+     "open": 1020,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "6": {
+     "open": 1020,
+     "close": 1440,
+     "br": [],
+     "lo": []
+    },
+    "0": {
+     "closed": true
+    },
+    "1": {
+     "open": 1020,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "2": {
+     "open": 1020,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "3": {
+     "open": 1020,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "4": {
+     "open": 1020,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    }
+   },
+   "is24": false,
+   "lateDays": [
+    5,
+    1,
+    2,
+    3,
+    4
+   ],
+   "maxClose": 1740,
+   "hours": "월·화·수·목·금 17:00~05:00 · 토 17:00~00:00 · 일 휴무",
+   "lastOrder": "",
+   "src": "naver",
+   "naverRating": null,
+   "naverRatingCount": 115,
+   "kakaoRating": 4.4,
+   "kakaoRatingCount": 10,
+   "kakaoUrl": "http://place.map.kakao.com/233534348",
+   "googleRating": 4.7,
+   "googleRatingCount": 18,
+   "googlePlaceId": "ChIJsxC0jdhcejURjwWQ-It1SDo",
+   "sojuPrice": 5000,
+   "sojuEvidenceDate": "2026-02-06",
+   "sojuEvidenceType": "카카오맵 메뉴 사진"
+  },
+  {
+   "id": "2087095808",
+   "name": "방울포차",
+   "cat": "포장마차",
+   "catGroup": "etc",
+   "catLabel": "기타",
+   "area": "town",
+   "areaLabel": "서산 시내",
+   "dong": "읍내동",
+   "addr": "충청남도 서산시 읍내1로 36 1층 104호",
+   "phone": "010-3153-9396",
+   "lat": 36.7803193,
+   "lng": 126.4509824,
+   "km": 8.6,
+   "sched": {
+    "5": {
+     "open": 1140,
+     "close": 1800,
+     "br": [],
+     "lo": [
+      1710
+     ]
+    },
+    "6": {
+     "open": 1140,
+     "close": 1800,
+     "br": [],
+     "lo": [
+      1710
+     ]
+    },
+    "0": {
+     "closed": true
+    },
+    "1": {
+     "open": 1140,
+     "close": 1800,
+     "br": [],
+     "lo": [
+      1710
+     ]
+    },
+    "2": {
+     "open": 1140,
+     "close": 1800,
+     "br": [],
+     "lo": [
+      1710
+     ]
+    },
+    "3": {
+     "open": 1140,
+     "close": 1800,
+     "br": [],
+     "lo": [
+      1710
+     ]
+    },
+    "4": {
+     "open": 1140,
+     "close": 1800,
+     "br": [],
+     "lo": [
+      1710
+     ]
+    }
+   },
+   "is24": false,
+   "lateDays": [
+    5,
+    6,
+    1,
+    2,
+    3,
+    4
+   ],
+   "maxClose": 1800,
+   "hours": "월·화·수·목·금·토 19:00~06:00 · 일 휴무",
+   "lastOrder": "04:30",
+   "src": "naver",
+   "naverRating": null,
+   "naverRatingCount": 0,
+   "kakaoRating": null,
+   "kakaoRatingCount": null,
+   "kakaoUrl": "http://place.map.kakao.com/1347838911",
+   "googleRating": null,
+   "googleRatingCount": null,
+   "sojuPrice": null
+  },
+  {
+   "id": "87258301",
+   "name": "햄버거",
+   "cat": "햄버거",
+   "catGroup": "bunsik",
+   "catLabel": "분식·김밥",
+   "area": "town",
+   "areaLabel": "서산 시내",
+   "dong": "읍내동",
+   "addr": "충청남도 서산시 번화2로 22 햄버거",
+   "phone": "041-668-1266",
+   "lat": 36.7806251,
+   "lng": 126.4512822,
+   "km": 8.6,
+   "sched": {
+    "5": {
+     "open": 1080,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "6": {
+     "open": 1080,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "0": {
+     "open": 1080,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "1": {
+     "open": 1080,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "2": {
+     "open": 1080,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "3": {
+     "open": 1080,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "4": {
+     "open": 1080,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    }
+   },
+   "is24": false,
+   "lateDays": [
+    5,
+    6,
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "maxClose": 1740,
+   "hours": "일·월·화·수·목·금·토 18:00~05:00",
+   "lastOrder": "",
+   "src": "naver",
+   "naverRating": 4.68,
+   "naverRatingCount": 39,
+   "kakaoRating": 4.5,
+   "kakaoRatingCount": 6,
+   "kakaoUrl": "http://place.map.kakao.com/466128499",
+   "googleRating": 5,
+   "googleRatingCount": 1,
+   "googlePlaceId": "ChIJ94CLbABdejUREi5agI6UHCI",
+   "sojuPrice": null
+  },
+  {
+   "id": "1076028743",
+   "name": "선희네집",
+   "cat": "한식",
+   "catGroup": "etc",
+   "catLabel": "기타",
+   "area": "town",
+   "areaLabel": "서산 시내",
+   "dong": "읍내동",
+   "addr": "충청남도 서산시 읍내1로 18 1층",
+   "phone": "010-7929-7315",
+   "lat": 36.7786557,
+   "lng": 126.4514964,
+   "km": 8.8,
+   "sched": {
+    "5": {
+     "open": 1020,
+     "close": 1680,
+     "br": [],
+     "lo": [
+      1620
+     ]
+    },
+    "6": {
+     "open": 1020,
+     "close": 1680,
+     "br": [],
+     "lo": [
+      1620
+     ]
+    },
+    "0": {
+     "open": 1020,
+     "close": 1680,
+     "br": [],
+     "lo": [
+      1620
+     ]
+    },
+    "1": {
+     "closed": true
+    },
+    "2": {
+     "open": 1020,
+     "close": 1680,
+     "br": [],
+     "lo": [
+      1620
+     ]
+    },
+    "3": {
+     "open": 1020,
+     "close": 1680,
+     "br": [],
+     "lo": [
+      1620
+     ]
+    },
+    "4": {
+     "open": 1020,
+     "close": 1680,
+     "br": [],
+     "lo": [
+      1620
+     ]
+    }
+   },
+   "is24": false,
+   "lateDays": [
+    5,
+    6,
+    0,
+    2,
+    3,
+    4
+   ],
+   "maxClose": 1680,
+   "hours": "일·화·수·목·금·토 17:00~04:00 · 월 휴무",
+   "lastOrder": "03:00",
+   "src": "naver",
+   "naverRating": null,
+   "naverRatingCount": 123,
+   "kakaoRating": 4.7,
+   "kakaoRatingCount": 3,
+   "kakaoUrl": "http://place.map.kakao.com/945891440",
+   "googleRating": null,
+   "googleRatingCount": null,
+   "googlePlaceId": "ChIJ3Q2ZT2ldejURmKQF9PIf2lU",
+   "sojuPrice": 5000,
+   "sojuEvidenceDate": "2025-05-31",
+   "sojuEvidenceType": "네이버 플레이스 사장님 사진"
+  },
+  {
+   "id": "1019165173",
+   "name": "노걸대 감자탕 동문점",
+   "cat": "감자탕",
+   "catGroup": "gamjatang",
+   "catLabel": "감자탕·탕",
+   "area": "town",
+   "areaLabel": "서산 시내",
+   "dong": "동문동",
+   "addr": "충청남도 서산시 율지18로 47 1층",
+   "phone": "041-668-8885",
+   "lat": 36.7796968,
+   "lng": 126.4656793,
+   "km": 8.9,
+   "sched": {
+    "5": {
+     "open": 0,
+     "close": 1440,
+     "br": [],
+     "lo": []
+    },
+    "6": {
+     "open": 0,
+     "close": 1440,
+     "br": [],
+     "lo": []
+    },
+    "0": {
+     "open": 0,
+     "close": 1440,
+     "br": [],
+     "lo": []
+    },
+    "1": {
+     "open": 0,
+     "close": 1440,
+     "br": [],
+     "lo": []
+    },
+    "2": {
+     "open": 0,
+     "close": 1440,
+     "br": [],
+     "lo": []
+    },
+    "3": {
+     "closed": true
+    },
+    "4": {
+     "open": 0,
+     "close": 1440,
+     "br": [],
+     "lo": []
+    }
+   },
+   "is24": true,
+   "lateDays": [
+    5,
+    6,
+    0,
+    1,
+    2,
+    4
+   ],
+   "maxClose": 1440,
+   "hours": "일·월·화·목·금·토 24시간 · 수 휴무",
+   "lastOrder": "",
+   "src": "naver",
+   "naverRating": 4.04,
+   "naverRatingCount": 57,
+   "kakaoRating": 2.6,
+   "kakaoRatingCount": 7,
+   "kakaoUrl": "http://place.map.kakao.com/1976694840",
+   "googleRating": 3.6,
+   "googleRatingCount": 68,
+   "googlePlaceId": "ChIJA1iOmuNcejURrHnTEA3nGPk",
+   "sojuPrice": 5000,
+   "sojuEvidenceDate": "2026-09-18",
+   "sojuEvidenceType": "카카오맵 메뉴 사진"
+  },
+  {
+   "id": "2083170354",
+   "name": "서산북성로우동불고기",
+   "cat": "육류,고기요리",
+   "catGroup": "gogi",
+   "catLabel": "고기·구이",
+   "area": "town",
+   "areaLabel": "서산 시내",
+   "dong": "읍내동",
+   "addr": "충청남도 서산시 읍내1로 8 1층",
+   "phone": "041-665-2744",
+   "lat": 36.7777982,
+   "lng": 126.4517797,
+   "km": 8.9,
+   "sched": {
+    "5": {
+     "open": 1020,
+     "close": 1620,
+     "br": [],
+     "lo": [
+      1590
+     ]
+    },
+    "6": {
+     "open": 1020,
+     "close": 1620,
+     "br": [],
+     "lo": [
+      1590
+     ]
+    },
+    "0": {
+     "closed": true
+    },
+    "1": {
+     "open": 1020,
+     "close": 1620,
+     "br": [],
+     "lo": [
+      1590
+     ]
+    },
+    "2": {
+     "open": 1020,
+     "close": 1620,
+     "br": [],
+     "lo": [
+      1590
+     ]
+    },
+    "3": {
+     "open": 1020,
+     "close": 1620,
+     "br": [],
+     "lo": [
+      1590
+     ]
+    },
+    "4": {
+     "open": 1020,
+     "close": 1620,
+     "br": [],
+     "lo": [
+      1590
+     ]
+    }
+   },
+   "is24": false,
+   "lateDays": [
+    5,
+    6,
+    1,
+    2,
+    3,
+    4
+   ],
+   "maxClose": 1620,
+   "hours": "월·화·수·목·금·토 17:00~03:00 · 일 휴무",
+   "lastOrder": "02:30",
+   "src": "naver",
+   "naverRating": 5.0,
+   "naverRatingCount": 7,
+   "kakaoRating": 4.8,
+   "kakaoRatingCount": 4,
+   "kakaoUrl": "http://place.map.kakao.com/2042562927",
+   "googleRating": null,
+   "googleRatingCount": null,
+   "sojuPrice": null
+  },
+  {
+   "id": "2029861958",
+   "name": "칠리타이거",
+   "cat": "떡볶이",
+   "catGroup": "bunsik",
+   "catLabel": "분식·김밥",
+   "area": "town",
+   "areaLabel": "서산 시내",
+   "dong": "읍내동",
+   "addr": "충청남도 서산시 동헌로 88 C동 105호",
+   "phone": "+82 70-7787-8200",
+   "lat": 36.7773256,
+   "lng": 126.4529102,
+   "km": 9.0,
+   "sched": {
+    "1": {
+     "open": 660,
+     "close": 1680,
+     "br": [],
+     "lo": []
+    },
+    "2": {
+     "open": 660,
+     "close": 1680,
+     "br": [],
+     "lo": []
+    },
+    "3": {
+     "open": 660,
+     "close": 1680,
+     "br": [],
+     "lo": []
+    },
+    "4": {
+     "open": 660,
+     "close": 1680,
+     "br": [],
+     "lo": []
+    },
+    "5": {
+     "open": 660,
+     "close": 1680,
+     "br": [],
+     "lo": []
+    },
+    "6": {
+     "open": 660,
+     "close": 1680,
+     "br": [],
+     "lo": []
+    },
+    "0": {
+     "open": 660,
+     "close": 1680,
+     "br": [],
+     "lo": []
+    }
+   },
+   "is24": false,
+   "lateDays": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    0
+   ],
+   "maxClose": 1680,
+   "hours": "일·월·화·수·목·금·토 11:00~04:00",
+   "lastOrder": "",
+   "src": "google",
+   "naverRating": 4.97,
+   "naverRatingCount": 62,
+   "kakaoRating": null,
+   "kakaoRatingCount": null,
+   "kakaoUrl": "http://place.map.kakao.com/443019797",
+   "googleRating": 4.9,
+   "googleRatingCount": 17,
+   "googlePlaceId": "ChIJ62wUI39dejURTPuZeyVm_44",
+   "sojuPrice": null
+  },
+  {
+   "id": "1340759032",
+   "name": "구부정",
+   "cat": "술집",
+   "catGroup": "ju",
+   "catLabel": "포차·주점",
+   "area": "yecheon",
+   "areaLabel": "예천·석림",
+   "dong": "석림동",
+   "addr": "충청남도 서산시 한마음13로 46 1층 구부정",
+   "phone": "0507-1369-5177",
+   "lat": 36.776617,
+   "lng": 126.4589405,
+   "km": 9.1,
+   "sched": {
+    "5": {
+     "open": 1080,
+     "close": 1680,
+     "br": [],
+     "lo": [
+      1620
+     ]
+    },
+    "6": {
+     "open": 1080,
+     "close": 1680,
+     "br": [],
+     "lo": [
+      1620
+     ]
+    },
+    "0": {
+     "open": 1080,
+     "close": 1500,
+     "br": [],
+     "lo": [
+      1440
+     ]
+    },
+    "1": {
+     "closed": true
+    },
+    "2": {
+     "open": 1080,
+     "close": 1560,
+     "br": [],
+     "lo": [
+      1500
+     ]
+    },
+    "3": {
+     "open": 1080,
+     "close": 1560,
+     "br": [],
+     "lo": [
+      1500
+     ]
+    },
+    "4": {
+     "open": 1080,
+     "close": 1560,
+     "br": [],
+     "lo": [
+      1500
+     ]
+    }
+   },
+   "is24": false,
+   "lateDays": [
+    5,
+    6
+   ],
+   "maxClose": 1680,
+   "hours": "일 18:00~01:00 · 화·수·목 18:00~02:00 · 금·토 18:00~04:00 · 월 휴무",
+   "lastOrder": "03:00",
+   "src": "naver",
+   "naverRating": null,
+   "naverRatingCount": 82,
+   "kakaoRating": 3.7,
+   "kakaoRatingCount": 3,
+   "kakaoUrl": "http://place.map.kakao.com/1472912469",
+   "googleRating": 4.7,
+   "googleRatingCount": 3,
+   "googlePlaceId": "ChIJ04CEHeBcejURNBpdESQfKn8",
+   "sojuPrice": 5000,
+   "sojuEvidenceDate": "2026-01-22",
+   "sojuEvidenceType": "블로그 메뉴판 사진"
+  },
+  {
+   "id": "1182745587",
+   "name": "와라쿠",
+   "cat": "요리주점",
+   "catGroup": "ju",
+   "catLabel": "포차·주점",
+   "area": "lake",
+   "areaLabel": "호수공원",
+   "dong": "읍내동",
+   "addr": "충청남도 서산시 호수공원5로 5 1층",
+   "phone": "+82 50-71392-7312",
+   "lat": 36.7755425,
+   "lng": 126.4478094,
+   "km": 9.1,
+   "sched": {
+    "5": {
+     "open": 1080,
+     "close": 1620,
+     "br": [],
+     "lo": []
+    },
+    "6": {
+     "open": 1080,
+     "close": 1620,
+     "br": [],
+     "lo": []
+    },
+    "0": {
+     "open": 1080,
+     "close": 1620,
+     "br": [],
+     "lo": []
+    },
+    "1": {
+     "closed": true
+    },
+    "2": {
+     "open": 1080,
+     "close": 1620,
+     "br": [],
+     "lo": []
+    },
+    "3": {
+     "open": 1080,
+     "close": 1620,
+     "br": [],
+     "lo": []
+    },
+    "4": {
+     "open": 1080,
+     "close": 1620,
+     "br": [],
+     "lo": []
+    }
+   },
+   "is24": false,
+   "lateDays": [
+    5,
+    6,
+    0,
+    2,
+    3,
+    4
+   ],
+   "maxClose": 1620,
+   "hours": "일·화·수·목·금·토 18:00~03:00 · 월 휴무",
+   "lastOrder": "",
+   "src": "naver",
+   "naverRating": 4.93,
+   "naverRatingCount": 563,
+   "kakaoRating": null,
+   "kakaoRatingCount": null,
+   "kakaoUrl": "http://place.map.kakao.com/1475621388",
+   "googleRating": 5,
+   "googleRatingCount": 3,
+   "googlePlaceId": "ChIJlVqiwpNdejUR6eYmw0tqQFU",
+   "sojuPrice": 5000,
+   "sojuEvidenceDate": "2026-12-12",
+   "sojuEvidenceType": "네이버 플레이스 메뉴"
+  },
+  {
+   "id": "1994121963",
+   "name": "빡빡이양꼬치 서산점",
+   "cat": "양꼬치",
+   "catGroup": "jung",
+   "catLabel": "중식·양식",
+   "area": "town",
+   "areaLabel": "서산 시내",
+   "dong": "동문동",
+   "addr": "충청남도 서산시 율지3로 36 102-1호",
+   "phone": "010-8878-6888",
+   "lat": 36.7775737,
+   "lng": 126.4630104,
+   "km": 9.1,
+   "sched": {
+    "5": {
+     "open": 960,
+     "close": 1620,
+     "br": [],
+     "lo": []
+    },
+    "6": {
+     "open": 960,
+     "close": 1620,
+     "br": [],
+     "lo": []
+    },
+    "0": {
+     "open": 960,
+     "close": 1620,
+     "br": [],
+     "lo": []
+    },
+    "1": {
+     "closed": true
+    },
+    "2": {
+     "open": 960,
+     "close": 1620,
+     "br": [],
+     "lo": []
+    },
+    "3": {
+     "open": 960,
+     "close": 1620,
+     "br": [],
+     "lo": []
+    },
+    "4": {
+     "open": 960,
+     "close": 1620,
+     "br": [],
+     "lo": []
+    }
+   },
+   "is24": false,
+   "lateDays": [
+    5,
+    6,
+    0,
+    2,
+    3,
+    4
+   ],
+   "maxClose": 1620,
+   "hours": "일·화·수·목·금·토 16:00~03:00 · 월 휴무",
+   "lastOrder": "",
+   "src": "naver",
+   "naverRating": null,
+   "naverRatingCount": 4,
+   "kakaoRating": null,
+   "kakaoRatingCount": null,
+   "kakaoUrl": "http://place.map.kakao.com/1744572811",
+   "googleRating": null,
+   "googleRatingCount": null,
+   "sojuPrice": null
+  },
+  {
+   "id": "1641336697",
+   "name": "33양꼬치 대산점",
+   "cat": "양꼬치",
+   "catGroup": "jung",
+   "catLabel": "중식·양식",
+   "area": "daesan",
+   "areaLabel": "대산",
+   "dong": "대산읍",
+   "addr": "충청남도 서산시 대산읍 구진로 46-1",
+   "phone": "041-681-9592",
+   "lat": 36.9391178,
+   "lng": 126.4342489,
+   "km": 9.1,
+   "sched": {
+    "1": {
+     "open": 900,
+     "close": 1620,
+     "br": [],
+     "lo": []
+    },
+    "2": {
+     "open": 900,
+     "close": 1620,
+     "br": [],
+     "lo": []
+    },
+    "3": {
+     "open": 900,
+     "close": 1620,
+     "br": [],
+     "lo": []
+    },
+    "4": {
+     "open": 900,
+     "close": 1620,
+     "br": [],
+     "lo": []
+    },
+    "5": {
+     "open": 900,
+     "close": 1620,
+     "br": [],
+     "lo": []
+    },
+    "6": {
+     "open": 900,
+     "close": 1620,
+     "br": [],
+     "lo": []
+    },
+    "0": {
+     "open": 900,
+     "close": 1620,
+     "br": [],
+     "lo": []
+    }
+   },
+   "is24": false,
+   "lateDays": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    0
+   ],
+   "maxClose": 1620,
+   "hours": "일·월·화·수·목·금·토 15:00~03:00",
+   "lastOrder": "",
+   "src": "google",
+   "naverRating": null,
+   "naverRatingCount": 53,
+   "kakaoRating": 5.0,
+   "kakaoRatingCount": 4,
+   "kakaoUrl": "http://place.map.kakao.com/2142851250",
+   "googleRating": 4,
+   "googleRatingCount": 2,
+   "googlePlaceId": "ChIJ520DZn1PejURyHn6sgV7hoE",
+   "sojuPrice": null
+  },
+  {
+   "id": "12795414",
+   "name": "무봉리토종순대국 서산점",
+   "cat": "순대,순댓국",
+   "catGroup": "sundae",
+   "catLabel": "순대국",
+   "area": "town",
+   "areaLabel": "서산 시내",
+   "dong": "동문동",
+   "addr": "충청남도 서산시 율지6로 69",
+   "phone": "041-668-0907",
+   "lat": 36.7778177,
+   "lng": 126.4657959,
+   "km": 9.2,
+   "sched": {
+    "1": {
+     "open": 0,
+     "close": 1440,
+     "br": [],
+     "lo": []
+    },
+    "2": {
+     "open": 0,
+     "close": 1440,
+     "br": [],
+     "lo": []
+    },
+    "3": {
+     "open": 0,
+     "close": 1440,
+     "br": [],
+     "lo": []
+    },
+    "4": {
+     "open": 0,
+     "close": 1440,
+     "br": [],
+     "lo": []
+    },
+    "5": {
+     "open": 0,
+     "close": 1440,
+     "br": [],
+     "lo": []
+    },
+    "6": {
+     "open": 0,
+     "close": 1440,
+     "br": [],
+     "lo": []
+    },
+    "0": {
+     "open": 0,
+     "close": 1440,
+     "br": [],
+     "lo": []
+    }
+   },
+   "is24": true,
+   "lateDays": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    0
+   ],
+   "maxClose": 1440,
+   "hours": "매일 24시간",
+   "lastOrder": "",
+   "src": "google",
+   "naverRating": null,
+   "naverRatingCount": 835,
+   "kakaoRating": 2.4,
+   "kakaoRatingCount": 5,
+   "kakaoUrl": "http://place.map.kakao.com/489098198",
+   "googleRating": 3.6,
+   "googleRatingCount": 216,
+   "googlePlaceId": "ChIJA1iOmuNcejURPKFRky_ryl0",
+   "sojuPrice": null
+  },
+  {
+   "id": "1763148030",
+   "name": "쭈사랑쭈꾸미",
+   "cat": "주꾸미요리",
+   "catGroup": "etc",
+   "catLabel": "기타",
+   "area": "lake",
+   "areaLabel": "호수공원",
+   "dong": "읍내동",
+   "addr": "충청남도 서산시 호수공원4로 14 1층",
+   "phone": "+82 10-4256-2292",
+   "lat": 36.7750362,
+   "lng": 126.4478111,
+   "km": 9.2,
+   "sched": {
+    "5": {
+     "open": 690,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "6": {
+     "open": 690,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "0": {
+     "closed": true
+    },
+    "1": {
+     "open": 690,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "2": {
+     "open": 690,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "3": {
+     "open": 690,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "4": {
+     "open": 690,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    }
+   },
+   "is24": false,
+   "lateDays": [
+    5,
+    6,
+    1,
+    2,
+    3,
+    4
+   ],
+   "maxClose": 1740,
+   "hours": "월·화·수·목·금·토 11:30~05:00 · 일 휴무",
+   "lastOrder": "",
+   "src": "naver",
+   "naverRating": 4.78,
+   "naverRatingCount": 2672,
+   "kakaoRating": 4.1,
+   "kakaoRatingCount": 17,
+   "kakaoUrl": "http://place.map.kakao.com/1261526053",
+   "googleRating": 4.1,
+   "googleRatingCount": 52,
+   "googlePlaceId": "ChIJ43apFrhdejURpPeQCkhNQYE",
+   "sojuPrice": 5000,
+   "sojuEvidenceDate": "2026-03-12",
+   "sojuEvidenceType": "블로그 메뉴판 텍스트"
+  },
+  {
+   "id": "1383961377",
+   "name": "금복주류 서산호수공원점",
+   "cat": "요리주점",
+   "catGroup": "ju",
+   "catLabel": "포차·주점",
+   "area": "lake",
+   "areaLabel": "호수공원",
+   "dong": "읍내동",
+   "addr": "충청남도 서산시 호수공원3로 15 1층 금복주류 서산호수공원점",
+   "phone": "+82 41-664-8592",
+   "lat": 36.7750858,
+   "lng": 126.4473471,
+   "km": 9.2,
+   "sched": {
+    "5": {
+     "open": 1020,
+     "close": 1620,
+     "br": [],
+     "lo": [
+      1560
+     ]
+    },
+    "6": {
+     "open": 1020,
+     "close": 1620,
+     "br": [],
+     "lo": [
+      1560
+     ]
+    },
+    "0": {
+     "open": 1020,
+     "close": 1560,
+     "br": [],
+     "lo": [
+      1500
+     ]
+    },
+    "1": {
+     "closed": true
+    },
+    "2": {
+     "open": 1020,
+     "close": 1560,
+     "br": [],
+     "lo": [
+      1500
+     ]
+    },
+    "3": {
+     "open": 1020,
+     "close": 1560,
+     "br": [],
+     "lo": [
+      1500
+     ]
+    },
+    "4": {
+     "open": 1020,
+     "close": 1560,
+     "br": [],
+     "lo": [
+      1500
+     ]
+    }
+   },
+   "is24": false,
+   "lateDays": [
+    5,
+    6
+   ],
+   "maxClose": 1620,
+   "hours": "일·화·수·목 17:00~02:00 · 금·토 17:00~03:00 · 월 휴무",
+   "lastOrder": "02:00",
+   "src": "naver",
+   "naverRating": 4.91,
+   "naverRatingCount": 305,
+   "kakaoRating": 4.5,
+   "kakaoRatingCount": 2,
+   "kakaoUrl": "http://place.map.kakao.com/1251262510",
+   "googleRating": null,
+   "googleRatingCount": null,
+   "sojuPrice": 5000,
+   "sojuEvidenceDate": "2024-11-02",
+   "sojuEvidenceType": "블로그 메뉴판 사진"
+  },
+  {
+   "id": "1614980476",
+   "name": "용용선생 서산호수공원점",
+   "cat": "요리주점",
+   "catGroup": "ju",
+   "catLabel": "포차·주점",
+   "area": "lake",
+   "areaLabel": "호수공원",
+   "dong": "예천동",
+   "addr": "충청남도 서산시 호수공원5로 30 1층",
+   "phone": "0507-1311-7892",
+   "lat": 36.7747766,
+   "lng": 126.4498339,
+   "km": 9.2,
+   "sched": {
+    "5": {
+     "open": 1020,
+     "close": 1680,
+     "br": [],
+     "lo": [
+      1650
+     ]
+    },
+    "6": {
+     "open": 1020,
+     "close": 1680,
+     "br": [],
+     "lo": [
+      1650
+     ]
+    },
+    "0": {
+     "open": 960,
+     "close": 1560,
+     "br": [],
+     "lo": [
+      1530
+     ]
+    },
+    "1": {
+     "open": 1020,
+     "close": 1560,
+     "br": [],
+     "lo": [
+      1530
+     ]
+    },
+    "2": {
+     "open": 1020,
+     "close": 1560,
+     "br": [],
+     "lo": [
+      1530
+     ]
+    },
+    "3": {
+     "open": 1020,
+     "close": 1560,
+     "br": [],
+     "lo": [
+      1530
+     ]
+    },
+    "4": {
+     "open": 1020,
+     "close": 1560,
+     "br": [],
+     "lo": [
+      1530
+     ]
+    }
+   },
+   "is24": false,
+   "lateDays": [
+    5,
+    6
+   ],
+   "maxClose": 1680,
+   "hours": "일 16:00~02:00 · 월·화·수·목 17:00~02:00 · 금·토 17:00~04:00",
+   "lastOrder": "03:30",
+   "src": "naver",
+   "naverRating": 4.91,
+   "naverRatingCount": 1264,
+   "kakaoRating": 3.8,
+   "kakaoRatingCount": 6,
+   "kakaoUrl": "http://place.map.kakao.com/641838317",
+   "googleRating": 4.7,
+   "googleRatingCount": 15,
+   "googlePlaceId": "ChIJxQwZ1nFdejURxW_gtomUhyA",
+   "sojuPrice": null
+  },
+  {
+   "id": "1633076945",
+   "name": "생마차 서산호수공원점",
+   "cat": "이자카야",
+   "catGroup": "ju",
+   "catLabel": "포차·주점",
+   "area": "lake",
+   "areaLabel": "호수공원",
+   "dong": "읍내동",
+   "addr": "충청남도 서산시 호수공원3로 22",
+   "phone": "+82 10-5152-1633",
+   "lat": 36.7746525,
+   "lng": 126.4476355,
+   "km": 9.2,
+   "sched": {
+    "5": {
+     "open": 1080,
+     "close": 1680,
+     "br": [],
+     "lo": [
+      1620
+     ]
+    },
+    "6": {
+     "open": 1080,
+     "close": 1680,
+     "br": [],
+     "lo": [
+      1620
+     ]
+    },
+    "0": {
+     "open": 1080,
+     "close": 1560,
+     "br": [],
+     "lo": [
+      1500
+     ]
+    },
+    "1": {
+     "closed": true
+    },
+    "2": {
+     "open": 1080,
+     "close": 1620,
+     "br": [],
+     "lo": [
+      1560
+     ]
+    },
+    "3": {
+     "open": 1080,
+     "close": 1620,
+     "br": [],
+     "lo": [
+      1560
+     ]
+    },
+    "4": {
+     "open": 1080,
+     "close": 1620,
+     "br": [],
+     "lo": [
+      1560
+     ]
+    }
+   },
+   "is24": false,
+   "lateDays": [
+    5,
+    6,
+    2,
+    3,
+    4
+   ],
+   "maxClose": 1680,
+   "hours": "일 18:00~02:00 · 화·수·목 18:00~03:00 · 금·토 18:00~04:00 · 월 휴무",
+   "lastOrder": "03:00",
+   "src": "naver",
+   "naverRating": null,
+   "naverRatingCount": 153,
+   "kakaoRating": null,
+   "kakaoRatingCount": null,
+   "kakaoUrl": "http://place.map.kakao.com/895085727",
+   "googleRating": 3,
+   "googleRatingCount": 1,
+   "googlePlaceId": "ChIJsdPJOwBdejURkL5QEe20ULw",
+   "sojuPrice": 5000,
+   "sojuEvidenceDate": "2026-12-12",
+   "sojuEvidenceType": "네이버 플레이스 메뉴"
+  },
+  {
+   "id": "1223035149",
+   "name": "하니네 술상",
+   "cat": "맥주,호프",
+   "catGroup": "ju",
+   "catLabel": "포차·주점",
+   "area": "lake",
+   "areaLabel": "호수공원",
+   "dong": "읍내동",
+   "addr": "충청남도 서산시 호수공원3로 26 1층",
+   "phone": "041-666-1107",
+   "lat": 36.7745204,
+   "lng": 126.4479588,
+   "km": 9.2,
+   "sched": {
+    "5": {
+     "open": 1110,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "6": {
+     "open": 1110,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "0": {
+     "open": 1110,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "1": {
+     "open": 1110,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "2": {
+     "open": 1110,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "3": {
+     "closed": true
+    },
+    "4": {
+     "open": 1110,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    }
+   },
+   "is24": false,
+   "lateDays": [
+    5,
+    6,
+    0,
+    1,
+    2,
+    4
+   ],
+   "maxClose": 1740,
+   "hours": "일·월·화·목·금·토 18:30~05:00 · 수 휴무",
+   "lastOrder": "",
+   "src": "naver",
+   "naverRating": 4.85,
+   "naverRatingCount": 215,
+   "kakaoRating": null,
+   "kakaoRatingCount": null,
+   "kakaoUrl": "http://place.map.kakao.com/1270084446",
+   "googleRating": null,
+   "googleRatingCount": null,
+   "sojuPrice": null
+  },
+  {
+   "id": "1289503741",
+   "name": "시선 서산호수공원점",
+   "cat": "이자카야",
+   "catGroup": "ju",
+   "catLabel": "포차·주점",
+   "area": "lake",
+   "areaLabel": "호수공원",
+   "dong": "읍내동",
+   "addr": "충청남도 서산시 호수공원4로 15 1층",
+   "phone": "010-9972-4312",
+   "lat": 36.7752825,
+   "lng": 126.447808,
+   "km": 9.2,
+   "sched": {
+    "5": {
+     "open": 1020,
+     "close": 1680,
+     "br": [],
+     "lo": [
+      1620
+     ]
+    },
+    "6": {
+     "open": 1020,
+     "close": 1680,
+     "br": [],
+     "lo": [
+      1620
+     ]
+    },
+    "0": {
+     "open": 1020,
+     "close": 1620,
+     "br": [],
+     "lo": [
+      1560
+     ]
+    },
+    "1": {
+     "open": 1020,
+     "close": 1620,
+     "br": [],
+     "lo": [
+      1560
+     ]
+    },
+    "2": {
+     "open": 1020,
+     "close": 1620,
+     "br": [],
+     "lo": [
+      1560
+     ]
+    },
+    "3": {
+     "open": 1020,
+     "close": 1620,
+     "br": [],
+     "lo": [
+      1560
+     ]
+    },
+    "4": {
+     "open": 1020,
+     "close": 1620,
+     "br": [],
+     "lo": [
+      1560
+     ]
+    }
+   },
+   "is24": false,
+   "lateDays": [
+    5,
+    6,
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "maxClose": 1680,
+   "hours": "일·월·화·수·목 17:00~03:00 · 금·토 17:00~04:00",
+   "lastOrder": "03:00",
+   "src": "naver",
+   "naverRating": null,
+   "naverRatingCount": 49,
+   "kakaoRating": 5.0,
+   "kakaoRatingCount": 1,
+   "kakaoUrl": "http://place.map.kakao.com/1008181429",
+   "googleRating": null,
+   "googleRatingCount": null,
+   "googlePlaceId": "ChIJeV7bJwBdejURyQm_Xfe_e4I",
+   "sojuPrice": null
+  },
+  {
+   "id": "1408746619",
+   "name": "장삼목 본점",
+   "cat": "육류,고기요리",
+   "catGroup": "gogi",
+   "catLabel": "고기·구이",
+   "area": "lake",
+   "areaLabel": "호수공원",
+   "dong": "예천동",
+   "addr": "충청남도 서산시 호수공원5로 33 102호",
+   "phone": "+82 50-71469-2625",
+   "lat": 36.7743177,
+   "lng": 126.4499295,
+   "km": 9.3,
+   "sched": {
+    "5": {
+     "open": 960,
+     "close": 1680,
+     "br": [],
+     "lo": [
+      1620
+     ]
+    },
+    "6": {
+     "open": 960,
+     "close": 1560,
+     "br": [],
+     "lo": [
+      1500
+     ]
+    },
+    "0": {
+     "closed": true
+    },
+    "1": {
+     "open": 960,
+     "close": 1680,
+     "br": [],
+     "lo": [
+      1620
+     ]
+    },
+    "2": {
+     "open": 960,
+     "close": 1680,
+     "br": [],
+     "lo": [
+      1620
+     ]
+    },
+    "3": {
+     "open": 960,
+     "close": 1680,
+     "br": [],
+     "lo": [
+      1620
+     ]
+    },
+    "4": {
+     "open": 960,
+     "close": 1680,
+     "br": [],
+     "lo": [
+      1620
+     ]
+    }
+   },
+   "is24": false,
+   "lateDays": [
+    5,
+    1,
+    2,
+    3,
+    4
+   ],
+   "maxClose": 1680,
+   "hours": "월·화·수·목·금 16:00~04:00 · 토 16:00~02:00 · 일 휴무",
+   "lastOrder": "03:00",
+   "src": "naver",
+   "naverRating": 4.83,
+   "naverRatingCount": 480,
+   "kakaoRating": 5.0,
+   "kakaoRatingCount": 2,
+   "kakaoUrl": "http://place.map.kakao.com/1366615011",
+   "googleRating": null,
+   "googleRatingCount": null,
+   "googlePlaceId": "ChIJWZCHQABdejURuylcf3N1VaM",
+   "sojuPrice": 5000,
+   "sojuEvidenceDate": "2026-11-11",
+   "sojuEvidenceType": "블로그 메뉴판 사진"
+  },
+  {
+   "id": "1998287122",
+   "name": "발리다포차 서산호수공원점",
+   "cat": "요리주점",
+   "catGroup": "ju",
+   "catLabel": "포차·주점",
+   "area": "lake",
+   "areaLabel": "호수공원",
+   "dong": "읍내동",
+   "addr": "충청남도 서산시 호수공원11로 35 1층",
+   "phone": "+82 41-681-8878",
+   "lat": 36.7743711,
+   "lng": 126.447897,
+   "km": 9.3,
+   "sched": {
+    "5": {
+     "open": 1080,
+     "close": 1620,
+     "br": [],
+     "lo": [
+      1560
+     ]
+    },
+    "6": {
+     "open": 1080,
+     "close": 1620,
+     "br": [],
+     "lo": [
+      1560
+     ]
+    },
+    "0": {
+     "open": 1080,
+     "close": 1560,
+     "br": [],
+     "lo": [
+      1500
+     ]
+    },
+    "1": {
+     "open": 1080,
+     "close": 1560,
+     "br": [],
+     "lo": [
+      1500
+     ]
+    },
+    "2": {
+     "open": 1080,
+     "close": 1560,
+     "br": [],
+     "lo": [
+      1500
+     ]
+    },
+    "3": {
+     "open": 1080,
+     "close": 1560,
+     "br": [],
+     "lo": [
+      1500
+     ]
+    },
+    "4": {
+     "open": 1080,
+     "close": 1560,
+     "br": [],
+     "lo": [
+      1500
+     ]
+    }
+   },
+   "is24": false,
+   "lateDays": [
+    5,
+    6
+   ],
+   "maxClose": 1620,
+   "hours": "일·월·화·수·목 18:00~02:00 · 금·토 18:00~03:00",
+   "lastOrder": "02:00",
+   "src": "naver",
+   "naverRating": null,
+   "naverRatingCount": 112,
+   "kakaoRating": null,
+   "kakaoRatingCount": null,
+   "kakaoUrl": null,
+   "googleRating": 5,
+   "googleRatingCount": 1,
+   "googlePlaceId": "ChIJDQ0PjiVdejURpE8V2AV4MB8",
+   "sojuPrice": null
+  },
+  {
+   "id": "2048351340",
+   "name": "선주가 서산호수공원점",
+   "cat": "요리주점",
+   "catGroup": "ju",
+   "catLabel": "포차·주점",
+   "area": "lake",
+   "areaLabel": "호수공원",
+   "dong": "예천동",
+   "addr": "충청남도 서산시 호수공원3로 33 1층",
+   "phone": "0507-1334-4005",
+   "lat": 36.7744227,
+   "lng": 126.4488948,
+   "km": 9.3,
+   "sched": {
+    "5": {
+     "open": 1020,
+     "close": 1620,
+     "br": [],
+     "lo": []
+    },
+    "6": {
+     "open": 1020,
+     "close": 1620,
+     "br": [],
+     "lo": []
+    },
+    "0": {
+     "closed": true
+    },
+    "1": {
+     "open": 1020,
+     "close": 1560,
+     "br": [],
+     "lo": []
+    },
+    "2": {
+     "open": 1020,
+     "close": 1560,
+     "br": [],
+     "lo": []
+    },
+    "3": {
+     "open": 1020,
+     "close": 1560,
+     "br": [],
+     "lo": []
+    },
+    "4": {
+     "open": 1020,
+     "close": 1560,
+     "br": [],
+     "lo": []
+    }
+   },
+   "is24": false,
+   "lateDays": [
+    5,
+    6
+   ],
+   "maxClose": 1620,
+   "hours": "월·화·수·목 17:00~02:00 · 금·토 17:00~03:00 · 일 휴무",
+   "lastOrder": "",
+   "src": "naver",
+   "naverRating": null,
+   "naverRatingCount": 95,
+   "kakaoRating": null,
+   "kakaoRatingCount": null,
+   "kakaoUrl": "http://place.map.kakao.com/1878934167",
+   "googleRating": null,
+   "googleRatingCount": null,
+   "sojuPrice": null
+  },
+  {
+   "id": "1173223964",
+   "name": "보키",
+   "cat": "술집",
+   "catGroup": "ju",
+   "catLabel": "포차·주점",
+   "area": "yecheon",
+   "areaLabel": "예천·석림",
+   "dong": "석림동",
+   "addr": "충청남도 서산시 한마음6로 52 1층",
+   "phone": "0507-1469-1408",
+   "lat": 36.7753016,
+   "lng": 126.4598937,
+   "km": 9.3,
+   "sched": {
+    "5": {
+     "open": 1050,
+     "close": 1620,
+     "br": [],
+     "lo": []
+    },
+    "6": {
+     "open": 1050,
+     "close": 1620,
+     "br": [],
+     "lo": []
+    },
+    "0": {
+     "open": 1050,
+     "close": 1620,
+     "br": [],
+     "lo": []
+    },
+    "1": {
+     "open": 1050,
+     "close": 1620,
+     "br": [],
+     "lo": []
+    },
+    "2": {
+     "open": 1050,
+     "close": 1620,
+     "br": [],
+     "lo": []
+    },
+    "3": {
+     "open": 1050,
+     "close": 1620,
+     "br": [],
+     "lo": []
+    },
+    "4": {
+     "open": 1050,
+     "close": 1620,
+     "br": [],
+     "lo": []
+    }
+   },
+   "is24": false,
+   "lateDays": [
+    5,
+    6,
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "maxClose": 1620,
+   "hours": "일·월·화·수·목·금·토 17:30~03:00",
+   "lastOrder": "",
+   "src": "naver",
+   "naverRating": null,
+   "naverRatingCount": 25,
+   "kakaoRating": 5.0,
+   "kakaoRatingCount": 1,
+   "kakaoUrl": "http://place.map.kakao.com/890050106",
+   "googleRating": null,
+   "googleRatingCount": null,
+   "sojuPrice": 5000,
+   "sojuEvidenceDate": "2026-07-04",
+   "sojuEvidenceType": "카카오맵 메뉴 사진"
+  },
+  {
+   "id": "2010261537",
+   "name": "길벅",
+   "cat": "종합분식",
+   "catGroup": "bunsik",
+   "catLabel": "분식·김밥",
+   "area": "lake",
+   "areaLabel": "호수공원",
+   "dong": "예천동",
+   "addr": "충청남도 서산시 호수공원9로 10",
+   "phone": "010-5045-4965",
+   "lat": 36.7730688,
+   "lng": 126.4493659,
+   "km": 9.4,
+   "sched": {
+    "5": {
+     "open": 1080,
+     "close": 1650,
+     "br": [],
+     "lo": []
+    },
+    "6": {
+     "open": 1080,
+     "close": 1650,
+     "br": [],
+     "lo": []
+    },
+    "0": {
+     "open": 1080,
+     "close": 1650,
+     "br": [],
+     "lo": []
+    },
+    "1": {
+     "open": 1080,
+     "close": 1650,
+     "br": [],
+     "lo": []
+    },
+    "2": {
+     "open": 1080,
+     "close": 1650,
+     "br": [],
+     "lo": []
+    },
+    "3": {
+     "closed": true
+    },
+    "4": {
+     "open": 1080,
+     "close": 1650,
+     "br": [],
+     "lo": []
+    }
+   },
+   "is24": false,
+   "lateDays": [
+    5,
+    6,
+    0,
+    1,
+    2,
+    4
+   ],
+   "maxClose": 1650,
+   "hours": "일·월·화·목·금·토 18:00~03:30 · 수 휴무",
+   "lastOrder": "",
+   "src": "naver",
+   "naverRating": null,
+   "naverRatingCount": 3,
+   "kakaoRating": null,
+   "kakaoRatingCount": null,
+   "kakaoUrl": "http://place.map.kakao.com/1550609631",
+   "googleRating": null,
+   "googleRatingCount": null,
+   "sojuPrice": null
+  },
+  {
+   "id": "2074355379",
+   "name": "낮과밤 양꼬치 & 연변냉면",
+   "cat": "양꼬치",
+   "catGroup": "jung",
+   "catLabel": "중식·양식",
+   "area": "lake",
+   "areaLabel": "호수공원",
+   "dong": "예천동",
+   "addr": "충청남도 서산시 호수공원8로 4-16 1층",
+   "phone": "041-668-8333",
+   "lat": 36.7737885,
+   "lng": 126.4514143,
+   "km": 9.4,
+   "sched": {
+    "1": {
+     "open": 900,
+     "close": 1680,
+     "br": [],
+     "lo": []
+    },
+    "2": {
+     "open": 900,
+     "close": 1680,
+     "br": [],
+     "lo": []
+    },
+    "3": {
+     "open": 900,
+     "close": 1680,
+     "br": [],
+     "lo": []
+    },
+    "4": {
+     "open": 900,
+     "close": 1680,
+     "br": [],
+     "lo": []
+    },
+    "5": {
+     "open": 900,
+     "close": 1680,
+     "br": [],
+     "lo": []
+    },
+    "0": {
+     "open": 900,
+     "close": 1680,
+     "br": [],
+     "lo": []
+    }
+   },
+   "is24": false,
+   "lateDays": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    0
+   ],
+   "maxClose": 1680,
+   "hours": "일·월·화·수·목·금 15:00~04:00 · 토 정보없음",
+   "lastOrder": "",
+   "src": "google",
+   "naverRating": null,
+   "naverRatingCount": 29,
+   "kakaoRating": 5.0,
+   "kakaoRatingCount": 1,
+   "kakaoUrl": "http://place.map.kakao.com/1514061787",
+   "googleRating": null,
+   "googleRatingCount": null,
+   "googlePlaceId": "ChIJt3cxPwBdejURpYkzmPCyDQM",
+   "sojuPrice": null
+  },
+  {
+   "id": "1833463348",
+   "name": "맹규떡볶이",
+   "cat": "떡볶이",
+   "catGroup": "bunsik",
+   "catLabel": "분식·김밥",
+   "area": "yecheon",
+   "areaLabel": "예천·석림",
+   "dong": "석림동",
+   "addr": "충청남도 서산시 한마음5로 32 맹규떡볶이",
+   "phone": "0507-1475-8587",
+   "lat": 36.7726774,
+   "lng": 126.4556506,
+   "km": 9.5,
+   "sched": {
+    "5": {
+     "open": 1020,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "6": {
+     "open": 1020,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "0": {
+     "closed": true
+    },
+    "1": {
+     "closed": true
+    },
+    "2": {
+     "open": 1020,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "3": {
+     "open": 1020,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "4": {
+     "open": 1020,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    }
+   },
+   "is24": false,
+   "lateDays": [
+    5,
+    6,
+    2,
+    3,
+    4
+   ],
+   "maxClose": 1740,
+   "hours": "화·수·목·금·토 17:00~05:00 · 일·월 휴무",
+   "lastOrder": "",
+   "src": "naver",
+   "naverRating": null,
+   "naverRatingCount": 100,
+   "kakaoRating": 5.0,
+   "kakaoRatingCount": 1,
+   "kakaoUrl": "http://place.map.kakao.com/519116222",
+   "googleRating": null,
+   "googleRatingCount": null,
+   "sojuPrice": 5000,
+   "sojuEvidenceDate": "2026-12-09",
+   "sojuEvidenceType": "카카오맵 메뉴 사진"
+  },
+  {
+   "id": "3551487350",
+   "name": "구구상회",
+   "cat": "한식",
+   "catGroup": "etc",
+   "catLabel": "기타",
+   "area": "yecheon",
+   "areaLabel": "예천·석림",
+   "dong": "석림동",
+   "addr": "충청남도 서산시 한마음6로 20 제B동 1층 101호",
+   "phone": "0507-1334-1405",
+   "lat": 36.7730596,
+   "lng": 126.4576626,
+   "km": 9.5,
+   "sched": {
+    "5": {
+     "open": 1140,
+     "close": 1740,
+     "br": [],
+     "lo": [
+      1710
+     ]
+    },
+    "6": {
+     "open": 1140,
+     "close": 1740,
+     "br": [],
+     "lo": [
+      1710
+     ]
+    },
+    "0": {
+     "closed": true
+    },
+    "1": {
+     "open": 1140,
+     "close": 1740,
+     "br": [],
+     "lo": [
+      1710
+     ]
+    },
+    "2": {
+     "open": 1140,
+     "close": 1740,
+     "br": [],
+     "lo": [
+      1710
+     ]
+    },
+    "3": {
+     "open": 1140,
+     "close": 1740,
+     "br": [],
+     "lo": [
+      1710
+     ]
+    },
+    "4": {
+     "open": 1140,
+     "close": 1740,
+     "br": [],
+     "lo": [
+      1710
+     ]
+    }
+   },
+   "is24": false,
+   "lateDays": [
+    5,
+    6,
+    1,
+    2,
+    3,
+    4
+   ],
+   "maxClose": 1740,
+   "hours": "월·화·수·목·금·토 19:00~05:00 · 일 휴무",
+   "lastOrder": "04:30",
+   "src": "naver",
+   "naverRating": null,
+   "naverRatingCount": 7,
+   "kakaoRating": null,
+   "kakaoRatingCount": null,
+   "kakaoUrl": "http://place.map.kakao.com/404322028",
+   "googleRating": null,
+   "googleRatingCount": null,
+   "sojuPrice": 4900,
+   "sojuEvidenceDate": "2026-12-10",
+   "sojuEvidenceType": "네이버 플레이스 리뷰 사진"
+  },
+  {
+   "id": "2016121414",
+   "name": "짬뽕관 서산점",
+   "cat": "중식당",
+   "catGroup": "jung",
+   "catLabel": "중식·양식",
+   "area": "lake",
+   "areaLabel": "호수공원",
+   "dong": "예천동",
+   "addr": "충남 서산시 호수공원12로 17 1층",
+   "phone": "041-665-4522",
+   "lat": 36.7725116,
+   "lng": 126.4480566,
+   "km": 9.5,
+   "sched": {
+    "5": {
+     "open": 630,
+     "close": 1680,
+     "br": [],
+     "lo": []
+    },
+    "6": {
+     "open": 630,
+     "close": 1680,
+     "br": [],
+     "lo": []
+    },
+    "0": {
+     "open": 630,
+     "close": 1680,
+     "br": [],
+     "lo": []
+    },
+    "1": {
+     "open": 630,
+     "close": 1680,
+     "br": [],
+     "lo": []
+    },
+    "2": {
+     "open": 630,
+     "close": 1680,
+     "br": [],
+     "lo": []
+    },
+    "3": {
+     "open": 630,
+     "close": 1680,
+     "br": [],
+     "lo": []
+    },
+    "4": {
+     "open": 630,
+     "close": 1680,
+     "br": [],
+     "lo": []
+    }
+   },
+   "is24": false,
+   "lateDays": [
+    5,
+    6,
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "maxClose": 1680,
+   "hours": "일·월·화·수·목·금·토 10:30~04:00",
+   "lastOrder": "",
+   "src": "kakao",
+   "naverRating": null,
+   "naverRatingCount": 1497,
+   "kakaoRating": 4.5,
+   "kakaoRatingCount": 4,
+   "kakaoUrl": "http://place.map.kakao.com/1544594919",
+   "googleRating": null,
+   "googleRatingCount": null,
+   "sojuPrice": null
+  },
+  {
+   "id": "1443303789",
+   "name": "수육국밥앤돈가스",
+   "cat": "한식",
+   "catGroup": "etc",
+   "catLabel": "기타",
+   "area": "lake",
+   "areaLabel": "호수공원",
+   "dong": "예천동",
+   "addr": "충청남도 서산시 호수공원9로 43-3",
+   "phone": "041-669-3034",
+   "lat": 36.7713384,
+   "lng": 126.4499626,
+   "km": 9.6,
+   "sched": {
+    "5": {
+     "open": 0,
+     "close": 1440,
+     "br": [],
+     "lo": []
+    },
+    "6": {
+     "open": 0,
+     "close": 1440,
+     "br": [],
+     "lo": []
+    },
+    "0": {
+     "closed": true
+    },
+    "1": {
+     "open": 0,
+     "close": 1440,
+     "br": [],
+     "lo": []
+    },
+    "2": {
+     "open": 0,
+     "close": 1440,
+     "br": [],
+     "lo": []
+    },
+    "3": {
+     "open": 0,
+     "close": 1440,
+     "br": [],
+     "lo": []
+    },
+    "4": {
+     "open": 0,
+     "close": 1440,
+     "br": [],
+     "lo": []
+    }
+   },
+   "is24": true,
+   "lateDays": [
+    5,
+    6,
+    1,
+    2,
+    3,
+    4
+   ],
+   "maxClose": 1440,
+   "hours": "월·화·수·목·금·토 24시간 · 일 휴무",
+   "lastOrder": "",
+   "src": "naver",
+   "naverRating": null,
+   "naverRatingCount": 476,
+   "kakaoRating": 3.9,
+   "kakaoRatingCount": 11,
+   "kakaoUrl": "http://place.map.kakao.com/34938014",
+   "googleRating": 4.2,
+   "googleRatingCount": 150,
+   "googlePlaceId": "ChIJ95RzsNRdejURI_WqtmTvqg8",
+   "sojuPrice": 5000,
+   "sojuEvidenceDate": "2025-07-01",
+   "sojuEvidenceType": "카카오맵 메뉴 사진"
+  },
+  {
+   "id": "2002853325",
+   "name": "그레잇",
+   "cat": "요리주점",
+   "catGroup": "ju",
+   "catLabel": "포차·주점",
+   "area": "lake",
+   "areaLabel": "호수공원",
+   "dong": "예천동",
+   "addr": "충청남도 서산시 호수공원9로 23 1충 상가 그레,Eat",
+   "phone": "010-8141-4033",
+   "lat": 36.77183,
+   "lng": 126.4487595,
+   "km": 9.6,
+   "sched": {
+    "5": {
+     "open": 1020,
+     "close": 1860,
+     "br": [],
+     "lo": []
+    },
+    "6": {
+     "open": 1020,
+     "close": 1860,
+     "br": [],
+     "lo": []
+    },
+    "0": {
+     "closed": true
+    },
+    "1": {
+     "open": 1020,
+     "close": 1860,
+     "br": [],
+     "lo": []
+    },
+    "2": {
+     "open": 1020,
+     "close": 1860,
+     "br": [],
+     "lo": []
+    },
+    "3": {
+     "open": 1020,
+     "close": 1860,
+     "br": [],
+     "lo": []
+    },
+    "4": {
+     "open": 1020,
+     "close": 1860,
+     "br": [],
+     "lo": []
+    }
+   },
+   "is24": false,
+   "lateDays": [
+    5,
+    6,
+    1,
+    2,
+    3,
+    4
+   ],
+   "maxClose": 1860,
+   "hours": "월·화·수·목·금·토 17:00~07:00 · 일 휴무",
+   "lastOrder": "",
+   "src": "naver",
+   "naverRating": null,
+   "naverRatingCount": 3,
+   "kakaoRating": null,
+   "kakaoRatingCount": null,
+   "kakaoUrl": "http://place.map.kakao.com/807247591",
+   "googleRating": null,
+   "googleRatingCount": null,
+   "sojuPrice": null
+  },
+  {
+   "id": "1229180317",
+   "name": "오늘도돼지",
+   "cat": "돼지고기구이",
+   "catGroup": "gogi",
+   "catLabel": "고기·구이",
+   "area": "lake",
+   "areaLabel": "호수공원",
+   "dong": "예천동",
+   "addr": "충청남도 서산시 호수공원9로 41 1층 102호",
+   "phone": "041-681-3881",
+   "lat": 36.7711856,
+   "lng": 126.4498845,
+   "km": 9.6,
+   "sched": {
+    "5": {
+     "open": 1020,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "6": {
+     "open": 1020,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "0": {
+     "open": 1020,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "1": {
+     "open": 1020,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "2": {
+     "closed": true
+    },
+    "3": {
+     "open": 1020,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "4": {
+     "open": 1020,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    }
+   },
+   "is24": false,
+   "lateDays": [
+    5,
+    6,
+    0,
+    1,
+    3,
+    4
+   ],
+   "maxClose": 1740,
+   "hours": "일·월·수·목·금·토 17:00~05:00 · 화 휴무",
+   "lastOrder": "",
+   "src": "naver",
+   "naverRating": null,
+   "naverRatingCount": 2,
+   "kakaoRating": 5.0,
+   "kakaoRatingCount": 1,
+   "kakaoUrl": "http://place.map.kakao.com/855993645",
+   "googleRating": null,
+   "googleRatingCount": null,
+   "sojuPrice": null
+  },
+  {
+   "id": "1830386487",
+   "name": "가버치",
+   "cat": "요리주점",
+   "catGroup": "ju",
+   "catLabel": "포차·주점",
+   "area": "lake",
+   "areaLabel": "호수공원",
+   "dong": "예천동",
+   "addr": "충청남도 서산시 호수공원9로 39 1층 가버치",
+   "phone": "070-5110-2292",
+   "lat": 36.7712108,
+   "lng": 126.4496812,
+   "km": 9.6,
+   "sched": {
+    "5": {
+     "open": 1020,
+     "close": 1620,
+     "br": [],
+     "lo": []
+    },
+    "6": {
+     "open": 1020,
+     "close": 1620,
+     "br": [],
+     "lo": []
+    },
+    "0": {
+     "open": 1020,
+     "close": 1620,
+     "br": [],
+     "lo": []
+    },
+    "1": {
+     "closed": true
+    },
+    "2": {
+     "open": 1020,
+     "close": 1620,
+     "br": [],
+     "lo": []
+    },
+    "3": {
+     "open": 1020,
+     "close": 1620,
+     "br": [],
+     "lo": []
+    },
+    "4": {
+     "open": 1020,
+     "close": 1620,
+     "br": [],
+     "lo": []
+    }
+   },
+   "is24": false,
+   "lateDays": [
+    5,
+    6,
+    0,
+    2,
+    3,
+    4
+   ],
+   "maxClose": 1620,
+   "hours": "일·화·수·목·금·토 17:00~03:00 · 월 휴무",
+   "lastOrder": "",
+   "src": "naver",
+   "naverRating": null,
+   "naverRatingCount": 216,
+   "kakaoRating": 2.8,
+   "kakaoRatingCount": 4,
+   "kakaoUrl": "http://place.map.kakao.com/646785015",
+   "googleRating": 4.7,
+   "googleRatingCount": 9,
+   "googlePlaceId": "ChIJx61HfcNdejUR5uuqy9UoBaM",
+   "sojuPrice": 5000,
+   "sojuEvidenceDate": "2026-12-09",
+   "sojuEvidenceType": "카카오맵 메뉴 사진"
+  },
+  {
+   "id": "1467317661",
+   "name": "김해본가뒷고기 서산점",
+   "cat": "육류,고기요리",
+   "catGroup": "gogi",
+   "catLabel": "고기·구이",
+   "area": "lake",
+   "areaLabel": "호수공원",
+   "dong": "예천동",
+   "addr": "충청남도 서산시 호수공원9로 37-6",
+   "phone": "041-681-7732",
+   "lat": 36.7715565,
+   "lng": 126.4498383,
+   "km": 9.6,
+   "sched": {
+    "5": {
+     "open": 1020,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "6": {
+     "open": 1020,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "0": {
+     "closed": true
+    },
+    "1": {
+     "open": 1020,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "2": {
+     "open": 1020,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "3": {
+     "open": 1020,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    },
+    "4": {
+     "open": 1020,
+     "close": 1740,
+     "br": [],
+     "lo": []
+    }
+   },
+   "is24": false,
+   "lateDays": [
+    5,
+    6,
+    1,
+    2,
+    3,
+    4
+   ],
+   "maxClose": 1740,
+   "hours": "월·화·수·목·금·토 17:00~05:00 · 일 휴무",
+   "lastOrder": "",
+   "src": "naver",
+   "naverRating": null,
+   "naverRatingCount": 56,
+   "kakaoRating": 5.0,
+   "kakaoRatingCount": 1,
+   "kakaoUrl": "http://place.map.kakao.com/638489564",
+   "googleRating": null,
+   "googleRatingCount": null,
+   "googlePlaceId": "ChIJYTS5vFJdejURjtWBHXwiGhY",
+   "sojuPrice": 5000,
+   "sojuEvidenceDate": "2025-08-25",
+   "sojuEvidenceType": "카카오맵 메뉴 사진"
+  },
+  {
+   "id": "1645135438",
+   "name": "24시전주콩나물국밥",
+   "cat": "국밥",
+   "catGroup": "gukbap",
+   "catLabel": "국밥·해장국",
+   "area": "town",
+   "areaLabel": "서산 시내",
+   "dong": "석남동",
+   "addr": "충청남도 서산시 동서1로 148-25",
+   "phone": "041-669-5058",
+   "lat": 36.7688298,
+   "lng": 126.4551937,
+   "km": 9.9,
+   "sched": {
+    "1": {
+     "open": 0,
+     "close": 1440,
+     "br": [],
+     "lo": []
+    },
+    "2": {
+     "open": 0,
+     "close": 1440,
+     "br": [],
+     "lo": []
+    },
+    "3": {
+     "open": 0,
+     "close": 1440,
+     "br": [],
+     "lo": []
+    },
+    "4": {
+     "open": 0,
+     "close": 1440,
+     "br": [],
+     "lo": []
+    },
+    "5": {
+     "open": 0,
+     "close": 1440,
+     "br": [],
+     "lo": []
+    },
+    "6": {
+     "open": 0,
+     "close": 1440,
+     "br": [],
+     "lo": []
+    },
+    "0": {
+     "open": 0,
+     "close": 1440,
+     "br": [],
+     "lo": []
+    }
+   },
+   "is24": true,
+   "lateDays": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    0
+   ],
+   "maxClose": 1440,
+   "hours": "매일 24시간",
+   "lastOrder": "",
+   "src": "google",
+   "naverRating": null,
+   "naverRatingCount": 1254,
+   "kakaoRating": 2.4,
+   "kakaoRatingCount": 19,
+   "kakaoUrl": "http://place.map.kakao.com/2107005859",
+   "googleRating": 4.2,
+   "googleRatingCount": 139,
+   "googlePlaceId": "ChIJQ4G29aNdejURG8F65Ohg-3U",
+   "sojuPrice": 4000,
+   "sojuEvidenceDate": "2026-09-06",
+   "sojuEvidenceType": "네이버 플레이스 리뷰 사진"
+  },
+  {
+   "id": "2084815005",
+   "name": "도야짬뽕 서산점",
+   "cat": "중식당",
+   "catGroup": "jung",
+   "catLabel": "중식·양식",
+   "area": "yecheon",
+   "areaLabel": "예천·석림",
+   "dong": "석림동",
+   "addr": "충청남도 서산시 석림1로 74 1층",
+   "phone": "041-663-9954",
+   "lat": 36.7702487,
+   "lng": 126.4624906,
+   "km": 9.9,
+   "sched": {
+    "5": {
+     "open": 630,
+     "close": 1620,
+     "br": [],
+     "lo": [
+      1590
+     ]
+    },
+    "6": {
+     "open": 630,
+     "close": 1620,
+     "br": [],
+     "lo": [
+      1590
+     ]
+    },
+    "0": {
+     "open": 630,
+     "close": 1320,
+     "br": [],
+     "lo": [
+      1290
+     ]
+    },
+    "1": {
+     "open": 630,
+     "close": 1620,
+     "br": [],
+     "lo": [
+      1590
+     ]
+    },
+    "2": {
+     "open": 630,
+     "close": 1620,
+     "br": [],
+     "lo": [
+      1590
+     ]
+    },
+    "3": {
+     "open": 630,
+     "close": 1620,
+     "br": [],
+     "lo": [
+      1590
+     ]
+    },
+    "4": {
+     "open": 630,
+     "close": 1620,
+     "br": [],
+     "lo": [
+      1590
+     ]
+    }
+   },
+   "is24": false,
+   "lateDays": [
+    5,
+    6,
+    1,
+    2,
+    3,
+    4
+   ],
+   "maxClose": 1620,
+   "hours": "일 10:30~22:00 · 월·화·수·목·금·토 10:30~03:00",
+   "lastOrder": "02:30",
+   "src": "naver",
+   "naverRating": null,
+   "naverRatingCount": 176,
+   "kakaoRating": null,
+   "kakaoRatingCount": null,
+   "kakaoUrl": "http://place.map.kakao.com/1484411587",
+   "googleRating": null,
+   "googleRatingCount": null,
+   "sojuPrice": null
+  },
+  {
+   "id": "1221997057",
+   "name": "부여통닭 서산예천점",
+   "cat": "치킨,닭강정",
+   "catGroup": "chicken",
+   "catLabel": "치킨·닭",
+   "area": "yecheon",
+   "areaLabel": "예천·석림",
+   "dong": "예천동",
+   "addr": "충청남도 서산시 예천1로 39 1, 2층",
+   "phone": "+82 41-669-9982",
+   "lat": 36.767606,
+   "lng": 126.4473399,
+   "km": 10.0,
+   "sched": {
+    "5": {
+     "open": 1020,
+     "close": 1740,
+     "br": [],
+     "lo": [
+      1680
+     ]
+    },
+    "6": {
+     "open": 1020,
+     "close": 1740,
+     "br": [],
+     "lo": [
+      1680
+     ]
+    },
+    "0": {
+     "open": 1020,
+     "close": 1470,
+     "br": [],
+     "lo": [
+      1410
+     ]
+    },
+    "1": {
+     "open": 1020,
+     "close": 1740,
+     "br": [],
+     "lo": [
+      1680
+     ]
+    },
+    "2": {
+     "open": 1020,
+     "close": 1740,
+     "br": [],
+     "lo": [
+      1680
+     ]
+    },
+    "3": {
+     "open": 1020,
+     "close": 1740,
+     "br": [],
+     "lo": [
+      1680
+     ]
+    },
+    "4": {
+     "open": 1020,
+     "close": 1740,
+     "br": [],
+     "lo": [
+      1680
+     ]
+    }
+   },
+   "is24": false,
+   "lateDays": [
+    5,
+    6,
+    1,
+    2,
+    3,
+    4
+   ],
+   "maxClose": 1740,
+   "hours": "일 17:00~00:30 · 월·화·수·목·금·토 17:00~05:00",
+   "lastOrder": "04:00",
+   "src": "naver",
+   "naverRating": 4.5,
+   "naverRatingCount": 24,
+   "kakaoRating": null,
+   "kakaoRatingCount": null,
+   "kakaoUrl": "http://place.map.kakao.com/1178503763",
+   "googleRating": 2,
+   "googleRatingCount": 3,
+   "googlePlaceId": "ChIJR448pzBdejURj9J1nSlcivA",
+   "sojuPrice": null
+  },
+  {
+   "id": "1648341001",
+   "name": "처갓집양념치킨 서산예천점",
+   "cat": "치킨,닭강정",
+   "catGroup": "chicken",
+   "catLabel": "치킨·닭",
+   "area": "yecheon",
+   "areaLabel": "예천·석림",
+   "dong": "예천동",
+   "addr": "충청남도 서산시 동서1로 174",
+   "phone": "041-667-0502",
+   "lat": 36.7674104,
+   "lng": 126.4518581,
+   "km": 10.1,
+   "sched": {
+    "1": {
+     "open": 840,
+     "close": 1675,
+     "br": [],
+     "lo": []
+    },
+    "2": {
+     "open": 840,
+     "close": 1675,
+     "br": [],
+     "lo": []
+    },
+    "3": {
+     "open": 840,
+     "close": 1675,
+     "br": [],
+     "lo": []
+    },
+    "4": {
+     "open": 840,
+     "close": 1675,
+     "br": [],
+     "lo": []
+    },
+    "5": {
+     "open": 840,
+     "close": 1675,
+     "br": [],
+     "lo": []
+    },
+    "6": {
+     "open": 840,
+     "close": 1675,
+     "br": [],
+     "lo": []
+    },
+    "0": {
+     "open": 840,
+     "close": 1675,
+     "br": [],
+     "lo": []
+    }
+   },
+   "is24": false,
+   "lateDays": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    0
+   ],
+   "maxClose": 1675,
+   "hours": "일·월·화·수·목·금·토 14:00~03:55",
+   "lastOrder": "",
+   "src": "google",
+   "naverRating": null,
+   "naverRatingCount": 93,
+   "kakaoRating": null,
+   "kakaoRatingCount": null,
+   "kakaoUrl": "http://place.map.kakao.com/57984172",
+   "googleRating": 4.4,
+   "googleRatingCount": 10,
+   "googlePlaceId": "ChIJmeo01BBdejURoQqYYv8WvDc",
+   "sojuPrice": null
+  },
+  {
+   "id": "2058115439",
+   "name": "24시양평해장국 음암점",
+   "cat": "해장국",
+   "catGroup": "gukbap",
+   "catLabel": "국밥·해장국",
+   "area": "rural",
+   "areaLabel": "음암·해미",
+   "dong": "음암면",
+   "addr": "충청남도 서산시 음암면 서해로 3985 1층",
+   "phone": "041-669-7798",
+   "lat": 36.7851123,
+   "lng": 126.5109257,
+   "km": 10.2,
+   "sched": {
+    "5": {
+     "open": 0,
+     "close": 1440,
+     "br": [
+      [
+       900,
+       1020
+      ]
+     ],
+     "lo": []
+    },
+    "6": {
+     "open": 0,
+     "close": 1440,
+     "br": [],
+     "lo": []
+    },
+    "0": {
+     "open": 0,
+     "close": 1440,
+     "br": [],
+     "lo": []
+    },
+    "1": {
+     "open": 0,
+     "close": 1440,
+     "br": [
+      [
+       900,
+       1020
+      ]
+     ],
+     "lo": []
+    },
+    "2": {
+     "closed": true
+    },
+    "3": {
+     "open": 0,
+     "close": 1440,
+     "br": [
+      [
+       900,
+       1020
+      ]
+     ],
+     "lo": []
+    },
+    "4": {
+     "open": 0,
+     "close": 1440,
+     "br": [
+      [
+       900,
+       1020
+      ]
+     ],
+     "lo": []
+    }
+   },
+   "is24": true,
+   "lateDays": [
+    5,
+    6,
+    0,
+    1,
+    3,
+    4
+   ],
+   "maxClose": 1440,
+   "hours": "일·월·수·목·금·토 24시간 · 화 휴무",
+   "lastOrder": "",
+   "src": "naver",
+   "naverRating": null,
+   "naverRatingCount": 13,
+   "kakaoRating": 5.0,
+   "kakaoRatingCount": 2,
+   "kakaoUrl": "http://place.map.kakao.com/779637268",
+   "googleRating": null,
+   "googleRatingCount": null,
+   "sojuPrice": 4000,
+   "sojuEvidenceDate": "2026-07-23",
+   "sojuEvidenceType": "카카오맵 메뉴 사진"
+  },
+  {
+   "id": "1032636094",
+   "name": "탑맥주",
+   "cat": "맥주,호프",
+   "catGroup": "ju",
+   "catLabel": "포차·주점",
+   "area": "yecheon",
+   "areaLabel": "예천·석림",
+   "dong": "예천동",
+   "addr": "충청남도 서산시 예천8로 26 4층 탑맥주",
+   "phone": "+82 41-664-8982",
+   "lat": 36.7646672,
+   "lng": 126.4500724,
+   "km": 10.4,
+   "sched": {
+    "5": {
+     "open": 1140,
+     "close": 1620,
+     "br": [],
+     "lo": [
+      1560
+     ]
+    },
+    "6": {
+     "open": 1140,
+     "close": 1620,
+     "br": [],
+     "lo": [
+      1560
+     ]
+    },
+    "0": {
+     "open": 1140,
+     "close": 1620,
+     "br": [],
+     "lo": [
+      1560
+     ]
+    },
+    "1": {
+     "open": 1140,
+     "close": 1620,
+     "br": [],
+     "lo": [
+      1560
+     ]
+    },
+    "2": {
+     "open": 1140,
+     "close": 1620,
+     "br": [],
+     "lo": [
+      1560
+     ]
+    },
+    "3": {
+     "open": 1140,
+     "close": 1620,
+     "br": [],
+     "lo": [
+      1560
+     ]
+    },
+    "4": {
+     "open": 1140,
+     "close": 1620,
+     "br": [],
+     "lo": [
+      1560
+     ]
+    }
+   },
+   "is24": false,
+   "lateDays": [
+    5,
+    6,
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "maxClose": 1620,
+   "hours": "일·월·화·수·목·금·토 19:00~03:00",
+   "lastOrder": "02:00",
+   "src": "naver",
+   "naverRating": null,
+   "naverRatingCount": 38,
+   "kakaoRating": null,
+   "kakaoRatingCount": null,
+   "kakaoUrl": "http://place.map.kakao.com/1382471207",
+   "googleRating": null,
+   "googleRatingCount": null,
+   "sojuPrice": 5000,
+   "sojuEvidenceDate": "2026-12-12",
+   "sojuEvidenceType": "네이버 플레이스 메뉴 + 당근 프로필"
+  },
+  {
+   "id": "1848208055",
+   "name": "24시양평해장국",
+   "cat": "해장국",
+   "catGroup": "gukbap",
+   "catLabel": "국밥·해장국",
+   "area": "town",
+   "areaLabel": "서산 시내",
+   "dong": "석남동",
+   "addr": "충청남도 서산시 양열로 221 1층",
+   "phone": "041-664-7798",
+   "lat": 36.7611052,
+   "lng": 126.4526732,
+   "km": 10.8,
+   "sched": {
+    "5": {
+     "open": 0,
+     "close": 1440,
+     "br": [
+      [
+       900,
+       1020
+      ]
+     ],
+     "lo": []
+    },
+    "6": {
+     "open": 0,
+     "close": 1440,
+     "br": [],
+     "lo": []
+    },
+    "0": {
+     "open": 0,
+     "close": 1440,
+     "br": [],
+     "lo": []
+    },
+    "1": {
+     "open": 0,
+     "close": 1440,
+     "br": [
+      [
+       900,
+       1020
+      ]
+     ],
+     "lo": []
+    },
+    "2": {
+     "open": 0,
+     "close": 1440,
+     "br": [
+      [
+       900,
+       1020
+      ]
+     ],
+     "lo": []
+    },
+    "3": {
+     "open": 0,
+     "close": 1440,
+     "br": [
+      [
+       900,
+       1020
+      ]
+     ],
+     "lo": []
+    },
+    "4": {
+     "open": 0,
+     "close": 1440,
+     "br": [
+      [
+       900,
+       1020
+      ]
+     ],
+     "lo": []
+    }
+   },
+   "is24": true,
+   "lateDays": [
+    5,
+    6,
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "maxClose": 1440,
+   "hours": "매일 24시간",
+   "lastOrder": "",
+   "src": "naver",
+   "naverRating": null,
+   "naverRatingCount": 591,
+   "kakaoRating": 3.1,
+   "kakaoRatingCount": 15,
+   "kakaoUrl": "http://place.map.kakao.com/754613781",
+   "googleRating": 4,
+   "googleRatingCount": 61,
+   "googlePlaceId": "ChIJ6TUPszhdejURWIRcyLxyxzk",
+   "sojuPrice": 4000,
+   "sojuEvidenceDate": "2026-04-12",
+   "sojuEvidenceType": "카카오맵 메뉴 사진"
+  }
+ ],
+ "ratingNotes": {
+  "2081791619": {
+   "kakao": "카카오 리뷰 0건(별점 없음)",
+   "google": "구글 리뷰 0건(별점 없음)"
+  },
+  "1326884566": {
+   "kakao": "카카오 리뷰 0건(별점 없음)",
+   "google": "구글 리뷰 0건(별점 없음)"
+  },
+  "1961097008": {
+   "kakao": "카카오맵에 매장 등록 없음",
+   "google": "구글 지도에 매장 등록 없음"
+  },
+  "2083031851": {
+   "kakao": "카카오 리뷰 0건(별점 없음)",
+   "google": "구글 지도에 매장 등록 없음"
+  },
+  "1099112023": {
+   "kakao": "카카오 리뷰 0건(별점 없음)"
+  },
+  "1860294657": {
+   "google": "구글 지도에 매장 등록 없음"
+  },
+  "1174836261": {
+   "kakao": "카카오 리뷰 0건(별점 없음)"
+  },
+  "2011210847": {
+   "kakao": "카카오 리뷰 0건(별점 없음)",
+   "google": "구글 지도에 매장 등록 없음"
+  },
+  "2087095808": {
+   "kakao": "카카오 리뷰 0건(별점 없음)",
+   "google": "구글 지도에 매장 등록 없음"
+  },
+  "2097008442": {
+   "kakao": "카카오맵에 매장 등록 없음",
+   "google": "구글 리뷰 0건(별점 없음)"
+  },
+  "1076028743": {
+   "google": "구글 리뷰 0건(별점 없음)"
+  },
+  "2083170354": {
+   "google": "구글 지도에 매장 등록 없음"
+  },
+  "2029861958": {
+   "kakao": "카카오 리뷰 0건(별점 없음)"
+  },
+  "1182745587": {
+   "kakao": "카카오 리뷰 0건(별점 없음)"
+  },
+  "1994121963": {
+   "kakao": "카카오 리뷰 0건(별점 없음)",
+   "google": "구글 지도에 매장 등록 없음"
+  },
+  "1383961377": {
+   "google": "구글에 금복주류 매장 없음(기존 값은 같은 골목 다른 업소 느루집 서산호수공원점 5.0·47)"
+  },
+  "1633076945": {
+   "kakao": "카카오 리뷰 0건(별점 없음)"
+  },
+  "1223035149": {
+   "kakao": "카카오 리뷰 0건(별점 없음)",
+   "google": "구글 지도에 매장 등록 없음"
+  },
+  "1289503741": {
+   "google": "구글 리뷰 0건(별점 없음)"
+  },
+  "1408746619": {
+   "google": "구글 리뷰 0건(별점 없음)"
+  },
+  "1998287122": {
+   "kakao": "카카오맵에 매장 등록 없음"
+  },
+  "2048351340": {
+   "kakao": "카카오 리뷰 0건(별점 없음)",
+   "google": "구글에 선주가 매장 없음(기존 값은 다른 업소 안주가 서산호수공원점 4.0·1)"
+  },
+  "1173223964": {
+   "google": "구글 지도에 매장 등록 없음"
+  },
+  "2010261537": {
+   "kakao": "카카오 리뷰 0건(별점 없음)",
+   "google": "구글 지도에 매장 등록 없음"
+  },
+  "2074355379": {
+   "google": "구글 리뷰 0건(별점 없음)"
+  },
+  "1833463348": {
+   "google": "구글 지도에 매장 등록 없음"
+  },
+  "3551487350": {
+   "kakao": "카카오 리뷰 0건(별점 없음)",
+   "google": "구글 지도에 매장 등록 없음"
+  },
+  "2016121414": {
+   "google": "구글 지도에 매장 등록 없음"
+  },
+  "1331125757": {
+   "kakao": "카카오맵에 매장 등록 없음",
+   "google": "구글 지도에 매장 등록 없음"
+  },
+  "2002853325": {
+   "kakao": "카카오 리뷰 0건(별점 없음)",
+   "google": "구글 지도에 매장 등록 없음"
+  },
+  "1229180317": {
+   "google": "구글 지도에 매장 등록 없음"
+  },
+  "1467317661": {
+   "google": "구글 리뷰 0건(별점 없음)"
+  },
+  "2084815005": {
+   "kakao": "카카오 리뷰 0건(별점 없음)",
+   "google": "구글 지도에 매장 등록 없음"
+  },
+  "1221997057": {
+   "kakao": "카카오 리뷰 0건(별점 없음)"
+  },
+  "1648341001": {
+   "kakao": "카카오 리뷰 0건(별점 없음)"
+  },
+  "2058115439": {
+   "google": "구글 지도에 매장 등록 없음"
+  },
+  "1032636094": {
+   "kakao": "카카오 리뷰 0건(별점 없음)",
+   "google": "구글에 탑맥주 매장 없음(기존 값은 다른 업소 광부맥주 서산예천점 4.0·8)"
+  }
+ },
+ "ratingCheck": {
+  "date": "2026-12-12",
+  "naver": {
+   "rated": 12,
+   "hidden": 40
+  },
+  "kakao": {
+   "rated": 28,
+   "review0": 20,
+   "unlisted": 4
+  },
+  "google": {
+   "rated": 23,
+   "review0": 8,
+   "unlisted": 21
+  }
+ },
+ "phoneNotes": {
+  "2087095808": "네이버 플레이스 '전화번호 보기 안내'로 확인한 휴대전화번호. 업체 간판 사진의 '예약문의 010-3153-939'(끝자리는 배기덕트에 가려짐)과 일치 / 이전 기록: 네이버·카카오·구글·공공데이터(인허가) 모두 전화번호 미등록",
+  "1076028743": "네이버 플레이스 '전화번호 보기 안내'로 확인한 휴대전화번호. 간판·메뉴판·내부 사진에는 번호 없음 / 이전 기록: 네이버 플레이스 전화번호 비공개 설정·카카오·인허가 미등록",
+  "1289503741": "네이버 플레이스 '전화번호 보기 안내'로 확인한 휴대전화번호. 간판 사진에는 번호 없음 / 이전 기록: 네이버 플레이스 전화번호 비공개 설정·카카오·인허가 미등록",
+  "2010261537": "네이버 플레이스 '전화번호 보기 안내'로 확인한 휴대전화번호. 간판 사진에는 번호 없음 / 이전 기록: 네이버 플레이스 전화번호 비공개 설정·카카오·인허가 미등록",
+  "1331125757": "네이버 미등록·카카오 미등록·인허가상 2026-06-29 폐업 신고 확인(옛 번호 041-429-0223만 존재)",
+  "2084815005": "업체 외부 사진(간판)에 인쇄된 '포장배달 서산점 041) 663-9954'. 네이버 플레이스 안내는 휴대전화 010-5336-9954 / 이전 기록: 네이버 전화번호 비공개·공공데이터 미등록·가맹본부 지점목록에도 번호 없음"
+ },
+ "soju": {
+  "updated": "2026-12-12",
+  "unit": "일반 소주(참이슬·처음처럼·새로·진로 등) 360ml 1병",
+  "priced": 24,
+  "unconfirmed": 26,
+  "distribution": {
+   "4,000원": 4,
+   "4,900원": 1,
+   "5,000원": 19
+  },
+  "note": "소주 가격은 2026-12-12에 메뉴판 사진·네이버 플레이스 메뉴·블로그 주문내역을 교차 확인해, 실제로 확인된 매장만 적었어요. 확인되지 않은 매장은 가격을 비워 두었고(추측 없음), 조사 시점 이후 인상될 수 있어요."
+ }
+}

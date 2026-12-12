@@ -9,6 +9,23 @@
 <meta name="apple-mobile-web-app-title" content="지곡픽">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icon-512.png">
+<!-- 카카오톡·SNS 공유 미리보기 -->
+<meta name="description" content="현대트랜시스 지곡공장 주간 식단표, 통근버스 노선·정류장 지도, 서산 새벽 식당, 현장 특선 핫딜">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="지곡픽">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://jigok-pick.github.io/">
+<meta property="og:title" content="지곡픽 — 지곡 식단 · 통근버스 · 새벽식당 · 핫딜">
+<meta property="og:description" content="현대트랜시스 지곡공장 주간 식단표, 통근버스 노선·정류장 지도, 서산 새벽 식당, 현장 특선 핫딜">
+<meta property="og:image" content="https://jigok-pick.github.io/assets/og-jigok.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="지곡픽 — 주간 식단 · 통근버스 · 새벽 식당 · 핫딜">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="지곡픽 — 지곡 식단 · 통근버스 · 새벽식당 · 핫딜">
+<meta name="twitter:description" content="현대트랜시스 지곡공장 주간 식단표, 통근버스 노선·정류장 지도, 서산 새벽 식당, 현장 특선 핫딜">
+<meta name="twitter:image" content="https://jigok-pick.github.io/assets/og-jigok.png">
+<meta name="twitter:image:alt" content="지곡픽 — 주간 식단 · 통근버스 · 새벽 식당 · 핫딜">
 <title>지곡픽 — 지곡 식단 · 통근버스 · 핫딜</title>
 <style>
   :root {
@@ -75,26 +92,59 @@
   }
   .top-nav {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
     background: var(--card);
     border: 1px solid var(--border);
-    padding: 6px;
-    border-radius: 16px;
-    margin-bottom: 12px;
+    padding: 5px;
+    border-radius: 14px;
+    margin-bottom: 8px;
     box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 60;
   }
   .nav-btn {
     border: none;
     background: transparent;
     color: var(--text-muted);
-    padding: 10px 8px;
-    border-radius: 11px;
-    font-size: 14px;
+    padding: 9px 3px;
+    border-radius: 10px;
+    font-size: 13px;
     font-weight: 800;
     cursor: pointer;
     transition: all 0.15s;
+    white-space: nowrap;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
   }
+  @media (max-width: 380px) {
+    .nav-btn { font-size: 12px; padding: 8px 2px; }
+    .top-nav { gap: 3px; padding: 4px; }
+  }
+  /* 탭별 상단 고정 영역(탭 바 아래에 붙는다) */
+  .head-sticky {
+    position: sticky;
+    top: var(--nav-h, 52px);
+    z-index: 45;
+    background: var(--bg);
+    margin: 0 -12px 10px;
+    padding: 2px 12px 8px;
+    isolation: isolate;
+    box-shadow: 0 9px 10px -10px rgba(15, 23, 42, 0.5);
+  }
+  .head-sticky::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: -8px;
+    height: 8px;
+    background: var(--bg);
+    pointer-events: none;
+  }
+  @media (prefers-color-scheme: dark) {
+    .head-sticky::after { background: linear-gradient(to bottom, var(--bg), rgba(13, 17, 23, 0)); }
+  }
+  .head-sticky .hero { margin-bottom: 0; }
   .nav-btn.active {
     background: var(--text);
     color: var(--bg);
@@ -164,6 +214,7 @@
   .fav-chip.active { background: var(--brand); color: #fff; border-color: var(--brand); }
 
   .controls { display: grid; gap: 8px; margin-bottom: 12px; }
+  .controls > * { min-width: 0; }
   .strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
   .strip::-webkit-scrollbar { display: none; }
   .pill {
@@ -179,7 +230,7 @@
     padding: 5px 11px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
   }
   .dir-pill.active { background: var(--brand-soft); color: var(--brand-text); border-color: var(--brand); }
-  .count-info { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+  .count-info { font-size: 12px; color: var(--text-muted); font-weight: 600; white-space: nowrap; }
 
   .grid { display: grid; gap: 10px; }
   @media (min-width: 720px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -782,6 +833,56 @@
     border-radius: 12px;
     cursor: pointer;
   }
+  /* 동료에게 공유 */
+  .share-btn {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid var(--brand);
+    background: var(--brand-soft);
+    color: var(--brand-text);
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.2;
+    padding: 5px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.12s, background 0.12s;
+  }
+  .share-btn:active { transform: scale(0.94); }
+  /* 보이는 크기는 그대로, 손가락 터치 영역만 넓힌다 */
+  .share-btn::after { content: ''; position: absolute; inset: -9px; }
+  .share-btn { position: relative; }
+  .share-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .head-sticky .share-btn { font-size: 10.5px; padding: 4px 8px; }
+  .toast {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    margin: 0 auto;
+    bottom: calc(22px + env(safe-area-inset-bottom));
+    transform: translateY(14px);
+    width: fit-content;
+    max-width: calc(100vw - 32px);
+    background: rgba(17, 24, 39, 0.94);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+    padding: 11px 16px;
+    border-radius: 12px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.18s, transform 0.18s, visibility 0.18s;
+    z-index: 10001;
+  }
+  .toast.show { opacity: 1; visibility: visible; transform: translateY(0); }
   .report-box {
     margin-top: 18px;
     background: var(--card);
@@ -826,13 +927,123 @@
   @media (max-width: 520px) {
     .report-cta { width: 100%; }
   }
+
+  /* 상단 고정 영역은 컴팩트하게: 모바일에서 본문을 가리지 않도록 */
+  .head-sticky .hero { padding: 10px 12px 11px; border-radius: 14px; }
+  .head-sticky .hero h1 { font-size: 16px; gap: 5px; }
+  .head-sticky .hero-top { margin-bottom: 7px; }
+  .head-sticky .ver-badge { font-size: 10.5px; padding: 3px 7px; }
+  .head-sticky .search-input { padding: 8px 34px 8px 32px; font-size: 13.5px; }
+  .head-sticky .date-chip { padding: 6px 10px; }
+  .head-sticky .coupang-search-bar { margin-top: 0; }
+  @media (max-width: 520px) {
+    .head-sticky .ver-badge { display: none; }
+    .head-sticky .hero { padding: 8px 11px 9px; }
+    .head-sticky .hero h1 { font-size: 15px; }
+    .head-sticky .hero-top { margin-bottom: 6px; }
+  }
+
+  /* ── 🌙 새벽 탭 ── */
+  .night-lead { font-size: 12.5px; color: var(--text-muted); line-height: 1.45; }
+  .night-lead b { color: var(--text); }
+  .night-status { flex-wrap: wrap; margin-top: 8px; }
+  .night-status .pill { font-size: 12px; padding: 5px 9px; flex: 0 0 auto; }
+  #nightSortStrip { flex: 1 1 auto; min-width: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  #nightSortStrip::-webkit-scrollbar { display: none; }
+  #nightSortStrip .dir-pill { white-space: nowrap; flex: 0 0 auto; font-size: 11.5px; padding: 5px 9px; }
+  #nightAreaStrip .pill, #nightCatStrip .pill { font-size: 12px; padding: 6px 10px; }
+  .strip.ovf {
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 26px), transparent 100%);
+    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 26px), transparent 100%);
+  }
+  .n-live {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    font-size: 12px; font-weight: 700; color: var(--text-muted); padding: 6px 2px 0;
+  }
+  .n-live .txt { flex: 1 1 auto; }
+  .n-live .time { flex: 0 0 auto; font-variant-numeric: tabular-nums; }
+  .n-live b { color: var(--go); }
+  .n-live .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--go); box-shadow: 0 0 0 3px rgba(5, 150, 105, .14); }
+  .night-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 13px 14px; box-shadow: var(--shadow);
+  }
+  .n-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .n-name { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; word-break: keep-all; }
+  .n-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+  .n-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .st { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+  .st-open { background: var(--go-soft); color: var(--go); }
+  .st-always { background: var(--brand-soft); color: var(--brand-text); }
+  .st-soon { background: var(--home-soft); color: var(--home); }
+  .st-closed { background: var(--card-sub); color: var(--text-muted); }
+  .badge.cat { background: var(--card-sub); color: var(--text); font-size: 11px; padding: 3px 8px; }
+  .n-hours {
+    font-size: 13.5px; font-weight: 800; margin-top: 9px; line-height: 1.45;
+    display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap;
+  }
+  .n-hours .hd {
+    font-size: 10.5px; font-weight: 800; color: var(--text-muted);
+    background: var(--card-sub); padding: 2px 6px; border-radius: 6px; white-space: nowrap;
+  }
+  .n-hours .lo { font-size: 11.5px; font-weight: 700; color: var(--home); }
+  .n-rate { margin-top: 9px; display: flex; align-items: center; gap: 6px 8px; flex-wrap: wrap; }
+  .n-soju {
+    display: inline-flex; align-items: center; gap: 2px;
+    font-size: 11.5px; font-weight: 800; letter-spacing: -0.01em;
+    padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+    background: var(--card-sub); color: var(--text); border: 1px solid var(--border);
+  }
+  .n-soju.low { background: var(--go-soft); color: var(--go); border-color: transparent; }
+  .ratings { display: inline-flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+  .rt { display: inline-flex; align-items: center; gap: 3px; font-size: 12.5px; font-weight: 800; color: var(--text); }
+  .rt-ico { width: 15px; height: 15px; border-radius: 4px; flex: 0 0 auto; display: block; }
+  .rt i { font-style: normal; font-weight: 600; color: var(--text-muted); font-size: 10.5px; }
+  .rt-none { font-size: 11.5px; color: var(--text-muted); }
+  .n-meta { margin-top: 9px; font-size: 12px; color: var(--text-muted); line-height: 1.55; }
+  .night-bus-hint { margin: 0 2px 9px; font-size: 11.5px; color: var(--text-muted); line-height: 1.45; }
+  .night-bus-hint b { color: var(--brand-text); font-weight: 800; }
+  /* 퇴근버스 매칭 블록 */
+  .n-bus {
+    margin-top: 9px; padding: 8px 10px 9px; border-radius: 11px;
+    background: var(--brand-soft); display: flex; flex-direction: column; gap: 3px;
+  }
+  .n-bus-main {
+    font-size: 13px; font-weight: 800; color: var(--brand-text); line-height: 1.42;
+    letter-spacing: -0.01em; word-break: keep-all;
+  }
+  .n-bus-main .bi { margin-right: 2px; }
+  .n-bus-stop {
+    font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0;
+    text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .n-bus-sub { font-size: 11.5px; font-weight: 700; color: var(--brand-text); opacity: .78; line-height: 1.45; }
+  .n-bus.far { background: var(--home-soft); }
+  .n-bus.far .n-bus-main, .n-bus.far .n-bus-sub { color: #8a4b00; }
+  @media (prefers-color-scheme: dark) {
+    .n-bus.far .n-bus-main, .n-bus.far .n-bus-sub { color: var(--home); }
+  }
+  .n-actions { display: flex; gap: 6px; margin-top: 10px; }
+  .n-actions a, .n-actions button {
+    flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    text-decoration: none; border: 1px solid var(--border); background: var(--card-sub);
+    color: var(--text); font-size: 12.5px; font-weight: 800; line-height: 1; padding: 10px 4px; border-radius: 10px; cursor: pointer;
+  }
+  .n-actions .btn-ico { width: 13px; height: 13px; display: block; flex: 0 0 auto; }
+  .n-actions .btn-emoji { display: inline-block; font-size: 13px; line-height: 1; transform: translateY(1.5px); }
+  .n-actions .btn-txt { display: inline-block; transform: translateY(2px); }
+  .n-actions .kakao { background: #fee500; border-color: #fee500; color: #3c1e1e; }
+  .n-actions .naver { background: #03c75a; border-color: #03c75a; color: #ffffff; }
+  .night-note { margin-top: 12px; font-size: 11.5px; color: var(--text-muted); line-height: 1.6; }
 </style>
 </head>
 <body>
-  <div class="top-nav">
-    <button class="nav-btn active" data-view="menu">🍱 오늘 식단</button>
-    <button class="nav-btn" data-view="bus">🚌 통근버스</button>
-    <button class="nav-btn" data-view="deals">🛒 오늘 핫딜</button>
+  <div class="top-nav" id="topNav">
+    <button class="nav-btn active" data-view="menu">🍱 식단</button>
+    <button class="nav-btn" data-view="bus">🚌 버스</button>
+    <button class="nav-btn" data-view="night">🌙 새벽</button>
+    <button class="nav-btn" data-view="deals">🛒 핫딜</button>
   </div>
   <div id="a2hsBar" class="a2hs-bar">
     <button id="a2hsBtn" class="a2hs-btn" type="button">
@@ -845,37 +1056,42 @@
 
   <!-- 1. 통근버스 뷰 -->
   <section id="view-bus" class="view">
-    <div class="hero">
-      <div class="hero-top">
-        <h1>🚌 지곡 통근버스 노선도</h1>
-        <span class="ver-badge">현대트랜시스 · '26. 11/2 부</span>
+    <div class="head-sticky">
+      <div class="hero">
+        <div class="hero-top">
+          <h1>🚌 지곡 통근버스 노선도</h1>
+          <span class="ver-badge">현대트랜시스 · '26. 11/2 부</span>
+          <button class="share-btn" type="button" data-share aria-label="지곡픽을 동료에게 공유하기">🔗 공유</button>
+        </div>
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input id="q" class="search-input" type="search" placeholder="정류장 이름 검색 (예: 코아루, 서산CGV, 힐스테이트, 당진)">
+          <button id="clearQ" class="clear-btn" type="button" aria-label="검색어 지우기">✕</button>
+        </div>
       </div>
-      <div class="search-wrap">
-        <span class="search-icon">🔍</span>
-        <input id="q" class="search-input" type="search" placeholder="정류장 이름 검색 (예: 코아루, 서산CGV, 힐스테이트, 당진)">
-        <button id="clearQ" class="clear-btn" type="button" aria-label="검색어 지우기">✕</button>
+      <div class="controls" style="margin:8px 0 0">
+        <div class="strip" id="catStrip">
+          <button class="pill active" data-cat="all">전체</button>
+          <button class="pill" data-cat="fav">★ 즐겨찾기</button>
+          <button class="pill" data-cat="w1">평일 1조</button>
+          <button class="pill" data-cat="w2">평일 2조</button>
+          <button class="pill" data-cat="sat1">토요일 1조</button>
+          <button class="pill" data-cat="sat2">토요일 2조</button>
+          <button class="pill" data-cat="sun1">일요일 1조</button>
+          <button class="pill" data-cat="sun2">일요일 2조</button>
+          <button class="pill" data-cat="etc">일반·특수</button>
+        </div>
       </div>
-      <div class="quick-favs" id="quickFavs">
-        <button class="fav-chip" data-q="서산보건소">서산보건소</button>
-        <button class="fav-chip" data-q="코아루">코아루Ⓐ</button>
-        <button class="fav-chip" data-q="서산터미널">서산터미널</button>
-        <button class="fav-chip" data-q="힐스테이트">힐스테이트Ⓐ</button>
-        <button class="fav-chip" data-q="당진">당진</button>
-      </div>
+    </div>
+    <div class="quick-favs" id="quickFavs" style="margin:0 0 10px">
+      <button class="fav-chip" data-q="서산보건소">서산보건소</button>
+      <button class="fav-chip" data-q="코아루">코아루Ⓐ</button>
+      <button class="fav-chip" data-q="서산터미널">서산터미널</button>
+      <button class="fav-chip" data-q="힐스테이트">힐스테이트Ⓐ</button>
+      <button class="fav-chip" data-q="당진">당진</button>
     </div>
 
     <div class="controls">
-      <div class="strip" id="catStrip">
-        <button class="pill active" data-cat="all">전체</button>
-        <button class="pill" data-cat="fav">★ 즐겨찾기</button>
-        <button class="pill" data-cat="w1">평일 1조</button>
-        <button class="pill" data-cat="w2">평일 2조</button>
-        <button class="pill" data-cat="sat1">토요일 1조</button>
-        <button class="pill" data-cat="sat2">토요일 2조</button>
-        <button class="pill" data-cat="sun1">일요일 1조</button>
-        <button class="pill" data-cat="sun2">일요일 2조</button>
-        <button class="pill" data-cat="etc">일반·특수</button>
-      </div>
       <div class="dir-row">
         <div class="dir-pills" id="dirStrip">
           <button class="dir-pill active" data-dir="all">출근+퇴근</button>
@@ -892,15 +1108,18 @@
 
   <!-- 2. 식단표 비교 뷰 -->
   <section id="view-menu" class="view active">
-    <div class="hero">
-      <div class="hero-top">
-        <h1>🍱 지곡 주간 식단 비교</h1>
-        <span class="ver-badge">1·4공장 vs 3공장</span>
+    <div class="head-sticky">
+      <div class="hero">
+        <div class="hero-top">
+          <h1>🍱 지곡 주간 식단 비교</h1>
+          <span class="ver-badge">1·4공장 vs 3공장</span>
+          <button class="share-btn" type="button" data-share aria-label="지곡픽을 동료에게 공유하기">🔗 공유</button>
+        </div>
+        <div class="strip" id="dateStrip"></div>
       </div>
-      <div class="strip" id="dateStrip"></div>
     </div>
 
-    <div class="reserve-bar">
+    <div class="reserve-bar" style="display:none">
       <a id="res14" class="reserve-btn" href="https://play.google.com/store/apps/details?id=com.ehyundai.greenfood" target="_blank" rel="noopener">
         <img class="app-ico" src="assets/hcafeteria.png" alt="1·4공장 앱">
         <span>1·4공장 간편식 예약</span>
@@ -910,7 +1129,7 @@
         <span>3공장 간편식 예약</span>
       </a>
     </div>
-    <div class="code-bar">
+    <div class="code-bar" style="display:none">
       <span>식당코드</span>
       <button type="button" class="code-chip mono" data-code="110305" data-label="1공장">1공장 110305</button>
       <button type="button" class="code-chip mono" data-code="117747" data-label="4공장">4공장 117747</button>
@@ -934,20 +1153,24 @@
 
   <!-- 3. 쿠팡 핫딜 뷰 -->
   <section id="view-deals" class="view">
-    <div class="hero">
-      <div class="hero-top">
-        <h1>🛒 오늘의 쿠팡 최저가 핫딜</h1>
-        <span class="ver-badge" id="dealsUpdated">업데이트 중</span>
+    <div class="head-sticky">
+      <div class="hero">
+        <div class="hero-top">
+          <h1>🛒 오늘의 쿠팡 최저가 핫딜</h1>
+          <span class="ver-badge" id="dealsUpdated">업데이트 중</span>
+          <button class="share-btn" type="button" data-share aria-label="지곡픽을 동료에게 공유하기">🔗 공유</button>
+        </div>
+        <div class="coupang-search-bar">
+          <span class="cs-ico">🔍</span>
+          <input id="dealSearchInput" type="search" placeholder="쿠팡에서 검색하세요!" autocomplete="off">
+          <button id="dealSearchClear" class="cs-clear" type="button" aria-label="검색어 지우기">✕</button>
+          <a id="dealCoupangGo" class="cs-go" href="https://link.coupang.com/a/jlgCzcwn3Q" target="_blank" rel="noopener noreferrer">쿠팡 열기 →</a>
+        </div>
       </div>
-      <div class="deal-notice" id="dealsDisclosure" style="margin-bottom:0;">
-        <strong>안내:</strong> 이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
-      </div>
-      <div class="coupang-search-bar">
-        <span class="cs-ico">🔍</span>
-        <input id="dealSearchInput" type="search" placeholder="쿠팡에서 검색하세요!" autocomplete="off">
-        <button id="dealSearchClear" class="cs-clear" type="button" aria-label="검색어 지우기">✕</button>
-        <a id="dealCoupangGo" class="cs-go" href="https://link.coupang.com/a/jlgCzcwn3Q" target="_blank" rel="noopener noreferrer">쿠팡 열기 →</a>
-      </div>
+    </div>
+
+    <div class="deal-notice" id="dealsDisclosure" style="margin-bottom:10px;">
+      <strong>안내:</strong> 이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
     </div>
 
     <div class="controls">
@@ -959,6 +1182,42 @@
     <div class="deals-grid" id="dealsList">
       <div class="empty-state">오늘의 최저가 상품을 불러오는 중이에요...</div>
     </div>
+  </section>
+
+  <!-- 4. 🌙 새벽 식당 뷰 -->
+  <section id="view-night" class="view">
+    <div class="head-sticky">
+      <div class="hero">
+        <div class="hero-top">
+          <h1>🌙 서산 새벽 식당</h1>
+          <span class="ver-badge" id="nightUpdated">불러오는 중</span>
+          <button class="share-btn" type="button" data-share aria-label="지곡픽을 동료에게 공유하기">🔗 공유</button>
+        </div>
+        <div class="strip night-status" id="nightStatusStrip">
+          <button class="pill active" data-ns="all">전체</button>
+          <button class="pill" data-ns="open">🟢 영업 중</button>
+        </div>
+      </div>
+      <div class="n-live" id="nightLive"></div>
+    </div>
+
+    <div class="controls">
+      <div class="strip" id="nightAreaStrip"></div>
+      <div class="strip" id="nightCatStrip"></div>
+      <div class="dir-row">
+        <div class="dir-pills" id="nightSortStrip">
+          <button class="dir-pill active" data-sort="recommend">추천순</button>
+          <button class="dir-pill" data-sort="rating">⭐ 별점순</button>
+          <button class="dir-pill" data-sort="reviews">💬 리뷰 많은순</button>
+        </div>
+        <span class="count-info mono" id="nightCount"></span>
+      </div>
+    </div>
+
+    <div class="grid" id="nightList">
+      <div class="empty-state">서산 새벽 식당 목록을 불러오는 중이에요...</div>
+    </div>
+    <p class="night-note" id="nightNote"></p>
   </section>
 
   <section class="report-box" aria-labelledby="reportTitle">
@@ -1745,12 +2004,24 @@ const MENUS = {
 };
 
 // 상단 메인 탭 전환
+function setNavH() {
+  const n = document.getElementById('topNav');
+  if (n) document.documentElement.style.setProperty('--nav-h', n.offsetHeight + 'px');
+}
+setNavH();
+window.addEventListener('load', setNavH);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(setNavH);
+window.addEventListener('resize', setNavH);
+window.addEventListener('orientationchange', () => setTimeout(setNavH, 120));
 document.querySelectorAll('.nav-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
     btn.classList.add('active');
     document.getElementById('view-' + btn.dataset.view).classList.add('active');
+    setNavH();
+    if (btn.dataset.view === 'night' && typeof renderNight === 'function') renderNight();
+    if (btn.dataset.view === 'menu') requestAnimationFrame(() => centerDateChip(dateStrip.querySelector('.date-chip.active'), false));
   });
 });
 
@@ -2200,6 +2471,359 @@ function renderDeals() {
   }
 })();
 
+/* ─────────── 🌙 새벽 식당 (새벽 3시 이후·24시간) ─────────── */
+const NIGHT_URL = './data/night-food.json';
+const N_AREAS = [
+  ['all', '전체'], ['jigok', '지곡·성연'], ['town', '서산 시내'],
+  ['lake', '호수공원'], ['yecheon', '예천·석림'], ['daesan', '대산'], ['rural', '음암·해미']
+];
+const N_CATS = [
+  ['all', '전체'], ['gukbap', '국밥·해장국'], ['sundae', '순대'], ['gamjatang', '감자탕·탕'],
+  ['bunsik', '분식·김밥'], ['jung', '중식'], ['chicken', '치킨'], ['gogi', '고기·구이'],
+  ['ju', '포차·주점'], ['etc', '기타']
+];
+const N_BTN_ICO = {
+  tel: '<svg class="btn-ico" viewBox="0 -0.8 16 16" aria-hidden="true"><path d="M3.6 1.8c.4-.4 1-.4 1.4 0l1.9 1.9c.4.4.4 1 0 1.4l-1.1 1.1c.7 1.4 1.9 2.6 3.3 3.3l1.1-1.1c.4-.4 1-.4 1.4 0l1.9 1.9c.4.4.4 1 0 1.4l-1.2 1.2c-.8.8-2 1.1-3.1.7-2.9-1-5.6-3.7-6.6-6.6-.4-1.1-.1-2.3.7-3.1l1.3-1.1z" fill="currentColor"/></svg>',
+  naver: '<svg class="btn-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.4 8.5L5.8 2H2v12h3.6V7.5L10.2 14H14V2h-3.6z" fill="#fff"/></svg>',
+  kakao: '<svg class="btn-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2C4.1 2 1 4.4 1 7.4c0 1.9 1.2 3.6 3.1 4.5l-.7 2.8c-.1.3.2.5.4.3l3.2-2.1c.3 0 .6.1 1 .1 3.9 0 7-2.4 7-5.6S11.9 2 8 2z" fill="#3C1E1E"/></svg>'
+};
+const N_EMBLEM = {
+  naver: '<svg class="rt-ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="4" fill="#03C75A"/><path d="M9.6 8.3L6.3 3.6H4v8.8h2.4V7.7l3.3 4.7H12V3.6H9.6z" fill="#fff"/></svg>',
+  kakao: '<svg class="rt-ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="4" fill="#FEE500"/><path d="M8 3.6c-2.6 0-4.7 1.6-4.7 3.6 0 1.3.8 2.4 2.1 3l-.4 1.9c-.1.2.1.3.3.2l2.1-1.4h.6c2.6 0 4.7-1.6 4.7-3.6S10.6 3.6 8 3.6z" fill="#3C1E1E"/></svg>',
+  google: '<svg class="rt-ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="4" fill="#fff" stroke="#E2E8F0" stroke-width="1"/><path d="M12.6 8.1c0-.3 0-.7-.1-1H8v1.9h2.6c-.1.6-.4 1.1-.9 1.4v1.2h1.5c.9-.8 1.4-2 1.4-3.5z" fill="#4285F4"/><path d="M8 12.8c1.3 0 2.4-.4 3.2-1.2l-1.5-1.2c-.4.3-1 .5-1.7.5-1.3 0-2.4-.9-2.8-2.1H3.6v1.2c.8 1.6 2.5 2.8 4.4 2.8z" fill="#34A853"/><path d="M5.2 8.8c-.1-.3-.2-.6-.2-.9s.1-.6.2-.9V5.8H3.6c-.3.6-.5 1.4-.5 2.1s.2 1.5.5 2.1l1.6-1.2z" fill="#FBBC05"/><path d="M8 5c.7 0 1.3.2 1.8.7l1.4-1.4C10.4 3.5 9.3 3.1 8 3.1 6.1 3.1 4.4 4.2 3.6 5.8l1.6 1.2C5.6 5.9 6.7 5 8 5z" fill="#EA4335"/></svg>'
+};
+let nightData = null;
+let nightState = { status: 'all', area: 'all', cat: 'all', sort: 'recommend' };
+
+/* ── 퇴근버스 매칭 ─────────────────────────────────────────
+   ROUTES의 dir:'퇴근' 노선 정류장(STOP_COORDS 좌표) 중 매장에서 가장 가까운 곳과,
+   그 정류장을 지나는 2조 퇴근(00:30) 호차를 요일별로 골라 카드에 적는다.
+   STOP_COORDS는 이 스크립트 뒤에 정의되지만, 이 함수들은 화면을 그릴 때
+   (fetch 완료 후) 호출되므로 그때는 이미 준비돼 있다. */
+const N_DAYS = ['평일', '토', '일'];
+function nDayOfCat(cat) {
+  const c = String(cat || '');
+  if (c.charAt(0) === 'w') return '평일';
+  if (c.indexOf('sat') === 0) return '토';
+  if (c.indexOf('sun') === 0) return '일';
+  return '';
+}
+function nCarParts(car) {
+  const s = String(car || '');
+  const m = /^(\d+)호차\s*(.*)$/.exec(s);
+  return m ? { num: m[1], dest: m[2] } : { num: '', dest: s };
+}
+function nCarLabel(car) {
+  const c = nCarParts(car);
+  if (!c.num) return (c.dest === '퇴근' || !c.dest) ? '퇴근버스' : c.dest;
+  return c.num + '호차' + (c.dest ? '(' + c.dest + ')' : '');
+}
+function nMeters(aLat, aLng, bLat, bLng) {
+  const R = 6371000, rad = Math.PI / 180;
+  const dLat = (bLat - aLat) * rad, dLng = (bLng - aLng) * rad;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(aLat * rad) * Math.cos(bLat * rad) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+let nStopIndex = null;
+function nOutStops() {
+  if (nStopIndex) return nStopIndex;
+  const idx = new Map();
+  const routes = (typeof ROUTES !== 'undefined' && ROUTES) || [];
+  const coords = (typeof STOP_COORDS !== 'undefined' && STOP_COORDS) || {};
+  routes.forEach(r => {
+    if (r.dir !== '퇴근') return;
+    (r.stops || []).forEach(st => {
+      const name = st[0], c = coords[name];
+      if (!c) return;
+      let s = idx.get(name);
+      if (!s) { s = { name: name, lat: c[0], lng: c[1], runs: [] }; idx.set(name, s); }
+      if (!s.runs.some(x => x.id === r.id)) s.runs.push({ id: r.id, cat: r.cat, label: r.label, car: r.car, time: r.time });
+    });
+  });
+  nStopIndex = Array.from(idx.values());
+  return nStopIndex;
+}
+function nBusMatch(p) {
+  const stops = nOutStops();
+  if (!stops.length || p.lat == null || p.lng == null) return null;
+  let best = null;
+  for (const s of stops) {
+    const d = nMeters(p.lat, p.lng, s.lat, s.lng);
+    if (!best || d < best.dist - 1) best = { stop: s, dist: d };
+  }
+  if (!best) return null;
+  const days = {};
+  N_DAYS.forEach(day => {
+    const r = best.stop.runs.find(x => nDayOfCat(x.cat) === day && x.time === '00:30') ||
+              best.stop.runs.find(x => nDayOfCat(x.cat) === day);
+    if (r) days[day] = { car: r.car, time: r.time, label: r.label };
+  });
+  let primary = null;
+  for (const d of N_DAYS) { if (days[d]) { primary = days[d]; break; } }
+  let fallback = '';
+  if (!primary && best.stop.runs.length) {
+    // 2조·1조 모두 이 정류장에 서지 않는 경우(예: 종합운동장은 1조만) 그 노선이라도 적는다
+    const r = best.stop.runs[0];
+    primary = { car: r.car, time: r.time, label: r.label };
+    const cp = nCarParts(r.car);
+    fallback = (r.time ? r.time + ' ' : '') + (cp.num ? cp.num + '호차 ' : '') + (r.label || '');
+  }
+  return {
+    stop: best.stop.name,
+    dist: Math.round(best.dist),
+    days: days,
+    primary: primary,
+    fallback: fallback
+  };
+}
+const nBusCache = new Map();
+function nBusFor(p) {
+  const key = p.id || p.name;
+  if (!nBusCache.has(key)) nBusCache.set(key, nBusMatch(p));
+  return nBusCache.get(key);
+}
+function nWalkMin(m) { return Math.max(1, Math.round(m / 67)); }
+function nBusDaysText(m) {
+  const days = N_DAYS.filter(d => m.days[d]);
+  if (!days.length) return m.fallback || '';
+  const times = days.map(d => m.days[d].time);
+  const sameTime = times.every(t => t === times[0]);
+  const labels = days.map(d => nCarParts(m.days[d].car).num ? nCarParts(m.days[d].car).num + '호차' : nCarParts(m.days[d].car).dest);
+  if (days.length === 1) {
+    const d = days[0] === '평일' ? '평일' : days[0] + '요일';
+    return (sameTime ? times[0] + ' ' : '') + d + '만 ' + labels[0];
+  }
+  if (labels.every(l => l === labels[0])) {
+    const t = sameTime ? times[0] + ' ' : '';
+    return t + days.join('·') + ' ' + labels[0];
+  }
+  return (sameTime ? times[0] + ' ' : '') + days.map((d, i) => (sameTime ? '' : times[i] + ' ') + d + ' ' + labels[i]).join(' · ');
+}
+function nBusHtml(p) {
+  const m = nBusFor(p);
+  if (!m || !m.primary) return '';
+  const car = nCarLabel(m.primary.car);
+  const carPrefix = nCarParts(m.primary.car).num ? '퇴근 ' : '';
+  const walk = nWalkMin(m.dist);
+  const days = nBusDaysText(m);
+  const stopBtn = '<button type="button" class="n-bus-stop" data-nstop="' + encodeURIComponent(m.stop) + '">📍 ' + m.stop + '</button>';
+  if (m.dist >= 1500) {
+    const nearPlant = p.km != null && p.km <= 3;
+    const walkTxt = m.dist <= 3000 ? '도보 약 ' + walk + '분' : '도보로는 무리';
+    return '<div class="n-bus far">' +
+      '<div class="n-bus-main"><span class="bi">🚌</span>가장 가까운 정류장: ' + car + ' · ' + stopBtn + '</div>' +
+      '<div class="n-bus-sub">' + (nearPlant ? '공장 인근 · ' : '') + (m.dist / 1000).toFixed(1) + 'km · ' + walkTxt + (days ? ' · ' + days : '') + '</div>' +
+      '</div>';
+  }
+  return '<div class="n-bus">' +
+    '<div class="n-bus-main"><span class="bi">🚌</span>' + carPrefix + car + ' · ' + stopBtn + ' 하차</div>' +
+    '<div class="n-bus-sub">도보 약 ' + walk + '분 · ' + m.dist + 'm' + (days ? ' · ' + days : '') + '</div>' +
+    '</div>';
+}
+
+function nKstNow() {
+  const d = new Date(Date.now() + 9 * 3600 * 1000);
+  return { day: d.getUTCDay(), min: d.getUTCHours() * 60 + d.getUTCMinutes() };
+}
+function nOpenState(p, now) {
+  const s = p.sched;
+  if (!s) return null;
+  const y = s[String((now.day + 6) % 7)];
+  if (y && !y.closed && y.close > 1440 && now.min < y.close - 1440) return 'open';
+  const t = s[String(now.day)];
+  if (!t) return null;
+  if (t.closed) return 'closed';
+  if (now.min < t.open || now.min >= t.close) return 'closed';
+  for (const br of (t.br || [])) if (now.min >= br[0] && now.min < br[1]) return 'break';
+  return 'open';
+}
+function nCloseAt(p, now) {
+  const s = p.sched; if (!s) return null;
+  const t = s[String(now.day)];
+  if (t && !t.closed && now.min >= t.open && now.min < t.close) return t.close % 1440;
+  const y = s[String((now.day + 6) % 7)];
+  if (y && !y.closed && y.close > 1440 && now.min < y.close - 1440) return y.close % 1440;
+  return null;
+}
+function nStatusBadge(p, now) {
+  const st = nOpenState(p, now);
+  if (p.is24) return '<span class="st st-always">🕒 24시간</span>';
+  if (st === 'open') {
+    const t = p.sched[String(now.day)];
+    let end = null;
+    if (t && !t.closed && now.min >= t.open && now.min < t.close) end = t.close;
+    else {
+      const y = p.sched[String((now.day + 6) % 7)];
+      if (y && !y.closed && y.close > 1440 && now.min < y.close - 1440) end = y.close - 1440;
+    }
+    if (end != null && end - now.min > 0 && end - now.min <= 60) return '<span class="st st-soon">곧 마감</span>';
+    return '<span class="st st-open">영업 중</span>';
+  }
+  if (st === 'break') return '<span class="st st-soon">브레이크</span>';
+  if (st === 'closed') {
+    const t = p.sched && p.sched[String(now.day)];
+    return '<span class="st st-closed">' + (t && t.closed ? '오늘 휴무' : '영업 종료') + '</span>';
+  }
+  return '<span class="st st-closed">영업시간 확인</span>';
+}
+function nRatings(p) {
+  const items = [];
+  if (p.naverRating != null) items.push(['naver', p.naverRating, p.naverRatingCount]);
+  if (p.kakaoRating != null) items.push(['kakao', p.kakaoRating, p.kakaoRatingCount]);
+  if (p.googleRating != null) items.push(['google', p.googleRating, p.googleRatingCount]);
+  if (!items.length) return '<span class="ratings"><span class="rt-none">별점 정보 없음</span></span>';
+  return '<span class="ratings">' + items.map(([k, v, c]) =>
+    '<span class="rt rt-' + k + '" title="' + (k === 'naver' ? '네이버' : k === 'kakao' ? '카카오' : '구글') + ' 별점 ' + v + (c ? ' · 후기 ' + c + '건' : '') + '">' +
+    N_EMBLEM[k] + '<b>' + v + '</b>' + (c ? '<i>(' + (c >= 1000 ? (Math.round(c / 100) / 10) + '천' : cntFmt(c)) + ')</i>' : '') + '</span>')
+    .join('') + '</span>';
+}
+function cntFmt(n) { return String(n); }
+function nAvg(p) {
+  const v = [p.naverRating, p.kakaoRating, p.googleRating].filter(x => x != null && x > 0);
+  if (!v.length) return null;
+  return v.reduce((a, b) => a + b, 0) / v.length;
+}
+function nReviewSum(p) {
+  return (Number(p.naverRatingCount) || 0) + (Number(p.kakaoRatingCount) || 0) + (Number(p.googleRatingCount) || 0);
+}
+function nRecommend(p) {
+  const r = nAvg(p);
+  if (r == null) return -1;
+  return r * Math.log10(nReviewSum(p) + 10);
+}
+function nightList() {
+  if (!nightData) return [];
+  const now = nKstNow();
+  let list = nightData.items.filter(p => {
+    if (nightState.area !== 'all' && p.area !== nightState.area) return false;
+    if (nightState.cat !== 'all' && p.catGroup !== nightState.cat) return false;
+    if (nightState.status === 'open') { const st = nOpenState(p, now); return st === 'open' || p.is24; }
+    if (nightState.status === '24') return !!p.is24;
+    if (nightState.status === 'dawn') return !p.is24 && p.maxClose <= 360;
+    if (nightState.status === 'soju4') return p.sojuPrice != null && p.sojuPrice <= 4900;
+    return true;
+  });
+  if (nightState.sort === 'rating') {
+    list.sort((a, b) => ((nAvg(b) ?? -1) - (nAvg(a) ?? -1)) || (nReviewSum(b) - nReviewSum(a)));
+  } else if (nightState.sort === 'reviews') {
+    list.sort((a, b) => (nReviewSum(b) - nReviewSum(a)) || ((nAvg(b) ?? 0) - (nAvg(a) ?? 0)));
+  } else if (nightState.sort === 'soju') {
+    // 소주 가격이 확인된 매장을 싼 순으로, 동률은 별점·리뷰순, 미확인 매장은 뒤로
+    list.sort((a, b) => {
+      const ap = a.sojuPrice == null ? 1 : 0, bp = b.sojuPrice == null ? 1 : 0;
+      if (ap !== bp) return ap - bp;
+      if (!ap) return (a.sojuPrice - b.sojuPrice) || ((nAvg(b) ?? -1) - (nAvg(a) ?? -1)) || (nReviewSum(b) - nReviewSum(a));
+      return (nRecommend(b) - nRecommend(a)) || (nReviewSum(b) - nReviewSum(a));
+    });
+  } else if (nightState.sort === 'distance') {
+    list.sort((a, b) => ((nBusFor(a) || {}).dist ?? 99999) - ((nBusFor(b) || {}).dist ?? 99999));
+  } else {
+    list.sort((a, b) => (nRecommend(b) - nRecommend(a)) || (nReviewSum(b) - nReviewSum(a)));
+  }
+  return list;
+}
+function nHoursHtml(p) {
+  if (!p.hours) return '';
+  const lo = p.lastOrder && p.lastOrder !== '' ? '<span class="lo">라스트오더 ' + p.lastOrder + '</span>' : '';
+  return '<div class="n-hours"><span class="hd">영업시간</span>' + nStatusBadge(p, nKstNow()) + '<span>' + p.hours + '</span>' + lo + '</div>';
+}
+function nSojuHtml(p) { return ''; }
+function nightCard(p) {
+  const now = nKstNow();
+  const tel = p.phone ? '<a href="tel:' + p.phone.replace(/[^0-9+]/g, '') + '"><span class="btn-emoji">📞</span><span class="btn-txt">전화</span></a>' : '';
+  const kakao = 'https://map.kakao.com/link/map/' + encodeURIComponent(p.name) + ',' + p.lat + ',' + p.lng;
+  const naver = 'https://map.naver.com/p/search/' + encodeURIComponent(p.name);
+  return '<article class="night-card">' +
+    '<div class="n-top"><div><div class="n-name">' + p.name + '</div>' +
+    '<div class="n-sub">' + (p.cat || '') + (p.dong ? ' · ' + p.dong : '') + '</div></div>' +
+    '<span class="badge cat">' + (p.catLabel || p.cat || '') + '</span></div>' +
+    nHoursHtml(p) +
+    nBusHtml(p) +
+    '<div class="n-rate">' + nRatings(p) + nSojuHtml(p) + '</div>' +
+    '<div class="n-meta">' + p.addr +
+    (p.phone ? ' · ' + p.phone : '') + '</div>' +
+    '<div class="n-actions">' + tel +
+    '<a class="naver" href="' + naver + '" target="_blank" rel="noopener" data-night-map="1">' + N_BTN_ICO.naver + '<span class="btn-txt">네이버지도</span></a>' +
+    '<a class="kakao" href="' + kakao + '" target="_blank" rel="noopener" data-night-map="1">' + N_BTN_ICO.kakao + '<span class="btn-txt">카카오맵</span></a>' +
+    '</div></article>';
+}
+function renderNight() {
+  if (!nightData) return;
+  const list = nightList();
+  const wrap = document.getElementById('nightList');
+  const now = nKstNow();
+  document.getElementById('nightCount').textContent = list.length + '곳';
+  if (!list.length) {
+    wrap.innerHTML = '<div class="empty-state">조건에 맞는 새벽 식당이 없어요. 다른 필터를 눌러보세요.</div>';
+  } else {
+    wrap.innerHTML = list.map(nightCard).join('');
+  }
+  const openNow = nightData.items.filter(p => nOpenState(p, now) === 'open' || p.is24).length;
+  document.getElementById('nightLive').innerHTML =
+    '<span class="dot"></span><span class="txt">지금 영업 중 <b>' + openNow + '곳</b> / 전체 ' + nightData.items.length + '곳</span>' +
+    '<span class="time">' + String(Math.floor(now.min / 60)).padStart(2, '0') + ':' + String(now.min % 60).padStart(2, '0') + ' 기준</span>';
+}
+function buildNightChips() {
+  const areaStrip = document.getElementById('nightAreaStrip');
+  const catStrip = document.getElementById('nightCatStrip');
+  areaStrip.innerHTML = N_AREAS.map(([k, l]) => {
+    const n = k === 'all' ? nightData.items.length : nightData.items.filter(p => p.area === k).length;
+    return '<button class="pill' + (nightState.area === k ? ' active' : '') + '" data-na="' + k + '">' + l + (k === 'all' ? ' ' + n : '') + '</button>';
+  }).join('');
+  catStrip.innerHTML = N_CATS.map(([k, l]) => {
+    const n = k === 'all' ? nightData.items.length : nightData.items.filter(p => p.catGroup === k).length;
+    return '<button class="pill' + (nightState.cat === k ? ' active' : '') + '" data-nc="' + k + '">' + (k === 'all' ? '업종 전체 ' + n : l) + '</button>';
+  }).join('');
+}
+(async function loadNight() {
+  try {
+    const res = await fetch(NIGHT_URL + '?t=' + Date.now());
+    if (!res.ok) throw new Error('load fail');
+    nightData = await res.json();
+    document.getElementById('nightUpdated').textContent = nightData.updatedLabel || '';
+    buildNightChips();
+    document.getElementById('nightNote').textContent = nightData.note || '';
+    document.getElementById('nightStatusStrip').addEventListener('click', e => {
+      const b = e.target.closest('.pill'); if (!b) return;
+      document.querySelectorAll('#nightStatusStrip .pill').forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); nightState.status = b.dataset.ns; renderNight();
+    });
+    document.getElementById('nightAreaStrip').addEventListener('click', e => {
+      const b = e.target.closest('.pill'); if (!b) return;
+      nightState.area = b.dataset.na; buildNightChips(); renderNight(); markOvf();
+    });
+    document.getElementById('nightCatStrip').addEventListener('click', e => {
+      const b = e.target.closest('.pill'); if (!b) return;
+      nightState.cat = b.dataset.nc; buildNightChips(); renderNight(); markOvf();
+    });
+    const markOvf = () => ['nightAreaStrip', 'nightCatStrip', 'nightSortStrip'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('ovf', el.scrollWidth - el.clientWidth > 2);
+    });
+    markOvf();
+    window.addEventListener('resize', markOvf);
+    document.getElementById('nightSortStrip').addEventListener('click', e => {
+      const b = e.target.closest('.dir-pill'); if (!b) return;
+      document.querySelectorAll('#nightSortStrip .dir-pill').forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); nightState.sort = b.dataset.sort; renderNight();
+    });
+    document.getElementById('nightList').addEventListener('click', e => {
+      const stop = e.target.closest('[data-nstop]');
+      if (stop) {
+        if (window.openStopMap) window.openStopMap(decodeURIComponent(stop.dataset.nstop));
+        if (window.trackJigok) window.trackJigok('night-bus-stop');
+        return;
+      }
+      if (e.target.closest('[data-night-map]') && window.trackJigok) window.trackJigok('night-map');
+    });
+    renderNight();
+    setInterval(() => { const v = document.getElementById('view-night'); if (v && v.classList.contains('active')) renderNight(); }, 60000);
+  } catch (err) {
+    document.getElementById('nightUpdated').textContent = '불러오기 실패';
+    document.getElementById('nightList').innerHTML = '<div class="empty-state">새벽 식당 목록을 불러오지 못했어요. 잠시 후 새로고침해 주세요.</div>';
+  }
+})();
+
 function initA2HS() {
   const bar = document.getElementById('a2hsBar');
   const btn = document.getElementById('a2hsBtn');
@@ -2308,6 +2932,8 @@ document.querySelectorAll('.code-chip').forEach(btn => {
         window.trackJigok('menu-tab');
       } else if (t.closest('.nav-btn[data-view="bus"]')) {
         window.trackJigok('bus-tab');
+      } else if (t.closest('.nav-btn[data-view="night"]')) {
+        window.trackJigok('night-tab');
       } else if (t.closest('.nav-btn[data-view="deals"]')) {
         window.trackJigok('deals-tab');
       } else if (t.closest('.deal-card')) {
@@ -2317,6 +2943,85 @@ document.querySelectorAll('.code-chip').forEach(btn => {
       }
     });
   } catch (_) {}
+})();
+</script>
+<script>
+/* ── 동료에게 공유 ─────────────────────────────────────────────── */
+(function () {
+  const SHARE_TITLE = '지곡픽';
+  const SHARE_TEXT = '지곡공장 식단표·통근버스·새벽식당 한눈에 보기';
+  const SHARE_URL = 'https://jigok-pick.github.io/';
+  const COPIED_MSG = '링크가 복사됐어요! 카톡에 붙여넣기 하세요';
+  const FAIL_MSG = '주소창의 jigok-pick.github.io 를 복사해 주세요';
+
+  let toastEl = null;
+  let toastTimer = null;
+
+  function showToast(msg) {
+    if (!toastEl) {
+      toastEl = document.createElement('div');
+      toastEl.className = 'toast';
+      toastEl.setAttribute('role', 'status');
+      toastEl.setAttribute('aria-live', 'polite');
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
+  }
+
+  /* 클립보드 API가 막힌 환경(구형 WebView·비보안 컨텍스트)용 대체 복사 */
+  function legacyCopy(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none;';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function copyLink() {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(SHARE_URL)
+        .then(function () { return true; })
+        .catch(function () { return legacyCopy(SHARE_URL); });
+    }
+    return Promise.resolve(legacyCopy(SHARE_URL));
+  }
+
+  function shareFallback() {
+    copyLink().then(function (ok) { showToast(ok ? COPIED_MSG : FAIL_MSG); });
+  }
+
+  function shareJigok() {
+    if (window.trackJigok) window.trackJigok('share-click');
+    if (navigator.share) {
+      try {
+        navigator.share({ title: SHARE_TITLE, text: SHARE_TEXT, url: SHARE_URL })
+          .catch(function () { shareFallback(); });
+        return;
+      } catch (_) { /* 공유 시트를 못 열면 복사로 넘어간다 */ }
+    }
+    shareFallback();
+  }
+
+  document.addEventListener('click', function (e) {
+    const btn = e.target && e.target.closest ? e.target.closest('[data-share]') : null;
+    if (!btn) return;
+    e.preventDefault();
+    shareJigok();
+  });
+
+  window.shareJigok = shareJigok;
 })();
 </script>
 <div id="mapModal" class="map-modal" role="dialog" aria-modal="true" aria-labelledby="mapTitle">
@@ -2525,6 +3230,7 @@ const STOP_COORDS = {
   });
   document.getElementById('mapX').addEventListener('click', closeStopMap);
   document.getElementById('mapClose').addEventListener('click', closeStopMap);
+  window.openStopMap = openStopMap;
   modal.addEventListener('click', (e) => { if (e.target === modal) closeStopMap(); });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && modal.classList.contains('open')) closeStopMap();
