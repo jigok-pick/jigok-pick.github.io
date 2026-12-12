@@ -1,23 +1,142 @@
 {
-  "updated": "2026-12-11T23:20:00+09:00",
-  "updatedLabel": "2026년 12월 11일 · 쿠팡 인기 핫딜",
+  "updated": "2026-12-12T10:55:00+09:00",
+  "updatedLabel": "2026년 12월 12일 · 쿠팡 인기 핫딜",
   "disclosure": "이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-  "source": "쿠팡파트너스 상품검색 · 지곡픽 탕비실·현장 비품 21건(2026-12-11 오전 확인) / 쿠팡 파트너스 인기 TOP 5건 / 2026-12-11 밤 최신 핫딜 8건 추가",
+  "source": "쿠팡파트너스 상품검색 · 지곡픽 탕비실·현장 비품 21건 / 쿠팡 파트너스 인기 TOP 5건 / 2026-12-12 오전 최신 핫딜 8건으로 상단 교체",
   "items": [
+    {
+      "cat": "food",
+      "emoji": "🥯",
+      "name": "널담 고단백 배꼽 베이글 흑임자 (냉동), 140g, 15개",
+      "features": [
+        "140g × 15개",
+        "고단백",
+        "상품평 371"
+      ],
+      "price": 12360,
+      "original": 18480,
+      "discount": 33,
+      "link": "https://link.coupang.com/a/jpwdOrZWeq",
+      "image": "https://thumbnail4.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/43199941144280-8d7bc4c5-5c97-499b-bf61-ae7639f017a4.jpg",
+      "hot": true,
+      "pinned": true
+    },
+    {
+      "cat": "food",
+      "emoji": "🥧",
+      "name": "카페메이트 삼립 오븐에 구운 호두파이 10p, 400g, 2개",
+      "features": [
+        "400g × 2개",
+        "10개입",
+        "상품평 2,011"
+      ],
+      "price": 21600,
+      "original": 0,
+      "discount": 0,
+      "link": "https://link.coupang.com/a/jpwgZKHbpc",
+      "image": "https://t2a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/d69ac5ac-0cb5-4b85-a054-eec431d8a27d1940815562512715274.png",
+      "hot": true,
+      "pinned": true
+    },
+    {
+      "cat": "food",
+      "emoji": "🍬",
+      "name": "널담 마카롱 감동세트 8종 (냉동), 50g, 8개입, 2세트",
+      "features": [
+        "50g × 8개입 × 2세트",
+        "8종 구성",
+        "상품평 15,465"
+      ],
+      "price": 13530,
+      "original": 20200,
+      "discount": 33,
+      "link": "https://link.coupang.com/a/jpwjDdSE6m",
+      "image": "https://t3a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/6982207469104381-4e8df4e2-ca97-4a0f-b543-63b4458fe08e.jpg",
+      "hot": true,
+      "pinned": true
+    },
+    {
+      "cat": "beauty",
+      "emoji": "🧴",
+      "name": "에스트라 아토베리어 365 로션 플러스, 180ml, 1개",
+      "features": [
+        "180ml",
+        "아토베리어 365",
+        "상품평 9,723"
+      ],
+      "price": 34650,
+      "original": 38500,
+      "discount": 10,
+      "link": "https://link.coupang.com/a/jpwl5YC1YW",
+      "image": "https://t2a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/e778/ce2847b87ef27d06cd19587e81f7b3c93f2abfe4cd4ec8b8365d2257d78f.jpg",
+      "hot": true,
+      "pinned": true
+    },
     {
       "cat": "appliance",
       "emoji": "🎧",
-      "name": "삼성전자 갤럭시 버즈4 프로 블루투스 이어폰, 블랙, SM-R640",
+      "name": "삼성전자 갤럭시 버즈4 프로 블루투스 이어폰 (아랍어 버전), 블랙, SM-R640",
       "features": [
         "로켓직구",
-        "무료배송(29,800원 이상)",
-        "상품평 1,298"
+        "아랍어 버전",
+        "상품평 1,304"
       ],
       "price": 199500,
       "original": 289140,
       "discount": 31,
-      "link": "https://link.coupang.com/a/joG7CnkFdk",
-      "image": "https://t3a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/2d3e/abfce41fec751d226ec4caac23733307bdca2ef3bb2440c0381ccc2754a2.png",
+      "link": "https://link.coupang.com/a/jpwn85NIse",
+      "image": "https://thumbnail12.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/2d3e/abfce41fec751d226ec4caac23733307bdca2ef3bb2440c0381ccc2754a2.png",
+      "hot": true,
+      "pinned": true
+    },
+    {
+      "cat": "appliance",
+      "emoji": "🖱️",
+      "name": "로지텍 G PRO X2 SUPERSTRIKE 게이밍 무선 마우스, 혼합색상, 910-007779",
+      "features": [
+        "무선 게이밍",
+        "910-007779",
+        "상품평 127"
+      ],
+      "price": 219000,
+      "original": 0,
+      "discount": 0,
+      "link": "https://link.coupang.com/a/jpwqr1oUcm",
+      "image": "https://thumbnail13.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2026/02/09/18/4/5f1f6871-6c1b-4edb-a2c2-7fb621a39ecb.jpg",
+      "hot": true,
+      "pinned": true
+    },
+    {
+      "cat": "appliance",
+      "emoji": "🖱️",
+      "name": "VXE 드래곤플라이 R1 SE + 긴 배터리 인체공학 무선 마우스, 화이트",
+      "features": [
+        "45% 할인",
+        "인체공학",
+        "상품평 2,354"
+      ],
+      "price": 20990,
+      "original": 38600,
+      "discount": 45,
+      "link": "https://link.coupang.com/a/jpwsFass4y",
+      "image": "https://thumbnail13.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/723d/07d32c92faaef2b35930503717e4a78538fc6eed91d3f50446e2ad627a0d.jpg",
+      "hot": true,
+      "pinned": true
+    },
+    {
+      "cat": "food",
+      "emoji": "🍪",
+      "name": "롯데웰푸드 빈츠 프리미어 황치즈 치플레, 204g, 1개",
+      "features": [
+        "204g",
+        "황치즈",
+        "상품평 558"
+      ],
+      "price": 4750,
+      "original": 0,
+      "discount": 0,
+      "link": "https://link.coupang.com/a/jpwuBErLb2",
+      "image": "https://t2a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2026/11/09/12/9/6b6e0456-1522-4aba-87b4-4ba2886186aa.jpg",
       "hot": true,
       "pinned": true
     },
@@ -36,7 +155,7 @@
       "link": "https://link.coupang.com/a/joG9DCqGk0",
       "image": "https://thumbnail11.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2026/03/23/10/8/e7de32cc-06a3-4905-8f73-7e4a8776762b.png",
       "hot": true,
-      "pinned": true
+      "pinned": false
     },
     {
       "cat": "living",
@@ -52,7 +171,7 @@
       "discount": 60,
       "link": "https://link.coupang.com/a/joHb4FMKqq",
       "image": "https://thumbnail12.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/161340061496955-2adf7dc7-ab11-4ed0-a857-4dc214d5bbc9.png",
-      "pinned": true
+      "pinned": false
     },
     {
       "cat": "beauty",
@@ -68,7 +187,7 @@
       "discount": 0,
       "link": "https://link.coupang.com/a/joHeCU9Loq",
       "image": "https://thumbnail7.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2024/07/16/9/8/9d3c53dd-afff-4988-9669-af4aa1019a13.jpg",
-      "pinned": true
+      "pinned": false
     },
     {
       "cat": "living",
@@ -84,7 +203,7 @@
       "discount": 0,
       "link": "https://link.coupang.com/a/joHgE4NN5o",
       "image": "https://thumbnail13.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/1842737200743764-732d396e-3133-4196-b15d-063b78dfbf57.jpg",
-      "pinned": true
+      "pinned": false
     },
     {
       "cat": "beauty",
@@ -100,7 +219,7 @@
       "discount": 0,
       "link": "https://link.coupang.com/a/joHiU1kw1s",
       "image": "https://thumbnail5.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/222523782275766-91c74462-73d5-4668-805c-2c3621afd410.jpg",
-      "pinned": true
+      "pinned": false
     },
     {
       "cat": "food",
@@ -116,7 +235,7 @@
       "discount": 0,
       "link": "https://link.coupang.com/a/joHk8DDK1Z",
       "image": "https://thumbnail7.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/181891988489303-ca798ca6-6a23-4813-8d48-79660b3ef79d.jpg",
-      "pinned": true
+      "pinned": false
     },
     {
       "cat": "food",
@@ -132,7 +251,7 @@
       "discount": 0,
       "link": "https://link.coupang.com/a/joHnkUfRm1",
       "image": "https://thumbnail6.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/181349866774907-ca153a83-8f59-40be-8dee-102826c4924c.jpg",
-      "pinned": true
+      "pinned": false
     },
     {
       "cat": "pantry",
