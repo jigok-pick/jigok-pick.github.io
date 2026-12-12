@@ -1,9 +1,145 @@
 {
-  "updated": "2026-12-12T10:55:00+09:00",
-  "updatedLabel": "2026년 12월 12일 · 쿠팡 인기 핫딜",
+  "updated": "2026-12-13T03:25:00+09:00",
+  "updatedLabel": "2026년 12월 13일 · 쿠팡 인기 핫딜",
   "disclosure": "이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-  "source": "쿠팡파트너스 상품검색 · 지곡픽 탕비실·현장 비품 21건 / 쿠팡 파트너스 인기 TOP 5건 / 2026-12-12 오전 최신 핫딜 8건으로 상단 교체",
+  "source": "쿠팡파트너스 상품검색 · 지곡픽 탕비실·현장 비품 21건 / 쿠팡 파트너스 인기 TOP 5건 / 2026-12-13 새벽 최신 핫딜 8건으로 상단 교체",
   "items": [
+    {
+      "cat": "food",
+      "emoji": "🍪",
+      "name": "쵸코하임, 284g, 6개",
+      "features": [
+        "284g × 6개",
+        "웨하스 과자",
+        "상품평 53,584"
+      ],
+      "price": 22500,
+      "original": 33900,
+      "discount": 33,
+      "link": "https://link.coupang.com/a/jqEu7ZaztY",
+      "image": "https://thumbnail10.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/11199744914031-24842433-ff82-48cb-8180-4796d2623a7b.jpg",
+      "hot": true,
+      "pinned": true
+    },
+    {
+      "cat": "pantry",
+      "emoji": "🥤",
+      "name": "스프라이트 제로 사이다 with TEA, 350ml, 24개",
+      "features": [
+        "350ml × 24개",
+        "제로 칼로리",
+        "상품평 2,241"
+      ],
+      "price": 13490,
+      "original": 23000,
+      "discount": 41,
+      "link": "https://link.coupang.com/a/jqExovsKOa",
+      "image": "https://t4c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2026/05/19/18/1/b5de012e-d332-49ab-9be4-5e6b00896427.jpg",
+      "hot": true,
+      "pinned": true
+    },
+    {
+      "cat": "food",
+      "emoji": "🍫",
+      "name": "롯데웰푸드 칸쵸 초코, 196g, 2개",
+      "features": [
+        "196g × 2개",
+        "초코 볼 과자",
+        "상품평 42,521"
+      ],
+      "price": 4960,
+      "original": 0,
+      "discount": 0,
+      "link": "https://link.coupang.com/a/jqEzFTRJRY",
+      "image": "https://thumbnail14.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/67769551259862-f7d3fab5-f51a-4736-9177-ba6d7494760c.png",
+      "hot": true,
+      "pinned": true
+    },
+    {
+      "cat": "appliance",
+      "emoji": "🎧",
+      "name": "삼성전자 갤럭시 버즈4 프로 블루투스 이어폰 (아랍어 버전), 블랙, SM-R640",
+      "features": [
+        "로켓직구",
+        "아랍어 버전",
+        "상품평 1,441"
+      ],
+      "price": 199500,
+      "original": 289140,
+      "discount": 31,
+      "link": "https://link.coupang.com/a/jpwn85NIse",
+      "image": "https://thumbnail12.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/2d3e/abfce41fec751d226ec4caac23733307bdca2ef3bb2440c0381ccc2754a2.png",
+      "hot": true,
+      "pinned": true
+    },
+    {
+      "cat": "appliance",
+      "emoji": "🧺",
+      "name": "LG전자 트롬 오브제컬렉션 세탁기 + 건조기 세트 24kg + 19kg 방문설치, F24WDWPR9WL",
+      "features": [
+        "24kg + 19kg",
+        "방문설치",
+        "상품평 531"
+      ],
+      "price": 2008690,
+      "original": 3190000,
+      "discount": 37,
+      "link": "https://link.coupang.com/a/joG9DCqGk0",
+      "image": "https://thumbnail11.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2026/03/23/10/8/e7de32cc-06a3-4905-8f73-7e4a8776762b.png",
+      "hot": true,
+      "pinned": true
+    },
+    {
+      "cat": "living",
+      "emoji": "🪑",
+      "name": "허먼밀러 뉴 에어론 풀 의자 방문설치, 그라파이트",
+      "features": [
+        "무료배송·설치배송",
+        "방문설치",
+        "상품평 747"
+      ],
+      "price": 1000000,
+      "original": 2540000,
+      "discount": 60,
+      "link": "https://link.coupang.com/a/joHb4FMKqq",
+      "image": "https://thumbnail12.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/161340061496955-2adf7dc7-ab11-4ed0-a857-4dc214d5bbc9.png",
+      "pinned": true,
+      "hot": true
+    },
+    {
+      "cat": "beauty",
+      "emoji": "🧖",
+      "name": "제이엠솔루션 청광 마린 진주 딥 모이스처 마스크 펄, 10개입, 1개",
+      "features": [
+        "10개입",
+        "수분 진정 마스크",
+        "상품평 9,039"
+      ],
+      "price": 6730,
+      "original": 20000,
+      "discount": 66,
+      "link": "https://link.coupang.com/a/jqEBy8i2CG",
+      "image": "https://thumbnail12.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/a717/b6e36a6e69cf010a8c0d962358d485e0a8c7795b75830d7c64d383745498.jpg",
+      "hot": true,
+      "pinned": true
+    },
+    {
+      "cat": "pantry",
+      "emoji": "🍏",
+      "name": "나랑드사이다 제로 그린애플 캔, 345ml, 24개",
+      "features": [
+        "345ml × 24개",
+        "제로 칼로리",
+        "상품평 29,295"
+      ],
+      "price": 12600,
+      "original": 0,
+      "discount": 0,
+      "link": "https://link.coupang.com/a/jqEDIaMFps",
+      "image": "https://t5c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2026/06/09/10/6/7de507e7-b04c-4081-a801-f7bc1e1c0e53.jpg",
+      "hot": true,
+      "pinned": true
+    },
     {
       "cat": "food",
       "emoji": "🥯",
@@ -18,8 +154,7 @@
       "discount": 33,
       "link": "https://link.coupang.com/a/jpwdOrZWeq",
       "image": "https://thumbnail4.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/43199941144280-8d7bc4c5-5c97-499b-bf61-ae7639f017a4.jpg",
-      "hot": true,
-      "pinned": true
+      "hot": true
     },
     {
       "cat": "food",
@@ -35,8 +170,7 @@
       "discount": 0,
       "link": "https://link.coupang.com/a/jpwgZKHbpc",
       "image": "https://t2a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/d69ac5ac-0cb5-4b85-a054-eec431d8a27d1940815562512715274.png",
-      "hot": true,
-      "pinned": true
+      "hot": true
     },
     {
       "cat": "food",
@@ -52,8 +186,7 @@
       "discount": 33,
       "link": "https://link.coupang.com/a/jpwjDdSE6m",
       "image": "https://t3a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/6982207469104381-4e8df4e2-ca97-4a0f-b543-63b4458fe08e.jpg",
-      "hot": true,
-      "pinned": true
+      "hot": true
     },
     {
       "cat": "beauty",
@@ -69,25 +202,7 @@
       "discount": 10,
       "link": "https://link.coupang.com/a/jpwl5YC1YW",
       "image": "https://t2a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/e778/ce2847b87ef27d06cd19587e81f7b3c93f2abfe4cd4ec8b8365d2257d78f.jpg",
-      "hot": true,
-      "pinned": true
-    },
-    {
-      "cat": "appliance",
-      "emoji": "🎧",
-      "name": "삼성전자 갤럭시 버즈4 프로 블루투스 이어폰 (아랍어 버전), 블랙, SM-R640",
-      "features": [
-        "로켓직구",
-        "아랍어 버전",
-        "상품평 1,304"
-      ],
-      "price": 199500,
-      "original": 289140,
-      "discount": 31,
-      "link": "https://link.coupang.com/a/jpwn85NIse",
-      "image": "https://thumbnail12.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/2d3e/abfce41fec751d226ec4caac23733307bdca2ef3bb2440c0381ccc2754a2.png",
-      "hot": true,
-      "pinned": true
+      "hot": true
     },
     {
       "cat": "appliance",
@@ -103,8 +218,7 @@
       "discount": 0,
       "link": "https://link.coupang.com/a/jpwqr1oUcm",
       "image": "https://thumbnail13.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2026/02/09/18/4/5f1f6871-6c1b-4edb-a2c2-7fb621a39ecb.jpg",
-      "hot": true,
-      "pinned": true
+      "hot": true
     },
     {
       "cat": "appliance",
@@ -120,8 +234,7 @@
       "discount": 45,
       "link": "https://link.coupang.com/a/jpwsFass4y",
       "image": "https://thumbnail13.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/723d/07d32c92faaef2b35930503717e4a78538fc6eed91d3f50446e2ad627a0d.jpg",
-      "hot": true,
-      "pinned": true
+      "hot": true
     },
     {
       "cat": "food",
@@ -137,41 +250,7 @@
       "discount": 0,
       "link": "https://link.coupang.com/a/jpwuBErLb2",
       "image": "https://t2a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2026/11/09/12/9/6b6e0456-1522-4aba-87b4-4ba2886186aa.jpg",
-      "hot": true,
-      "pinned": true
-    },
-    {
-      "cat": "appliance",
-      "emoji": "🧺",
-      "name": "LG전자 트롬 오브제컬렉션 세탁기 + 건조기 세트 24kg + 19kg 방문설치, F24WDWPR9WL",
-      "features": [
-        "카드할인가",
-        "방문설치",
-        "24kg + 19kg 세트"
-      ],
-      "price": 1667130,
-      "original": 0,
-      "discount": 0,
-      "link": "https://link.coupang.com/a/joG9DCqGk0",
-      "image": "https://thumbnail11.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2026/03/23/10/8/e7de32cc-06a3-4905-8f73-7e4a8776762b.png",
-      "hot": true,
-      "pinned": false
-    },
-    {
-      "cat": "living",
-      "emoji": "🪑",
-      "name": "허먼밀러 뉴 에어론 풀 의자 방문설치, 그라파이트",
-      "features": [
-        "무료배송·설치배송",
-        "상품평 745",
-        "방문설치"
-      ],
-      "price": 1000000,
-      "original": 2540000,
-      "discount": 60,
-      "link": "https://link.coupang.com/a/joHb4FMKqq",
-      "image": "https://thumbnail12.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/161340061496955-2adf7dc7-ab11-4ed0-a857-4dc214d5bbc9.png",
-      "pinned": false
+      "hot": true
     },
     {
       "cat": "beauty",
@@ -186,8 +265,7 @@
       "original": 0,
       "discount": 0,
       "link": "https://link.coupang.com/a/joHeCU9Loq",
-      "image": "https://thumbnail7.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2024/07/16/9/8/9d3c53dd-afff-4988-9669-af4aa1019a13.jpg",
-      "pinned": false
+      "image": "https://thumbnail7.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2024/07/16/9/8/9d3c53dd-afff-4988-9669-af4aa1019a13.jpg"
     },
     {
       "cat": "living",
@@ -202,8 +280,7 @@
       "original": 0,
       "discount": 0,
       "link": "https://link.coupang.com/a/joHgE4NN5o",
-      "image": "https://thumbnail13.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/1842737200743764-732d396e-3133-4196-b15d-063b78dfbf57.jpg",
-      "pinned": false
+      "image": "https://thumbnail13.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/1842737200743764-732d396e-3133-4196-b15d-063b78dfbf57.jpg"
     },
     {
       "cat": "beauty",
@@ -218,8 +295,7 @@
       "original": 0,
       "discount": 0,
       "link": "https://link.coupang.com/a/joHiU1kw1s",
-      "image": "https://thumbnail5.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/222523782275766-91c74462-73d5-4668-805c-2c3621afd410.jpg",
-      "pinned": false
+      "image": "https://thumbnail5.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/222523782275766-91c74462-73d5-4668-805c-2c3621afd410.jpg"
     },
     {
       "cat": "food",
@@ -234,8 +310,7 @@
       "original": 0,
       "discount": 0,
       "link": "https://link.coupang.com/a/joHk8DDK1Z",
-      "image": "https://thumbnail7.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/181891988489303-ca798ca6-6a23-4813-8d48-79660b3ef79d.jpg",
-      "pinned": false
+      "image": "https://thumbnail7.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/181891988489303-ca798ca6-6a23-4813-8d48-79660b3ef79d.jpg"
     },
     {
       "cat": "food",
@@ -250,8 +325,7 @@
       "original": 0,
       "discount": 0,
       "link": "https://link.coupang.com/a/joHnkUfRm1",
-      "image": "https://thumbnail6.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/181349866774907-ca153a83-8f59-40be-8dee-102826c4924c.jpg",
-      "pinned": false
+      "image": "https://thumbnail6.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/181349866774907-ca153a83-8f59-40be-8dee-102826c4924c.jpg"
     },
     {
       "cat": "pantry",
