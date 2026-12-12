@@ -944,6 +944,14 @@
   }
 
   /* ── 🌙 새벽 탭 ── */
+  /* 상단 고정 헤더를 슬림하게: 모바일에서 스크롤할 때 본문 카드를 덜 가리도록 */
+  #view-night .head-sticky { padding: 0 12px 6px; margin-bottom: 8px; }
+  #view-night .head-sticky .hero { padding: 7px 10px 8px; border-radius: 12px; }
+  #view-night .head-sticky .hero-top { margin-bottom: 5px; }
+  #view-night .head-sticky .search-input { padding: 7px 32px 7px 30px; font-size: 13px; }
+  #view-night .night-search { margin-top: 7px; }
+  #view-night .night-status { margin-top: 6px; }
+  #view-night .night-status .pill { font-size: 11.5px; padding: 4px 8px; }
   .night-lead { font-size: 12.5px; color: var(--text-muted); line-height: 1.45; }
   .night-lead b { color: var(--text); }
   .night-status { flex-wrap: wrap; margin-top: 8px; }
@@ -958,7 +966,7 @@
   }
   .n-live {
     display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
-    font-size: 12px; font-weight: 700; color: var(--text-muted); padding: 6px 2px 0;
+    font-size: 12px; font-weight: 700; color: var(--text-muted); padding: 0 2px;
   }
   .n-live .txt { flex: 1 1 auto; }
   .n-live .time { flex: 0 0 auto; font-variant-numeric: tabular-nums; }
@@ -1210,7 +1218,6 @@
           <button class="pill" data-ns="open">🟢 영업 중</button>
         </div>
       </div>
-      <div class="n-live" id="nightLive"></div>
     </div>
 
     <div class="controls">
@@ -1224,6 +1231,7 @@
         </div>
         <span class="count-info mono" id="nightCount"></span>
       </div>
+      <div class="n-live" id="nightLive"></div>
     </div>
 
     <div class="grid" id="nightList">
@@ -2734,7 +2742,8 @@ function nRatings(p) {
   return '<span class="ratings">' + items.map(([k, v, c]) => {
     const nm = k === 'naver' ? '네이버' : k === 'kakao' ? '카카오' : '구글';
     const val = v != null ? '<b>' + v + '</b>' : '';
-    const cnt = c ? '<i>' + (v != null ? '(' : '리뷰 ') + (c >= 1000 ? (Math.round(c / 100) / 10) + '천' : cntFmt(c)) + (v != null ? ')' : '') + '</i>' : '';
+    // 별점이 비공개여도 리뷰수만 있으면 다른 배지와 같은 괄호 표기로 통일: 네이버 (102)
+    const cnt = c ? '<i>(' + (c >= 1000 ? (Math.round(c / 100) / 10) + '천' : cntFmt(c)) + ')</i>' : '';
     return '<span class="rt rt-' + k + '" title="' + nm + (v != null ? ' 별점 ' + v : ' 별점 비공개') + (c ? ' · 후기 ' + c + '건' : '') + '">' +
       N_EMBLEM[k] + val + cnt + '</span>';
   }).join('') + '</span>';
@@ -2799,7 +2808,13 @@ function nightList() {
   } else if (nightState.sort === 'distance') {
     list.sort((a, b) => ((nBusFor(a) || {}).dist ?? 99999) - ((nBusFor(b) || {}).dist ?? 99999));
   } else {
-    list.sort((a, b) => (nRecommend(b) - nRecommend(a)) || (nReviewSum(b) - nReviewSum(a)));
+    // 추천순: 새벽에 당장 갈 수 있는 곳이 먼저. 영업 중 → 브레이크 → 그 외(휴무·종료·확인) 순으로 묶고,
+    // 각 묶음 안에서는 기존 베이지안 추천 점수 순으로 정렬한다.
+    const openTier = (p) => {
+      const st = nOpenState(p, now);
+      return st === 'open' ? 0 : st === 'break' ? 1 : 2;
+    };
+    list.sort((a, b) => (openTier(a) - openTier(b)) || (nRecommend(b) - nRecommend(a)) || (nReviewSum(b) - nReviewSum(a)));
   }
   return list;
 }
