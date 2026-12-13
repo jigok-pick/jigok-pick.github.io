@@ -2024,7 +2024,7 @@ window.addEventListener('load', setNavH);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(setNavH);
 window.addEventListener('resize', setNavH);
 window.addEventListener('orientationchange', () => setTimeout(setNavH, 120));
-// 상단 메인 탭 전환 (새로고침해도 현재 탭 유지)
+// 상단 메인 탭 전환 (새로고침해도 현재 탭 유지 · 해시 없는 기본 주소로 들어오면 항상 식단)
 function activateView(view, updateHash) {
   const btn = document.querySelector(`.nav-btn[data-view="${view}"]`);
   const panel = document.getElementById('view-' + view);
@@ -2033,7 +2033,6 @@ function activateView(view, updateHash) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   btn.classList.add('active');
   panel.classList.add('active');
-  try { localStorage.setItem('jigok_active_view', view); } catch {}
   if (updateHash && history.replaceState) {
     history.replaceState(null, '', '#' + view);
   }
@@ -2047,13 +2046,23 @@ document.querySelectorAll('.nav-btn').forEach(btn => {
   btn.addEventListener('click', () => activateView(btn.dataset.view, true));
 });
 (function restoreView() {
+  // 예전에 보던 탭(localStorage 'jigok_active_view') 복원은 쓰지 않는다.
+  // 지곡픽을 열면(해시 없는 기본 주소) 항상 '🍱 식단'이 첫 화면이고,
+  // #menu · #bus · #night · #deals 처럼 해시가 붙은 주소에서만 그 탭이 열린다.
+  try { localStorage.removeItem('jigok_active_view'); } catch {}
   const hashView = (location.hash || '').replace(/^#/, '');
-  let saved = '';
-  try { saved = localStorage.getItem('jigok_active_view') || ''; } catch {}
-  const target = (hashView && document.getElementById('view-' + hashView)) ? hashView
-    : (saved && document.getElementById('view-' + saved)) ? saved : '';
-  if (target) activateView(target, !hashView);
+  if (!hashView) return;
+  if (!document.getElementById('view-' + hashView)) return;
+  if (!document.querySelector(`.nav-btn[data-view="${hashView}"]`)) return;
+  activateView(hashView, false);
 })();
+window.addEventListener('hashchange', () => {
+  const hashView = (location.hash || '').replace(/^#/, '');
+  if (!hashView) return;
+  if (!document.getElementById('view-' + hashView)) return;
+  if (!document.querySelector(`.nav-btn[data-view="${hashView}"]`)) return;
+  activateView(hashView, false);
+});
 
 // 1. 통근버스 로직
 let busState = { cat: 'all', dir: 'all', q: '' };
