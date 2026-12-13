@@ -2050,14 +2050,19 @@ document.querySelectorAll('.nav-btn').forEach(btn => {
   // 지곡픽을 열면(해시 없는 기본 주소) 항상 '🍱 식단'이 첫 화면이고,
   // #menu · #bus · #night · #deals 처럼 해시가 붙은 주소에서만 그 탭이 열린다.
   try { localStorage.removeItem('jigok_active_view'); } catch {}
-  const hashView = (location.hash || '').replace(/^#/, '');
+  // 블라인드 편집기가 링크를 붙일 때 `#night#night`처럼 해시가 두 번 붙는 경우가 있어
+  // 첫 번째 '#' 앞부분만 탭 이름으로 읽는다. (#night#night → night, #deals#deals → deals)
+  const rawHash = (location.hash || '').replace(/^#/, '');
+  const hashView = rawHash.split('#')[0];
   if (!hashView) return;
   if (!document.getElementById('view-' + hashView)) return;
   if (!document.querySelector(`.nav-btn[data-view="${hashView}"]`)) return;
   activateView(hashView, false);
 })();
 window.addEventListener('hashchange', () => {
-  const hashView = (location.hash || '').replace(/^#/, '');
+  // restoreView와 같은 이유로 앞쪽 탭 이름만 취한다. (#night#night → night)
+  const rawHash = (location.hash || '').replace(/^#/, '');
+  const hashView = rawHash.split('#')[0];
   if (!hashView) return;
   if (!document.getElementById('view-' + hashView)) return;
   if (!document.querySelector(`.nav-btn[data-view="${hashView}"]`)) return;
