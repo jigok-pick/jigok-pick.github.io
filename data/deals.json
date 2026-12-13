@@ -1,9 +1,128 @@
 {
-  "updated": "2026-12-13T03:25:00+09:00",
+  "updated": "2026-12-13T10:55:00+09:00",
   "updatedLabel": "2026년 12월 13일 · 쿠팡 인기 핫딜",
   "disclosure": "이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-  "source": "쿠팡파트너스 상품검색 · 지곡픽 탕비실·현장 비품 21건 / 쿠팡 파트너스 인기 TOP 5건 / 2026-12-13 새벽 최신 핫딜 8건으로 상단 교체",
+  "source": "쿠팡파트너스 상품검색 · 지곡픽 탕비실·현장 비품 21건 / 쿠팡 파트너스 인기 TOP 5건 / 2026-12-13 오전 최신 핫딜 8건으로 상단 교체",
   "items": [
+    {
+      "cat": "beauty",
+      "emoji": "🧴",
+      "name": "AHC 마스터즈 아쿠아 리치 선크림 SPF50+ PA++++, 30ml, 2개",
+      "features": [
+        "30ml × 2개",
+        "선크림 SPF50+",
+        "상품평 25,001"
+      ],
+      "price": 12400,
+      "original": 24000,
+      "discount": 48,
+      "link": "https://link.coupang.com/a/jrbs1qnw4G",
+      "image": "https://thumbnail6.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/4119157550861544-e8dcce7c-5071-49c5-81f5-76c7c7bc9070.jpg",
+      "hot": true,
+      "pinned": true
+    },
+    {
+      "cat": "food",
+      "emoji": "🍫",
+      "name": "롯데웰푸드 칸쵸 초코, 196g, 2개",
+      "features": [
+        "196g × 2개",
+        "초코 볼 과자",
+        "상품평 42,540"
+      ],
+      "price": 4960,
+      "original": 0,
+      "discount": 0,
+      "link": "https://link.coupang.com/a/jqEzFTRJRY",
+      "image": "https://t4a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/67769551259862-f7d3fab5-f51a-4736-9177-ba6d7494760c.png",
+      "hot": true,
+      "pinned": true
+    },
+    {
+      "cat": "beauty",
+      "emoji": "🧖",
+      "name": "피지오겔 콜라겐 에센스 수딩 마스크 팩, 10개입, 2개",
+      "features": [
+        "10개입 × 2개",
+        "콜라겐 수딩 마스크",
+        "상품평 2,766"
+      ],
+      "price": 31400,
+      "original": 100000,
+      "discount": 68,
+      "link": "https://link.coupang.com/a/jrbjq3K9C0",
+      "image": "https://thumbnail8.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/180560973320244-c5608180-aeab-4455-966d-5ebfe62043fe.png",
+      "hot": true,
+      "pinned": true
+    },
+    {
+      "cat": "beauty",
+      "emoji": "🧴",
+      "name": "세타필 수딩 젤 크림, 226g, 3개",
+      "features": [
+        "226g × 3개",
+        "수딩 젤 크림",
+        "상품평 1,543"
+      ],
+      "price": 40560,
+      "original": 69000,
+      "discount": 41,
+      "link": "https://link.coupang.com/a/jrbl04yu6K",
+      "image": "https://t5a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/61505167670295-f48539b1-c7b1-4b8d-b180-0233eed3be96.jpg",
+      "hot": true,
+      "pinned": true
+    },
+    {
+      "cat": "food",
+      "emoji": "🥧",
+      "name": "카페메이트 삼립 오븐에 구운 호두파이 10p, 400g, 2개",
+      "features": [
+        "400g × 2개",
+        "10개입",
+        "상품평 2,014"
+      ],
+      "price": 21600,
+      "original": 0,
+      "discount": 0,
+      "link": "https://link.coupang.com/a/jpwgZKHbpc",
+      "image": "https://thumbnail14.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/d69ac5ac-0cb5-4b85-a054-eec431d8a27d1940815562512715274.png",
+      "hot": true,
+      "pinned": true
+    },
+    {
+      "cat": "beauty",
+      "emoji": "🧴",
+      "name": "팬틴 프레스티지 데미지 리페어 캡슐 트리트먼트 튜브, 3개, 300ml",
+      "features": [
+        "300ml × 3개",
+        "캡슐 트리트먼트",
+        "상품평 191"
+      ],
+      "price": 24990,
+      "original": 0,
+      "discount": 0,
+      "link": "https://link.coupang.com/a/jrboyKcjg4",
+      "image": "https://t5a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2026/11/20/11/8/5d78e0e9-d9df-4de2-add6-47624f17000c.jpg",
+      "hot": true,
+      "pinned": true
+    },
+    {
+      "cat": "beauty",
+      "emoji": "🧴",
+      "name": "에스트라 아토베리어365 크림 플러스, 90ml, 1개",
+      "features": [
+        "90ml",
+        "아토베리어365 크림",
+        "상품평 29,664"
+      ],
+      "price": 28960,
+      "original": 38500,
+      "discount": 24,
+      "link": "https://link.coupang.com/a/jrbqPpzELk",
+      "image": "https://thumbnail8.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/955083884438865-364ff482-1d92-43b5-b230-a8f3aea794d3.jpg",
+      "hot": true,
+      "pinned": true
+    },
     {
       "cat": "food",
       "emoji": "🍪",
@@ -11,7 +130,7 @@
       "features": [
         "284g × 6개",
         "웨하스 과자",
-        "상품평 53,584"
+        "상품평 53,594"
       ],
       "price": 22500,
       "original": 33900,
@@ -35,25 +154,7 @@
       "discount": 41,
       "link": "https://link.coupang.com/a/jqExovsKOa",
       "image": "https://t4c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2026/05/19/18/1/b5de012e-d332-49ab-9be4-5e6b00896427.jpg",
-      "hot": true,
-      "pinned": true
-    },
-    {
-      "cat": "food",
-      "emoji": "🍫",
-      "name": "롯데웰푸드 칸쵸 초코, 196g, 2개",
-      "features": [
-        "196g × 2개",
-        "초코 볼 과자",
-        "상품평 42,521"
-      ],
-      "price": 4960,
-      "original": 0,
-      "discount": 0,
-      "link": "https://link.coupang.com/a/jqEzFTRJRY",
-      "image": "https://thumbnail14.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/67769551259862-f7d3fab5-f51a-4736-9177-ba6d7494760c.png",
-      "hot": true,
-      "pinned": true
+      "hot": true
     },
     {
       "cat": "appliance",
@@ -69,8 +170,7 @@
       "discount": 31,
       "link": "https://link.coupang.com/a/jpwn85NIse",
       "image": "https://thumbnail12.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/2d3e/abfce41fec751d226ec4caac23733307bdca2ef3bb2440c0381ccc2754a2.png",
-      "hot": true,
-      "pinned": true
+      "hot": true
     },
     {
       "cat": "appliance",
@@ -86,8 +186,7 @@
       "discount": 37,
       "link": "https://link.coupang.com/a/joG9DCqGk0",
       "image": "https://thumbnail11.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2026/03/23/10/8/e7de32cc-06a3-4905-8f73-7e4a8776762b.png",
-      "hot": true,
-      "pinned": true
+      "hot": true
     },
     {
       "cat": "living",
@@ -103,7 +202,6 @@
       "discount": 60,
       "link": "https://link.coupang.com/a/joHb4FMKqq",
       "image": "https://thumbnail12.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/161340061496955-2adf7dc7-ab11-4ed0-a857-4dc214d5bbc9.png",
-      "pinned": true,
       "hot": true
     },
     {
@@ -120,8 +218,7 @@
       "discount": 66,
       "link": "https://link.coupang.com/a/jqEBy8i2CG",
       "image": "https://thumbnail12.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/a717/b6e36a6e69cf010a8c0d962358d485e0a8c7795b75830d7c64d383745498.jpg",
-      "hot": true,
-      "pinned": true
+      "hot": true
     },
     {
       "cat": "pantry",
@@ -137,8 +234,7 @@
       "discount": 0,
       "link": "https://link.coupang.com/a/jqEDIaMFps",
       "image": "https://t5c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2026/06/09/10/6/7de507e7-b04c-4081-a801-f7bc1e1c0e53.jpg",
-      "hot": true,
-      "pinned": true
+      "hot": true
     },
     {
       "cat": "food",
@@ -154,22 +250,6 @@
       "discount": 33,
       "link": "https://link.coupang.com/a/jpwdOrZWeq",
       "image": "https://thumbnail4.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/43199941144280-8d7bc4c5-5c97-499b-bf61-ae7639f017a4.jpg",
-      "hot": true
-    },
-    {
-      "cat": "food",
-      "emoji": "🥧",
-      "name": "카페메이트 삼립 오븐에 구운 호두파이 10p, 400g, 2개",
-      "features": [
-        "400g × 2개",
-        "10개입",
-        "상품평 2,011"
-      ],
-      "price": 21600,
-      "original": 0,
-      "discount": 0,
-      "link": "https://link.coupang.com/a/jpwgZKHbpc",
-      "image": "https://t2a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/d69ac5ac-0cb5-4b85-a054-eec431d8a27d1940815562512715274.png",
       "hot": true
     },
     {
