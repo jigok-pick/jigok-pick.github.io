@@ -2357,7 +2357,7 @@ function renderDealCard(item) {
   const disc = rate > 0 ? `<span class="deal-disc mono">${rate}%</span>` : '';
   const emoji = item.emoji || '🛒';
   const ico = hasDealImage(item)
-    ? `<div class="deal-ico deal-thumb"><img src="${item.image}" alt="" width="54" height="54" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('deal-thumb');this.outerHTML='${emoji}'"></div>`
+    ? `<div class="deal-ico deal-thumb"><img src="${item.image}" alt="" width="54" height="54" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="var c=this.closest('.deal-card');if(c)c.remove();"></div>`
     : `<div class="deal-ico">${emoji}</div>`;
   return `<a class="deal-card" href="${item.link}" target="_blank" rel="noopener noreferrer">
     <div class="deal-left">
@@ -2470,7 +2470,7 @@ function renderDeals() {
     .then(res => (res.ok ? res.json() : null))
     .catch(() => null);
   try {
-    // 1) 로컬(지곡픽)과 원격(청주픽)을 합치되 중복을 빼고, 전체를 순수 할인율 높은 순(동률 시 상품평 순)으로 정렬한다.
+    // 1) 로컬(지곡픽)과 원격(청주픽)을 합치되 상품 사진이 없는 상품은 빼고, 중복도 빼고, 고정 상품 → 할인율 높은 순(동률 시 상품평 순)으로 정렬한다.
     const [local, remote] = await Promise.all([fetchJson(LOCAL_DEALS_URL), fetchJson(REMOTE_DEALS_URL)]);
     const localItems = (local && Array.isArray(local.items)) ? local.items.slice() : [];
     const remoteItems = (remote && Array.isArray(remote.items)) ? remote.items.slice() : [];
@@ -2481,6 +2481,8 @@ function renderDeals() {
     const normName = (s) => (s || '').replace(/[^0-9A-Za-z가-힣]/g, '');
     const allItems = [];
     for (const it of localItems.concat(remoteItems)) {
+      // 상품 사진(쿠팡 썸네일 http/https 주소)이 없는 상품은 핫딜 목록·식단표 TOP 3에 아예 올리지 않는다.
+      if (!hasDealImage(it)) continue;
       const link = it && it.link;
       const name = ((it && it.name) || '').trim();
       if ((link && seenLinks.has(link)) || (name && seenNames.has(name))) continue;
@@ -2494,12 +2496,8 @@ function renderDeals() {
       if (name) seenNames.add(name);
       allItems.push(it);
     }
-    // 1순위: 상품 사진이 있는 상품을 위에서부터 채우고, 사진이 없는 상품은 맨 아래로 보낸다.
-    // 2순위(같은 그룹 안): 고정(pinned) 상품은 최상단에 두고 등록 순서를 그대로 지킨다. 나머지는 할인율·상품평 순.
+    // 사진 없는 상품은 위에서 모두 걸러졌으니, 남은 상품은 고정(pinned) 상품을 최상단에 두고(등록 순서 유지) 나머지는 할인율·상품평 순으로 정렬한다.
     allItems.sort((a, b) => {
-      const ia = hasDealImage(a) ? 1 : 0;
-      const ib = hasDealImage(b) ? 1 : 0;
-      if (ia !== ib) return ib - ia;
       const pa = (a && a.pinned) ? 1 : 0;
       const pb = (b && b.pinned) ? 1 : 0;
       if (pa !== pb) return pb - pa;
