@@ -566,17 +566,21 @@
     font-size: 12px;
     font-weight: 800;
     color: var(--text);
-    line-height: 1.3;
-    word-break: keep-all;
-    overflow-wrap: anywhere;
+    line-height: 1.28;
+    word-break: normal;
+    overflow-wrap: break-word;
   }
   .to-comp {
+    display: flex;
+    gap: 3px;
+    align-items: baseline;
     font-size: 10.5px;
     color: var(--text-muted);
     line-height: 1.3;
-    word-break: keep-all;
-    overflow-wrap: anywhere;
+    word-break: normal;
+    overflow-wrap: break-word;
   }
+  .to-plus { flex: 0 0 auto; font-weight: 700; }
   .to-drink {
     margin-top: 6px;
     padding-top: 5px;
@@ -2299,7 +2303,7 @@ function renderTakeOutCorner(name, items) {
   const drink = dm ? dm[1].trim() : '';
   const body = (dm ? cell.replace(dm[0], ' ') : cell).trim();
   const opts = splitOutside(body, ' / ').map(parseTakeOutOption).filter(o => o.main);
-  const rows = opts.map((o, i) => `<li class="to-item"><span class="to-no">${i + 1}</span><span class="to-body">${o.cat ? `<span class="to-cat">${o.cat}</span>` : ''}<span class="to-main">${o.main}</span>${o.subs.map(s => `<span class="to-comp">+ ${s}</span>`).join('')}</span></li>`).join('');
+  const rows = opts.map((o, i) => `<li class="to-item"><span class="to-no">${i + 1}</span><span class="to-body">${o.cat ? `<span class="to-cat">${o.cat}</span>` : ''}<span class="to-main">${o.main}</span>${o.subs.map(s => `<span class="to-comp"><span class="to-plus">+</span>${s}</span>`).join('')}</span></li>`).join('');
   const countBadge = opts.length > 1 ? `<span class="corner-kcal to-count">${opts.length}가지</span>` : '';
   return `<div class="corner to-corner">
     <div class="corner-head"><div class="corner-name">${name}</div>${countBadge}</div>
