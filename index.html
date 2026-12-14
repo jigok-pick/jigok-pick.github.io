@@ -2300,8 +2300,9 @@ function renderTakeOutCorner(name, items) {
   const body = (dm ? cell.replace(dm[0], ' ') : cell).trim();
   const opts = splitOutside(body, ' / ').map(parseTakeOutOption).filter(o => o.main);
   const rows = opts.map((o, i) => `<li class="to-item"><span class="to-no">${i + 1}</span><span class="to-body">${o.cat ? `<span class="to-cat">${o.cat}</span>` : ''}<span class="to-main">${o.main}</span>${o.subs.map(s => `<span class="to-comp">+ ${s}</span>`).join('')}</span></li>`).join('');
+  const countBadge = opts.length > 1 ? `<span class="corner-kcal to-count">${opts.length}가지</span>` : '';
   return `<div class="corner to-corner">
-    <div class="corner-head"><div class="corner-name">${name}</div><span class="corner-kcal to-count">${opts.length}가지</span></div>
+    <div class="corner-head"><div class="corner-name">${name}</div>${countBadge}</div>
     <ol class="to-list">${rows}</ol>
     ${drink ? `<div class="to-drink">🥤 ${drink}</div>` : ''}
   </div>`;
