@@ -2819,7 +2819,14 @@ function dealReviewCount(item) {
 }
 
 function renderDealCard(item) {
-  const tags = (item.features || []).slice(0, 3).map(t => `<span class="deal-tag">${t}</span>`).join('');
+  // 상품평 수가 정렬 기준이므로 카드마다 항상 보이게 맨 뒤 태그로 붙인다(features에 표기가 없으면 숫자로 만든다).
+  const REV_TAG_RE = /(?:상품평|리뷰|후기)/;
+  const feats = item.features || [];
+  const revCount = dealReviewCount(item);
+  const revTag = feats.find(f => REV_TAG_RE.test(f)) || (revCount > 0 ? `상품평 ${revCount.toLocaleString()}` : '');
+  const otherFeats = feats.filter(f => !REV_TAG_RE.test(f));
+  const tagList = revTag ? otherFeats.slice(0, 2).concat([revTag]) : otherFeats.slice(0, 3);
+  const tags = tagList.map(t => `<span class="deal-tag">${t}</span>`).join('');
   const price = Number(item.price) || 0;
   const origPrice = Number(item.original) || 0;
   const rate = Number(item.discount) || 0;
