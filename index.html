@@ -2638,7 +2638,7 @@ const FOOD_PHOTOS = {
   bulgogi: { n:'불고기', s:'assets/food/bulgogi.jpg', lic:'CC0', by:'Andy Li', u:'https://commons.wikimedia.org/wiki/File:Bulgogi_(Marinated_beef._Served_with_rice)_-_Kogi_2023-09-11.jpg' },
   jeyuk: { n:'제육볶음', s:'assets/food/jeyuk.jpg', lic:'KOGL Type 1', by:'Korea Agro-Fisheries &amp; Food Trade Corporation (한국농수산식품유통공사)', u:'https://commons.wikimedia.org/wiki/File:Jeyuk-bokkeum,_Korean_food_02.jpg' },
   jjimdak: { n:'찜닭', s:'assets/food/jjimdak.jpg', lic:'CC BY 2.0', by:'Debbie Tingzon', u:'https://commons.wikimedia.org/wiki/File:Jjimdak.jpg' },
-  duck: { n:'오리', s:'assets/food/duck.jpg', lic:'CC BY-SA 4.0', by:'Peachyeung316', u:'https://commons.wikimedia.org/wiki/File:Beijing_Roast_Duck_slice_and_side_dishes.jpg' },
+  duck: { n:'훈제오리', s:'assets/food/duck.jpg', src:'AI 생성 이미지' },
   jangjorim: { n:'장조림', s:'assets/food/jangjorim.jpg', lic:'CC BY 2.0', by:'Hyeon-Jeong Suk', u:'https://commons.wikimedia.org/wiki/File:Jangjorim.jpg' },
   hambak: { n:'함박스테이크', s:'assets/food/hambak.jpg', lic:'CC BY-SA 2.0', by:'pelican from Tokyo, Japan', u:'https://commons.wikimedia.org/wiki/File:Hamburg_steak_(30664320015).jpg' },
   dubukimchi: { n:'두부김치', s:'assets/food/dubukimchi.jpg', lic:'CC BY-SA 4.0', by:'대경라이프', u:'https://commons.wikimedia.org/wiki/File:Dubu-gimchi_2.jpg' },
@@ -2977,7 +2977,8 @@ function renderTakeOutCorner(name, items, plant, mealTitle) {
   const body = (dm ? cell.replace(dm[0], ' ') : cell).trim();
   const opts = splitOutside(body, ' / ').map(parseTakeOutOption).filter(o => o.main);
   const rows = opts.map((o, i) => {
-    const p = photoAttrs(o.main, name, plant, mealTitle);
+    // Take Out 은 메뉴 사진을 달지 않는다(2026-12-16 사용자 지시 "테이크아웃 사진 삭제").
+    const p = { cls: '', attrs: '', cam: '' };
     return `<li class="to-item"><span class="to-no">${i + 1}</span><span class="to-body">${o.cat ? `<span class="to-cat">${o.cat}</span>` : ''}<span class="to-main${p.cls}"${p.attrs}>${p.cam}${o.main}</span>${o.subs.map(s => `<span class="to-comp"><span class="to-plus">+</span>${s}</span>`).join('')}</span></li>`;
   }).join('');
   const countBadge = opts.length > 1 ? `<span class="corner-kcal to-count">${opts.length}가지</span>` : '';
