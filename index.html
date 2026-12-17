@@ -3985,7 +3985,12 @@ document.querySelectorAll('.code-chip').forEach(btn => {
 <script>
 (function () {
   try {
-    if (location.search.includes('notrack') || /bot|crawl|spider|slurp|facebookexternalhit|kakaotalk-scrap/i.test(navigator.userAgent)) return;
+    if (location.search.includes('notrack')) {
+      try { localStorage.setItem('pick_notrack', '1'); } catch (_) {}
+      return;
+    }
+    try { if (localStorage.getItem('pick_notrack') === '1') return; } catch (_) {}
+    if (/bot|crawl|spider|slurp|facebookexternalhit|kakaotalk-scrap/i.test(navigator.userAgent)) return;
     const ns = 'jigok-pick.github.io';
     const base = 'https://abacus.jasoncameron.dev/hit/' + ns + '/';
     const kst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
