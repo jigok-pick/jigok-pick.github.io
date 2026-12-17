@@ -1,9 +1,145 @@
 {
-  "updated": "2026-12-16T10:58:00+09:00",
-  "updatedLabel": "2026년 12월 16일 · 쿠팡 인기 핫딜",
+  "updated": "2026-12-17T11:03:00+09:00",
+  "updatedLabel": "2026년 12월 17일 · 쿠팡 인기 핫딜",
   "disclosure": "이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-  "source": "쿠팡파트너스 상품검색 · 지곡픽 탕비실·현장 비품 21건 / 2026-12-16 오전 최신 핫딜 8건 + 오늘의 핫딜 전체 반영",
+  "source": "쿠팡파트너스 상품검색 · 지곡픽 탕비실·현장 비품 21건 / 2026-12-17 오전 최신 핫딜 8건 + 오늘의 핫딜 전체 반영",
   "items": [
+    {
+      "cat": "food",
+      "emoji": "🥞",
+      "name": "백설 우리밀 핫케익믹스, 500g, 1개",
+      "features": [
+        "500g",
+        "우리밀 핫케익믹스",
+        "상품평 2,532"
+      ],
+      "price": 2900,
+      "original": 4180,
+      "discount": 30,
+      "link": "https://link.coupang.com/a/jxOLFRK5aS",
+      "image": "https://t4a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/f95e/a8c22b34fc142a74615af81565c9bd55dac566fde2af8e862f4ccb30a9e9.jpg",
+      "pinned": true,
+      "hot": true
+    },
+    {
+      "cat": "food",
+      "emoji": "🍡",
+      "name": "롯데웰푸드 명가 찰떡파이, 350g, 1개",
+      "features": [
+        "350g",
+        "찰떡파이",
+        "상품평 31,684"
+      ],
+      "price": 3900,
+      "original": 6000,
+      "discount": 35,
+      "link": "https://link.coupang.com/a/jxOOGZykbQ",
+      "image": "https://t2c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/34625546159665-46859525-f58a-46ca-98f0-09b846a81cb0.jpg",
+      "pinned": true,
+      "hot": true
+    },
+    {
+      "cat": "food",
+      "emoji": "🍪",
+      "name": "롯데웰푸드 빈츠, 102g, 3개",
+      "features": [
+        "102g × 3개",
+        "빈츠",
+        "상품평 62,185"
+      ],
+      "price": 4900,
+      "original": 7200,
+      "discount": 31,
+      "link": "https://link.coupang.com/a/jxORv6INc4",
+      "image": "https://thumbnail4.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/70251861115184-a55c29be-8c10-48f5-b001-24452b37ed95.png",
+      "pinned": true,
+      "hot": true
+    },
+    {
+      "cat": "food",
+      "emoji": "🥣",
+      "name": "포스트 오곡 코코볼 시리얼, 1kg, 1개",
+      "features": [
+        "1kg",
+        "오곡 코코볼 시리얼",
+        "상품평 107,183"
+      ],
+      "price": 6640,
+      "original": 0,
+      "discount": 0,
+      "link": "https://link.coupang.com/a/jxOTErRGz8",
+      "image": "https://t5c.coupangcdn.com/thumbnails/remote/212x212ex/image/1025_amir_coupang_oct_80k/1904/f84eec07802311cf22d21a9f10ecbb0d5557ac42d49bf431e5ab4fc17f71.jpg",
+      "pinned": true,
+      "hot": true
+    },
+    {
+      "cat": "living",
+      "emoji": "🧼",
+      "name": "온더바디 발을 씻자 코튼풋 쿨링 샴푸 리필, 1개입, 4개, 500ml",
+      "features": [
+        "500ml × 4개",
+        "발 씻자 쿨링 샴푸",
+        "상품평 3,146"
+      ],
+      "price": 16520,
+      "original": 47600,
+      "discount": 65,
+      "link": "https://link.coupang.com/a/jxOWi7Zto4",
+      "image": "https://t3a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/1746028537044214-03b4f0a0-ad4d-4fb3-9135-2fffc3ec45e5.jpg",
+      "pinned": true,
+      "hot": true
+    },
+    {
+      "cat": "living",
+      "emoji": "🕯️",
+      "name": "양키캔들 라지자 캔들, 클린코튼, 623g, 1개",
+      "features": [
+        "623g",
+        "클린코튼",
+        "상품평 71,074"
+      ],
+      "price": 9760,
+      "original": 0,
+      "discount": 0,
+      "link": "https://link.coupang.com/a/jxOYyZKE1I",
+      "image": "https://thumbnail4.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/287380975041652-d75d156b-0ddb-4d10-b98b-fb1f00d183a0.jpg",
+      "pinned": true,
+      "hot": true
+    },
+    {
+      "cat": "living",
+      "emoji": "🧼",
+      "name": "피니시 린스에이드 식기세척기 헹굼보조제, 400ml, 2개",
+      "features": [
+        "400ml × 2개",
+        "식기세척기 헹굼보조제",
+        "상품평 1,325"
+      ],
+      "price": 9840,
+      "original": 17800,
+      "discount": 44,
+      "link": "https://link.coupang.com/a/jxO0KvTLXM",
+      "image": "https://thumbnail13.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/256566609002528-12ee4a99-f933-4360-b12c-8d2bea80f950.jpg",
+      "pinned": true,
+      "hot": true
+    },
+    {
+      "cat": "living",
+      "emoji": "🦷",
+      "name": "롯데 자일리톨 용기 오리지날, 52g, 5개",
+      "features": [
+        "52g × 5개",
+        "자일리톨 껌",
+        "상품평 20,142"
+      ],
+      "price": 10000,
+      "original": 0,
+      "discount": 0,
+      "link": "https://link.coupang.com/a/jxO3tOzFM4",
+      "image": "https://t4c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/22565551945471-555d6333-c72f-45cb-b6f8-4ad6c02fed4f.png",
+      "pinned": true,
+      "hot": true
+    },
     {
       "cat": "appliance",
       "emoji": "🖥️",
@@ -13,13 +149,11 @@
         "4K UHD",
         "상품평 11"
       ],
-      "price": 529000,
+      "price": 519000,
       "original": 0,
       "discount": 0,
       "link": "https://link.coupang.com/a/jwaa8Hw0US",
-      "image": "https://t4c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2025/01/20/14/7/2d21c2b2-7291-4422-92d2-3fab52a7a6c6.jpg",
-      "pinned": true,
-      "hot": true
+      "image": "https://t4c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2025/01/20/14/7/2d21c2b2-7291-4422-92d2-3fab52a7a6c6.jpg"
     },
     {
       "cat": "appliance",
@@ -28,15 +162,13 @@
       "features": [
         "AX3000SE",
         "유무선 공유기",
-        "상품평 536"
+        "상품평 542"
       ],
       "price": 48810,
       "original": 73600,
       "discount": 33,
       "link": "https://link.coupang.com/a/jwadjL3WPA",
-      "image": "https://t4a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2025/09/12/15/5/73d37b79-0bc7-4867-a87f-aad5e80679a0.jpg",
-      "pinned": true,
-      "hot": true
+      "image": "https://t4a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2025/09/12/15/5/73d37b79-0bc7-4867-a87f-aad5e80679a0.jpg"
     },
     {
       "cat": "beauty",
@@ -45,15 +177,13 @@
       "features": [
         "150ml × 2개",
         "클렌징폼",
-        "상품평 2,332"
+        "상품평 2,336"
       ],
-      "price": 12480,
+      "price": 12150,
       "original": 25800,
-      "discount": 51,
+      "discount": 52,
       "link": "https://link.coupang.com/a/jwafO7Js5s",
-      "image": "https://thumbnail1.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/567c40b5-a371-47d2-b696-f7e6e15a7bec4048509957086447291.png",
-      "pinned": true,
-      "hot": true
+      "image": "https://thumbnail1.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/567c40b5-a371-47d2-b696-f7e6e15a7bec4048509957086447291.png"
     },
     {
       "cat": "living",
@@ -62,15 +192,13 @@
       "features": [
         "1개",
         "스텐 주방 홀더",
-        "상품평 3,811"
+        "상품평 3,818"
       ],
       "price": 10990,
       "original": 11900,
       "discount": 7,
       "link": "https://link.coupang.com/a/jwahZrokW4",
-      "image": "https://thumbnail6.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/130043304657001-fd620de0-b52d-4f76-bc8d-a68091f6fa0a.png",
-      "pinned": true,
-      "hot": true
+      "image": "https://thumbnail6.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/130043304657001-fd620de0-b52d-4f76-bc8d-a68091f6fa0a.png"
     },
     {
       "cat": "pantry",
@@ -79,15 +207,13 @@
       "features": [
         "350ml × 24개",
         "제로 칼로리",
-        "상품평 2,298"
+        "상품평 2,325"
       ],
-      "price": 15120,
+      "price": 16020,
       "original": 23000,
-      "discount": 34,
+      "discount": 30,
       "link": "https://link.coupang.com/a/jqExovsKOa",
-      "image": "https://t4c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2026/05/19/18/1/b5de012e-d332-49ab-9be4-5e6b00896427.jpg",
-      "pinned": true,
-      "hot": true
+      "image": "https://t4c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2026/05/19/18/1/b5de012e-d332-49ab-9be4-5e6b00896427.jpg"
     },
     {
       "cat": "food",
@@ -96,15 +222,13 @@
       "features": [
         "130g × 60개",
         "즉석 현미밥",
-        "상품평 2,002"
+        "상품평 2,008"
       ],
       "price": 51800,
       "original": 61960,
       "discount": 16,
       "link": "https://link.coupang.com/a/jwakDxe61s",
-      "image": "https://t4a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/415a3274-4f99-4378-8840-f74eefada9325470205556416981804.png",
-      "pinned": true,
-      "hot": true
+      "image": "https://t4a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/415a3274-4f99-4378-8840-f74eefada9325470205556416981804.png"
     },
     {
       "cat": "living",
@@ -113,15 +237,13 @@
       "features": [
         "4L",
         "고농축 섬유유연제",
-        "상품평 50,778"
+        "상품평 50,845"
       ],
-      "price": 19390,
+      "price": 18580,
       "original": 31500,
-      "discount": 38,
+      "discount": 41,
       "link": "https://link.coupang.com/a/jwam0fSas0",
-      "image": "https://thumbnail11.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/586357656365423-b80bb9dd-67f6-42d2-95b8-528fa47fea94.jpg",
-      "pinned": true,
-      "hot": true
+      "image": "https://thumbnail11.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/586357656365423-b80bb9dd-67f6-42d2-95b8-528fa47fea94.jpg"
     },
     {
       "cat": "living",
@@ -130,15 +252,13 @@
       "features": [
         "380ml × 3개",
         "어린이 구강세정제",
-        "상품평 42,614"
+        "상품평 42,655"
       ],
-      "price": 10460,
+      "price": 10120,
       "original": 16500,
-      "discount": 36,
+      "discount": 38,
       "link": "https://link.coupang.com/a/jwapyobsLQ",
-      "image": "https://thumbnail11.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2779441148604899-89312534-afe5-44da-9607-7c85bfe582f6.png",
-      "pinned": true,
-      "hot": true
+      "image": "https://thumbnail11.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2779441148604899-89312534-afe5-44da-9607-7c85bfe582f6.png"
     },
     {
       "cat": "beauty",
@@ -147,7 +267,7 @@
       "features": [
         "100매 × 2개",
         "클렌징 티슈",
-        "상품평 341"
+        "상품평 349"
       ],
       "price": 10540,
       "original": 19800,
@@ -162,11 +282,11 @@
       "features": [
         "한라봉청·하귤청·청귤청 각 300g",
         "액상차 선물세트",
-        "상품평 346"
+        "상품평 349"
       ],
-      "price": 24900,
+      "price": 24540,
       "original": 32200,
-      "discount": 22,
+      "discount": 23,
       "link": "https://link.coupang.com/a/jwauG8ixzw",
       "image": "https://t2c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2026/01/12/10/4/52fd1583-5b15-4fe0-8dc2-53bc8b6329b0.jpg"
     },
@@ -177,7 +297,7 @@
       "features": [
         "30ml",
         "멜라논 크림",
-        "상품평 40,813"
+        "상품평 40,957"
       ],
       "price": 8900,
       "original": 32000,
@@ -192,7 +312,7 @@
       "features": [
         "50ml",
         "세라마이딘 보습 크림",
-        "상품평 6,848"
+        "상품평 6,853"
       ],
       "price": 17000,
       "original": 51000,
@@ -207,7 +327,7 @@
       "features": [
         "60g × 6개",
         "비스킷",
-        "상품평 8,147"
+        "상품평 8,150"
       ],
       "price": 5290,
       "original": 0,
@@ -222,11 +342,11 @@
       "features": [
         "130g × 36개",
         "즉석밥",
-        "상품평 1,050"
+        "상품평 1,058"
       ],
-      "price": 31590,
+      "price": 30360,
       "original": 82680,
-      "discount": 61,
+      "discount": 63,
       "link": "https://link.coupang.com/a/juuYKZyETY",
       "image": "https://thumbnail9.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/263045544326258-94e713d4-7836-45ce-92d8-c2c4e335ea38.jpg"
     },
@@ -237,9 +357,9 @@
       "features": [
         "300g × 3개",
         "쿠키",
-        "상품평 501"
+        "상품평 502"
       ],
-      "price": 14740,
+      "price": 10310,
       "original": 0,
       "discount": 0,
       "link": "https://link.coupang.com/a/juu1hB3fFs",
@@ -252,7 +372,7 @@
       "features": [
         "116g × 2개",
         "산타 초콜릿",
-        "상품평 1,107"
+        "상품평 1,131"
       ],
       "price": 11300,
       "original": 15960,
@@ -267,9 +387,9 @@
       "features": [
         "4kg",
         "포기김치",
-        "상품평 7,513"
+        "상품평 7,539"
       ],
-      "price": 34010,
+      "price": 32210,
       "original": 0,
       "discount": 0,
       "link": "https://link.coupang.com/a/juu5UOW2Wi",
@@ -282,7 +402,7 @@
       "features": [
         "540g × 3개",
         "식기세척기 세제",
-        "상품평 8,761"
+        "상품평 8,780"
       ],
       "price": 25840,
       "original": 68700,
@@ -297,7 +417,7 @@
       "features": [
         "454g × 3개",
         "버터쿠키",
-        "상품평 7,637"
+        "상품평 7,639"
       ],
       "price": 18330,
       "original": 0,
@@ -312,9 +432,9 @@
       "features": [
         "155g × 12개",
         "나초",
-        "상품평 22,017"
+        "상품평 22,034"
       ],
-      "price": 19500,
+      "price": 18760,
       "original": 0,
       "discount": 0,
       "link": "https://link.coupang.com/a/juvcd5IVP2",
@@ -327,7 +447,7 @@
       "features": [
         "130g × 6개",
         "번데기 통조림",
-        "상품평 37,886"
+        "상품평 37,952"
       ],
       "price": 5450,
       "original": 0,
@@ -372,9 +492,9 @@
       "features": [
         "140g × 5개",
         "빼빼로",
-        "상품평 23,420"
+        "상품평 23,452"
       ],
-      "price": 22500,
+      "price": 22020,
       "original": 0,
       "discount": 0,
       "link": "https://link.coupang.com/a/juvl5hFWpg",
@@ -387,7 +507,7 @@
       "features": [
         "120ml",
         "티트리 토너",
-        "상품평 1,478"
+        "상품평 1,480"
       ],
       "price": 10890,
       "original": 24000,
@@ -402,7 +522,7 @@
       "features": [
         "무선 게이밍 마우스",
         "MR0106 화이트",
-        "상품평 2,732"
+        "상품평 2,734"
       ],
       "price": 128000,
       "original": 0,
@@ -417,11 +537,11 @@
       "features": [
         "2.6L",
         "섬유유연제 리필",
-        "상품평 5,142"
+        "상품평 5,152"
       ],
-      "price": 8190,
+      "price": 11400,
       "original": 16400,
-      "discount": 50,
+      "discount": 30,
       "link": "https://link.coupang.com/a/juvs3UtPXw",
       "image": "https://thumbnail12.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/169927953436140-2968d0e1-b729-42b7-92b6-d49c1c1a0102.jpg"
     },
@@ -432,9 +552,9 @@
       "features": [
         "256GB",
         "자급제 실버",
-        "상품평 14,480"
+        "상품평 14,572"
       ],
-      "price": 1691930,
+      "price": 1691900,
       "original": 1790000,
       "discount": 5,
       "link": "https://link.coupang.com/a/juvu75mZhY",
@@ -447,7 +567,7 @@
       "features": [
         "2.1L × 4개",
         "액상세제 리필",
-        "상품평 64,366"
+        "상품평 64,413"
       ],
       "price": 18900,
       "original": 35600,
@@ -462,11 +582,11 @@
       "features": [
         "2L",
         "항균 세탁세제",
-        "상품평 7,125"
+        "상품평 7,148"
       ],
-      "price": 9360,
+      "price": 11610,
       "original": 23100,
-      "discount": 59,
+      "discount": 49,
       "link": "https://link.coupang.com/a/juvzQMTqEe",
       "image": "https://t4a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/34659987161020-0151c9fd-3f10-4e9e-a852-6cf82a05a1cb.png"
     },
@@ -492,7 +612,7 @@
       "features": [
         "15개입",
         "팔도 비빔면",
-        "상품평 208,497"
+        "상품평 208,609"
       ],
       "price": 11250,
       "original": 13500,
@@ -507,7 +627,7 @@
       "features": [
         "72g × 6개",
         "초콜릿",
-        "상품평 46,336"
+        "상품평 46,419"
       ],
       "price": 9530,
       "original": 0,
@@ -522,11 +642,11 @@
       "features": [
         "30ml × 2개",
         "선크림 SPF50+",
-        "상품평 25,147"
+        "상품평 25,202"
       ],
-      "price": 11890,
+      "price": 12900,
       "original": 24000,
-      "discount": 50,
+      "discount": 46,
       "link": "https://link.coupang.com/a/jrbs1qnw4G",
       "image": "https://thumbnail6.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/4119157550861544-e8dcce7c-5071-49c5-81f5-76c7c7bc9070.jpg"
     },
@@ -537,7 +657,7 @@
       "features": [
         "200ml",
         "히알루로닉 토너",
-        "상품평 2,674"
+        "상품평 2,686"
       ],
       "price": 11270,
       "original": 20000,
@@ -552,7 +672,7 @@
       "features": [
         "25ml",
         "레티놀 PDRN 앰플",
-        "상품평 1,388"
+        "상품평 1,396"
       ],
       "price": 17190,
       "original": 40000,
@@ -582,9 +702,9 @@
       "features": [
         "1L × 24개",
         "보리차",
-        "상품평 325,975"
+        "상품평 326,104"
       ],
-      "price": 19800,
+      "price": 19620,
       "original": 36000,
       "discount": 45,
       "link": "https://link.coupang.com/a/jsQwQtOOrs",
@@ -597,9 +717,9 @@
       "features": [
         "5.7g × 10개입 × 6개",
         "스모키 다크 로스트",
-        "상품평 4,166"
+        "상품평 4,173"
       ],
-      "price": 31940,
+      "price": 31840,
       "original": 40740,
       "discount": 21,
       "link": "https://link.coupang.com/a/jsQzx0M3FY",
@@ -612,7 +732,7 @@
       "features": [
         "5.7g × 10개입 × 6개",
         "벨베티 미디엄 로스트",
-        "상품평 5,271"
+        "상품평 5,456"
       ],
       "price": 29700,
       "original": 40740,
@@ -627,11 +747,11 @@
       "features": [
         "5.7g × 10개입 × 6개",
         "실키 라이트 로스트",
-        "상품평 1,793"
+        "상품평 1,796"
       ],
-      "price": 31940,
+      "price": 31640,
       "original": 40740,
-      "discount": 21,
+      "discount": 22,
       "link": "https://link.coupang.com/a/jsQWyxQP6W",
       "image": "https://thumbnail9.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/95690843084734-c1db7f3b-9880-47e4-a7d1-2b632265c206.jpg"
     },
@@ -642,7 +762,7 @@
       "features": [
         "5.7g × 10개입 × 6개",
         "밸런스 디카페인",
-        "상품평 5,869"
+        "상품평 5,875"
       ],
       "price": 31940,
       "original": 40740,
@@ -657,7 +777,7 @@
       "features": [
         "60g × 2개",
         "버섯다시마",
-        "상품평 115"
+        "상품평 118"
       ],
       "price": 5200,
       "original": 8000,
@@ -672,7 +792,7 @@
       "features": [
         "60g × 2개",
         "마늘",
-        "상품평 21"
+        "상품평 26"
       ],
       "price": 5200,
       "original": 8000,
@@ -687,7 +807,7 @@
       "features": [
         "60g × 2개",
         "새우꽃게",
-        "상품평 144"
+        "상품평 151"
       ],
       "price": 5200,
       "original": 8000,
@@ -702,11 +822,11 @@
       "features": [
         "1L × 12개",
         "보리차",
-        "상품평 325,975"
+        "상품평 326,104"
       ],
-      "price": 9900,
+      "price": 11000,
       "original": 18000,
-      "discount": 45,
+      "discount": 38,
       "link": "https://link.coupang.com/a/jsQOId1m32",
       "image": "https://t4c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/0b05/97965b65b18440f5893df76bfdb4ba2780cc6a7eab38aa4e8b8bc62649f4.jpg"
     },
@@ -717,7 +837,7 @@
       "features": [
         "6인용",
         "IH 전기압력밥솥",
-        "상품평 2,258"
+        "상품평 2,263"
       ],
       "price": 229000,
       "original": 379000,
@@ -732,7 +852,7 @@
       "features": [
         "360g × 6개",
         "카스테라 12p",
-        "상품평 1,641"
+        "상품평 1,650"
       ],
       "price": 32400,
       "original": 0,
@@ -747,9 +867,9 @@
       "features": [
         "110g × 10개",
         "사리곰탕면",
-        "상품평 75,817"
+        "상품평 75,931"
       ],
-      "price": 8280,
+      "price": 9620,
       "original": 0,
       "discount": 0,
       "link": "https://link.coupang.com/a/jrr1E9I6bA",
@@ -762,9 +882,9 @@
       "features": [
         "196g × 2개",
         "초코 볼 과자",
-        "상품평 42,820"
+        "상품평 42,989"
       ],
-      "price": 6900,
+      "price": 5000,
       "original": 0,
       "discount": 0,
       "link": "https://link.coupang.com/a/jqEzFTRJRY",
@@ -777,7 +897,7 @@
       "features": [
         "10개입 × 2개",
         "콜라겐 수딩 마스크",
-        "상품평 2,811"
+        "상품평 2,824"
       ],
       "price": 31380,
       "original": 100000,
@@ -792,11 +912,11 @@
       "features": [
         "226g × 3개",
         "수딩 젤 크림",
-        "상품평 1,544"
+        "상품평 1,545"
       ],
-      "price": 34410,
+      "price": 38200,
       "original": 69000,
-      "discount": 50,
+      "discount": 44,
       "link": "https://link.coupang.com/a/jrbl04yu6K",
       "image": "https://t5a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/61505167670295-f48539b1-c7b1-4b8d-b180-0233eed3be96.jpg"
     },
@@ -822,9 +942,9 @@
       "features": [
         "300ml × 3개",
         "캡슐 트리트먼트",
-        "상품평 258"
+        "상품평 277"
       ],
-      "price": 34640,
+      "price": 29700,
       "original": 0,
       "discount": 0,
       "link": "https://link.coupang.com/a/jrboyKcjg4",
@@ -837,11 +957,11 @@
       "features": [
         "90ml",
         "아토베리어365 크림",
-        "상품평 29,862"
+        "상품평 29,946"
       ],
-      "price": 28900,
+      "price": 27970,
       "original": 38500,
-      "discount": 24,
+      "discount": 27,
       "link": "https://link.coupang.com/a/jrbqPpzELk",
       "image": "https://thumbnail8.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/955083884438865-364ff482-1d92-43b5-b230-a8f3aea794d3.jpg"
     },
@@ -852,9 +972,9 @@
       "features": [
         "284g × 6개",
         "웨하스 과자",
-        "상품평 54,036"
+        "상품평 54,072"
       ],
-      "price": 22500,
+      "price": 22430,
       "original": 33900,
       "discount": 33,
       "link": "https://link.coupang.com/a/jqEu7ZaztY",
@@ -867,7 +987,7 @@
       "features": [
         "10개입",
         "수분 진정 마스크",
-        "상품평 9,075"
+        "상품평 9,087"
       ],
       "price": 6730,
       "original": 20000,
@@ -882,9 +1002,9 @@
       "features": [
         "345ml × 24개",
         "제로 칼로리",
-        "상품평 29,512"
+        "상품평 29,590"
       ],
-      "price": 12600,
+      "price": 12610,
       "original": 0,
       "discount": 0,
       "link": "https://link.coupang.com/a/jqEDIaMFps",
@@ -897,9 +1017,9 @@
       "features": [
         "1L × 6개",
         "착즙 주스",
-        "상품평 7,168"
+        "상품평 7,172"
       ],
-      "price": 23310,
+      "price": 22410,
       "original": 0,
       "discount": 0,
       "link": "https://link.coupang.com/a/jrrRalhfzM",
@@ -912,11 +1032,11 @@
       "features": [
         "7g",
         "22호 베이지",
-        "상품평 4,113"
+        "상품평 4,115"
       ],
-      "price": 8920,
+      "price": 7700,
       "original": 15000,
-      "discount": 40,
+      "discount": 48,
       "link": "https://link.coupang.com/a/jrrTqDgUh2",
       "image": "https://thumbnail10.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/644516962765670-44861a31-740c-4ba9-be4e-e2e5cbb66592.jpg"
     },
@@ -927,11 +1047,11 @@
       "features": [
         "1kg × 2개",
         "한돈 양념 불고기",
-        "상품평 50,285"
+        "상품평 50,347"
       ],
-      "price": 27800,
+      "price": 22340,
       "original": 39800,
-      "discount": 30,
+      "discount": 43,
       "link": "https://link.coupang.com/a/jrrOsxmyrY",
       "image": "https://thumbnail2.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/f2e14c5b-a829-412b-9005-9e781e562f871379455737712823221.png"
     },
@@ -942,7 +1062,7 @@
       "features": [
         "140g × 15개",
         "고단백",
-        "상품평 378"
+        "상품평 381"
       ],
       "price": 16670,
       "original": 0,
@@ -957,7 +1077,7 @@
       "features": [
         "204g",
         "황치즈",
-        "상품평 757"
+        "상품평 795"
       ],
       "price": 5580,
       "original": 0,
@@ -972,7 +1092,7 @@
       "features": [
         "76g × 6개",
         "초코볼 과자",
-        "상품평 8,180"
+        "상품평 8,192"
       ],
       "price": 11610,
       "original": 15000,
@@ -987,7 +1107,7 @@
       "features": [
         "550g",
         "현미 푸레이크",
-        "상품평 40,168"
+        "상품평 40,188"
       ],
       "price": 5500,
       "original": 9980,
@@ -1002,11 +1122,11 @@
       "features": [
         "590ml × 2개",
         "베이비파우더향",
-        "상품평 4,526"
+        "상품평 4,542"
       ],
-      "price": 21420,
+      "price": 21900,
       "original": 44000,
-      "discount": 51,
+      "discount": 50,
       "link": "https://link.coupang.com/a/jrrZQQMN1E",
       "image": "https://thumbnail8.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/1007371233373648-1c87f926-f52a-4f1e-9543-0a02359d4600.png"
     },
@@ -1017,9 +1137,9 @@
       "features": [
         "78g × 10개",
         "고소한맛",
-        "상품평 17,879"
+        "상품평 17,909"
       ],
-      "price": 10880,
+      "price": 10970,
       "original": 0,
       "discount": 0,
       "link": "https://link.coupang.com/a/jrr5LCCDoO",
@@ -1048,11 +1168,11 @@
         "150g × 6개",
         "1개당 975원",
         "핑크마일드민트",
-        "상품평 119,020"
+        "상품평 119,088"
       ],
-      "price": 8250,
+      "price": 8320,
       "original": 18000,
-      "discount": 54,
+      "discount": 53,
       "link": "https://link.coupang.com/a/joHgE4NN5o",
       "image": "https://thumbnail13.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/1842737200743764-732d396e-3133-4196-b15d-063b78dfbf57.jpg"
     },
@@ -1064,7 +1184,7 @@
         "50ml × 2개",
         "SPF50+ PA++++",
         "1개당 4,115원",
-        "상품평 525"
+        "상품평 529"
       ],
       "price": 16470,
       "original": 56000,
@@ -1080,9 +1200,9 @@
         "90g × 20개",
         "고단백·저당",
         "1개당 약 797원",
-        "상품평 1,778"
+        "상품평 1,780"
       ],
-      "price": 19910,
+      "price": 20720,
       "original": 0,
       "discount": 0,
       "link": "https://link.coupang.com/a/joHk8DDK1Z",
@@ -1096,9 +1216,9 @@
         "90g × 20개",
         "고단백·저당",
         "1개당 약 797원",
-        "상품평 1,993"
+        "상품평 1,997"
       ],
-      "price": 19910,
+      "price": 20720,
       "original": 0,
       "discount": 0,
       "link": "https://link.coupang.com/a/joHnkUfRm1",
@@ -1112,9 +1232,9 @@
         "90g × 20개",
         "고단백·저당",
         "1개당 약 766원",
-        "상품평 1,185"
+        "상품평 1,189"
       ],
-      "price": 19910,
+      "price": 20720,
       "original": 0,
       "discount": 0,
       "link": "https://link.coupang.com/a/jrr90Ag3oq",
@@ -1130,7 +1250,7 @@
         "1개당 약 766원",
         "상품평 83"
       ],
-      "price": 19910,
+      "price": 20720,
       "original": 0,
       "discount": 0,
       "link": "https://link.coupang.com/a/jrsctNTSUe",
@@ -1143,9 +1263,9 @@
       "features": [
         "142g × 4개",
         "누룽지 과자",
-        "상품평 91,052"
+        "상품평 91,217"
       ],
-      "price": 9860,
+      "price": 9900,
       "original": 0,
       "discount": 0,
       "link": "https://link.coupang.com/a/jrseC82Pds",
@@ -1206,9 +1326,9 @@
         "ES-PV6B",
         "상품평 234"
       ],
-      "price": 293550,
+      "price": 274000,
       "original": 479000,
-      "discount": 38,
+      "discount": 42,
       "link": "https://link.coupang.com/a/joHeCU9Loq",
       "image": "https://thumbnail7.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2024/07/16/9/8/9d3c53dd-afff-4988-9669-af4aa1019a13.jpg"
     },
@@ -1221,9 +1341,9 @@
         "인체공학",
         "상품평 2,355"
       ],
-      "price": 20990,
+      "price": 24600,
       "original": 38600,
-      "discount": 45,
+      "discount": 36,
       "link": "https://link.coupang.com/a/jpwsFass4y",
       "image": "https://thumbnail13.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/723d/07d32c92faaef2b35930503717e4a78538fc6eed91d3f50446e2ad627a0d.jpg"
     },
@@ -1251,9 +1371,9 @@
         "킹콩 에디션",
         "상품평 132"
       ],
-      "price": 104670,
+      "price": 97690,
       "original": 189600,
-      "discount": 44,
+      "discount": 48,
       "link": "https://link.coupang.com/a/jrsi9UjEVU",
       "image": "https://t5a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/751f/c818e7fd4bbddcfe5392a4830ec4b5d6cee3c070ca2b818d0b0225356a21.jpg"
     },
@@ -1702,6 +1822,290 @@
       "discount": 46,
       "link": "https://link.coupang.com/a/jn0jpMQfJc",
       "image": "https://thumbnail9.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2025/01/08/11/2/a35ab0df-94b5-4a99-8d20-6bd818d0d55b.jpg"
+    },
+    {
+      "cat": "appliance",
+      "emoji": "🖱️",
+      "name": "로지텍 비즈니스용 리프트 버티컬 인체공학 무선마우스 + 마우스 패드 일반형, 블랙",
+      "features": [
+        "버티컬 무선마우스",
+        "마우스 패드 일반형 포함"
+      ],
+      "price": 41900,
+      "original": 0,
+      "discount": 0,
+      "link": "https://link.coupang.com/a/jxO530ovoy",
+      "image": "https://t1c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/d329/117b39b91e32a32fb691b6dae6cf88502edf093cee7255c7d9d6aa09c690.jpg"
+    },
+    {
+      "cat": "beauty",
+      "emoji": "🧴",
+      "name": "피지오겔 레드수딩 AI 로션, 200ml, 1개",
+      "features": [
+        "200ml",
+        "레드수딩 AI 로션",
+        "상품평 7,227"
+      ],
+      "price": 20000,
+      "original": 37500,
+      "discount": 46,
+      "link": "https://link.coupang.com/a/jxO8lLBYYe",
+      "image": "https://t2c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/269875868626165-9b62dfd4-b0ba-4b94-8e57-bb500b036849.JPG"
+    },
+    {
+      "cat": "beauty",
+      "emoji": "🧴",
+      "name": "수려한 보윤 기초화장품 2종세트, 1세트",
+      "features": [
+        "2종세트",
+        "보윤 기초화장품",
+        "상품평 11,501"
+      ],
+      "price": 32300,
+      "original": 65000,
+      "discount": 50,
+      "link": "https://link.coupang.com/a/jxPaQcbTyK",
+      "image": "https://thumbnail13.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/293074185404456-d3c392c5-4d65-4d7d-aa17-ac04ae7d1151.jpg"
+    },
+    {
+      "cat": "food",
+      "emoji": "🍪",
+      "name": "닥터유 다이제 초코, 312g, 2개",
+      "features": [
+        "312g × 2개",
+        "다이제 초코",
+        "상품평 27,969"
+      ],
+      "price": 5850,
+      "original": 9000,
+      "discount": 35,
+      "link": "https://link.coupang.com/a/jxPdm9h4Ca",
+      "image": "https://t2a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/1282011331020110-a5114e47-f130-4b67-83cb-d093d5b938c5.png"
+    },
+    {
+      "cat": "food",
+      "emoji": "🥣",
+      "name": "콘푸로스트 다크초코 시리얼, 550g, 1개",
+      "features": [
+        "550g",
+        "다크초코 시리얼",
+        "상품평 20,412"
+      ],
+      "price": 5900,
+      "original": 6980,
+      "discount": 15,
+      "link": "https://link.coupang.com/a/jxPfmbm3Qi",
+      "image": "https://t5c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/596756775419750-9bb0c07e-9b10-4711-9698-5c5c4e9f1da8.jpg"
+    },
+    {
+      "cat": "food",
+      "emoji": "🥜",
+      "name": "CJ제일제당 맛콩 병아리콩 건강 간식, 5개, 50g",
+      "features": [
+        "50g × 5개",
+        "병아리콩 간식",
+        "상품평 5,316"
+      ],
+      "price": 4020,
+      "original": 8250,
+      "discount": 51,
+      "link": "https://link.coupang.com/a/jxPhSSjFrU",
+      "image": "https://t5a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2026/03/11/15/7/c02d97b1-32bf-4f51-9a01-d02b6eebb88f.jpg"
+    },
+    {
+      "cat": "food",
+      "emoji": "🥩",
+      "name": "다향 1등급 훈제 오리 슬라이스, 600g, 2개",
+      "features": [
+        "600g × 2개",
+        "훈제 오리 슬라이스",
+        "상품평 346,708"
+      ],
+      "price": 19960,
+      "original": 33800,
+      "discount": 40,
+      "link": "https://link.coupang.com/a/jxPkdD1BtY",
+      "image": "https://t5a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/464333546592730-c4e77d01-7030-40ac-be46-c91d3ecc63d1.jpg"
+    },
+    {
+      "cat": "food",
+      "emoji": "🍫",
+      "name": "미떼 핫초코 오리지날, 30g, 10개입, 2개",
+      "features": [
+        "30g × 10개입 × 2개",
+        "핫초코",
+        "상품평 39,496"
+      ],
+      "price": 8550,
+      "original": 9800,
+      "discount": 12,
+      "link": "https://link.coupang.com/a/jxPmllZQT6",
+      "image": "https://t5a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/30810387143020-db2d6d69-c16e-4367-9491-4c96faf61042.jpg"
+    },
+    {
+      "cat": "food",
+      "emoji": "🍪",
+      "name": "오리온 초코칩쿠키, 256g, 2개",
+      "features": [
+        "256g × 2개",
+        "초코칩쿠키",
+        "상품평 15,565"
+      ],
+      "price": 5060,
+      "original": 0,
+      "discount": 0,
+      "link": "https://link.coupang.com/a/jxPoFmiMdo",
+      "image": "https://t5a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/8d553645-6128-4f12-9d4c-efe5e34805ad6351506944400578914.png"
+    },
+    {
+      "cat": "food",
+      "emoji": "🍰",
+      "name": "오리온 달지 않은 케이크 오뜨 쇼콜라, 162g, 4개",
+      "features": [
+        "162g × 4개",
+        "오뜨 쇼콜라",
+        "상품평 14,054"
+      ],
+      "price": 9570,
+      "original": 0,
+      "discount": 0,
+      "link": "https://link.coupang.com/a/jxPqZcifme",
+      "image": "https://t3a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/57111128793164-6c3b43e6-8c38-43da-8d63-121a420ec70b.jpg"
+    },
+    {
+      "cat": "beauty",
+      "emoji": "💧",
+      "name": "이니스프리 그린티 씨드 히알루론산 세럼, 80ml, 1개",
+      "features": [
+        "80ml",
+        "그린티 씨드 세럼",
+        "상품평 22,705"
+      ],
+      "price": 17100,
+      "original": 31000,
+      "discount": 44,
+      "link": "https://link.coupang.com/a/jxPt1IxfXg",
+      "image": "https://thumbnail15.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/549898109258293-3df9f041-3b03-40ab-8b2e-2771d58c2a75.jpg"
+    },
+    {
+      "cat": "food",
+      "emoji": "🍿",
+      "name": "포카칩 오리온 황치즈, 60g, 4개",
+      "features": [
+        "60g × 4개",
+        "포카칩 황치즈",
+        "상품평 4,192"
+      ],
+      "price": 5840,
+      "original": 0,
+      "discount": 0,
+      "link": "https://link.coupang.com/a/jxPwpwSY2e",
+      "image": "https://thumbnail8.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/13268096715272-009e443a-475e-4fea-b1b5-364d69085353.jpg"
+    },
+    {
+      "cat": "food",
+      "emoji": "🍜",
+      "name": "의식 동원 닷컴 마지탕 (마라탄) 88g × 12식 글루텐 프리 사츠마 고구마 사용, 12개",
+      "features": [
+        "88g × 12개",
+        "마지탕 마라탄",
+        "상품평 1,825"
+      ],
+      "price": 24610,
+      "original": 0,
+      "discount": 0,
+      "link": "https://link.coupang.com/a/jxPyEtZQ5Y",
+      "image": "https://thumbnail1.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/33a0/f7863052d899a6d9d7946a1c0035a580fa73d7bf49621c8306ba8ec9bd29.jpg"
+    },
+    {
+      "cat": "living",
+      "emoji": "🧽",
+      "name": "청소해결사 무흠집 양면 스펀지 수세미 핑크, 14개입, 1개",
+      "features": [
+        "14개입",
+        "무흠집 양면 수세미",
+        "상품평 807"
+      ],
+      "price": 4990,
+      "original": 8500,
+      "discount": 41,
+      "link": "https://link.coupang.com/a/jxPBbVU1w4",
+      "image": "https://t5a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2026/06/05/9/8/9adeb170-458a-4b50-8002-0af976edf59a.png"
+    },
+    {
+      "cat": "food",
+      "emoji": "🍘",
+      "name": "삼양 사또밥, 67g, 20개",
+      "features": [
+        "67g × 20개",
+        "사또밥",
+        "상품평 20,941"
+      ],
+      "price": 12890,
+      "original": 0,
+      "discount": 0,
+      "link": "https://link.coupang.com/a/jxPDDdPKM0",
+      "image": "https://thumbnail6.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/106412983124220-ffb85191-fe20-4da9-93a8-18175f63fd02.jpg"
+    },
+    {
+      "cat": "food",
+      "emoji": "🍫",
+      "name": "크라운 콘초 초코가나슈, 66g, 10개",
+      "features": [
+        "66g × 10개",
+        "콘초 초코가나슈",
+        "상품평 9,197"
+      ],
+      "price": 8910,
+      "original": 14200,
+      "discount": 37,
+      "link": "https://link.coupang.com/a/jxPF7p9UjY",
+      "image": "https://t5a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/580262885489048-18d056fe-e934-4b54-a7d7-1a503d5ebca9.jpg"
+    },
+    {
+      "cat": "beauty",
+      "emoji": "🧴",
+      "name": "바이오더마 아토덤 피피밤 500ml + 200ml 세트, 1개",
+      "features": [
+        "500ml + 200ml 세트",
+        "아토덤 피피밤",
+        "상품평 870"
+      ],
+      "price": 45500,
+      "original": 0,
+      "discount": 0,
+      "link": "https://link.coupang.com/a/jxPIkfFoOa",
+      "image": "https://thumbnail3.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/236f/f8591f6ece2a74f9678db81184a7ba270782b262f4c43699f4285dcda65e.jpg"
+    },
+    {
+      "cat": "beauty",
+      "emoji": "🧴",
+      "name": "메디힐 당근 수분 진정 패드 250ml, 60매입, 1개",
+      "features": [
+        "60매입",
+        "당근 수분 진정 패드",
+        "상품평 4,321"
+      ],
+      "price": 12410,
+      "original": 26000,
+      "discount": 52,
+      "link": "https://link.coupang.com/a/jxPKHA40ia",
+      "image": "https://t1a.coupangcdn.com/thumbnails/remote/212x212ex/image/1025_amir_coupang_oct_80k/fecc/da6030a72e154189f723f3f7d08d98ab51c007446e62550257a8a722da85.jpg"
+    },
+    {
+      "cat": "beauty",
+      "emoji": "🧴",
+      "name": "듀이트리 에이씨 딥 진정 모공 패드 180g, 60매입, 1개",
+      "features": [
+        "60매입",
+        "에이씨 딥 진정 모공 패드",
+        "상품평 2,546"
+      ],
+      "price": 12300,
+      "original": 0,
+      "discount": 0,
+      "link": "https://link.coupang.com/a/jxPMMOxzs4",
+      "image": "https://thumbnail10.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/645232572770837-08321627-d10a-4700-aae2-cd5f85961f29.jpg"
     }
   ]
 }
