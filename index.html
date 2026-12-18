@@ -93,12 +93,12 @@
   .top-nav {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 5px;
+    gap: 4px;
     background: var(--card);
     border: 1px solid var(--border);
-    padding: 5px;
-    border-radius: 14px;
-    margin-bottom: 8px;
+    padding: 4px;
+    border-radius: 13px;
+    margin-bottom: 6px;
     box-shadow: var(--shadow);
     position: sticky;
     top: 0;
@@ -108,19 +108,19 @@
     border: none;
     background: transparent;
     color: var(--text-muted);
-    padding: 9px 3px;
-    border-radius: 10px;
+    padding: 7px 3px;
+    border-radius: 9px;
     font-size: 13px;
     font-weight: 800;
     cursor: pointer;
     transition: all 0.15s;
     white-space: nowrap;
     letter-spacing: -0.03em;
-    line-height: 1.2;
+    line-height: 1.15;
   }
   @media (max-width: 380px) {
-    .nav-btn { font-size: 12px; padding: 8px 2px; }
-    .top-nav { gap: 3px; padding: 4px; }
+    .nav-btn { font-size: 12px; padding: 6px 2px; }
+    .top-nav { gap: 3px; padding: 3px; }
   }
   /* 탭별 상단 고정 영역(탭 바 아래에 붙는다) */
   .head-sticky {
@@ -128,16 +128,16 @@
     top: var(--nav-h, 52px);
     z-index: 45;
     background: var(--bg);
-    margin: 0 -12px 10px;
-    padding: 2px 12px 8px;
+    margin: 0 -12px 6px;
+    padding: 2px 12px 4px;
     isolation: isolate;
     box-shadow: 0 9px 10px -10px rgba(15, 23, 42, 0.5);
   }
   .head-sticky::after {
     content: '';
     position: absolute;
-    left: 0; right: 0; bottom: -8px;
-    height: 8px;
+    left: 0; right: 0; bottom: -6px;
+    height: 6px;
     background: var(--bg);
     pointer-events: none;
   }
@@ -1081,32 +1081,44 @@
     .report-cta { width: 100%; }
   }
 
-  /* 상단 고정 영역은 컴팩트하게: 모바일에서 본문을 가리지 않도록 */
-  .head-sticky .hero { padding: 10px 12px 11px; border-radius: 14px; }
-  .head-sticky .hero h1 { font-size: 16px; gap: 5px; }
-  .head-sticky .hero-top { margin-bottom: 7px; }
-  .head-sticky .ver-badge { font-size: 10.5px; padding: 3px 7px; }
-  .head-sticky .search-input { padding: 8px 34px 8px 32px; font-size: 13.5px; }
-  .head-sticky .date-chip { padding: 6px 10px; }
-  .head-sticky .controls { margin: 8px 0 0; }
-  .head-sticky .controls .pill { padding: 6px 11px; font-size: 12.5px; }
-  .head-sticky .coupang-search-bar { margin-top: 0; }
+  /* 상단 고정 영역은 컴팩트하게: 스크롤할 때 본문을 최대한 가리지 않도록 */
+  .head-sticky .hero { padding: 5px 9px 6px; border-radius: 12px; }
+  .head-sticky .hero h1 { font-size: 13.5px; gap: 4px; line-height: 1.18; }
+  .head-sticky .hero-top { margin-bottom: 4px; gap: 4px 6px; }
+  .head-sticky .ver-badge { font-size: 9.5px; padding: 2px 6px; line-height: 1.2; }
+  .head-sticky .share-btn { font-size: 10px; padding: 3px 7px; }
+  .head-sticky .search-input { padding: 6px 30px 6px 28px; font-size: 13px; line-height: 1.3; }
+  .head-sticky .search-icon { left: 9px; font-size: 13px; }
+  .head-sticky .clear-btn { right: 6px; width: 20px; height: 20px; }
+  .head-sticky .date-chip { padding: 4px 8px; min-width: 50px; gap: 0; font-size: 11.5px; line-height: 1.25; }
+  .head-sticky .date-chip .today-tag { font-size: 9px; line-height: 1.1; }
+  .head-sticky .strip { padding-bottom: 0; }
+  .head-sticky .controls { margin: 4px 0 0; }
+  .head-sticky .controls .pill { padding: 4px 9px; font-size: 12px; line-height: 1.25; }
+  .head-sticky .coupang-search-bar { margin-top: 0; padding: 2px 4px 2px 11px; border-width: 1.5px; gap: 6px; }
+  .head-sticky .coupang-search-bar .cs-ico { font-size: 14px; }
+  .head-sticky .coupang-search-bar input { font-size: 13px; }
+  .head-sticky .coupang-search-bar .cs-go { padding: 6px 11px; font-size: 12px; }
+  .head-sticky .coupang-search-bar .cs-clear { width: 20px; height: 20px; }
+  /* 스크롤을 내리면 브랜드 헤더(제목·공유) 줄을 접어 핵심 조작만 남긴다 */
+  html.scrolled .head-sticky .hero-top { display: none; }
+  html.scrolled .head-sticky { padding-top: 2px; padding-bottom: 3px; }
   @media (max-width: 520px) {
     .head-sticky .ver-badge { display: none; }
-    .head-sticky .hero { padding: 8px 11px 9px; }
-    .head-sticky .hero h1 { font-size: 15px; }
-    .head-sticky .hero-top { margin-bottom: 6px; }
+    .head-sticky .hero { padding: 4px 8px 5px; }
+    .head-sticky .hero h1 { font-size: 13px; }
+    .head-sticky .hero-top { margin-bottom: 3px; }
   }
 
   /* ── 🌙 새벽 탭 ── */
   /* 상단 고정 헤더를 슬림하게: 모바일에서 스크롤할 때 본문 카드를 덜 가리도록 */
-  #view-night .head-sticky { padding: 0 12px 6px; margin-bottom: 8px; }
-  #view-night .head-sticky .hero { padding: 7px 10px 8px; border-radius: 12px; }
-  #view-night .head-sticky .hero-top { margin-bottom: 5px; }
-  #view-night .head-sticky .search-input { padding: 7px 32px 7px 30px; font-size: 13px; }
-  #view-night .night-search { margin-top: 7px; }
-  #view-night .night-status { margin-top: 6px; }
-  #view-night .night-status .pill { font-size: 11.5px; padding: 4px 8px; }
+  #view-night .head-sticky { padding: 2px 12px 3px; margin-bottom: 6px; }
+  #view-night .head-sticky .hero { padding: 4px 8px 5px; border-radius: 11px; }
+  #view-night .head-sticky .hero-top { margin-bottom: 3px; }
+  #view-night .head-sticky .search-input { padding: 5px 28px 5px 26px; font-size: 12.5px; }
+  #view-night .night-search { margin-top: 4px; }
+  #view-night .night-status { margin-top: 4px; gap: 4px; }
+  #view-night .night-status .pill { font-size: 11px; padding: 3px 8px; line-height: 1.2; }
   .night-lead { font-size: 12.5px; color: var(--text-muted); line-height: 1.45; }
   .night-lead b { color: var(--text); }
   .night-status { flex-wrap: wrap; margin-top: 8px; }
@@ -2494,6 +2506,17 @@ window.addEventListener('load', setNavH);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(setNavH);
 window.addEventListener('resize', setNavH);
 window.addEventListener('orientationchange', () => setTimeout(setNavH, 120));
+// 스크롤을 내리면 상단 고정 헤더의 제목 줄을 접어 본문 시야를 넓힌다
+let stickyScrolled = null;
+function setScrolled() {
+  const s = window.scrollY > 80;
+  if (s !== stickyScrolled) {
+    stickyScrolled = s;
+    document.documentElement.classList.toggle('scrolled', s);
+  }
+}
+window.addEventListener('scroll', setScrolled, { passive: true });
+setScrolled();
 // 상단 메인 탭 전환 (새로고침해도 현재 탭 유지 · 해시 없는 기본 주소로 들어오면 항상 식단)
 function activateView(view, updateHash) {
   const btn = document.querySelector(`.nav-btn[data-view="${view}"]`);
