@@ -94,15 +94,25 @@
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 4px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    padding: 4px;
-    border-radius: 13px;
-    margin-bottom: 6px;
-    box-shadow: var(--shadow);
+    /* 탭바 바깥(좌우 12px 여백·모서리 틈)까지 불투명 배경으로 빈틈없이 채워
+       스크롤 시 아래 콘텐츠 카드가 비쳐 네모 테두리처럼 보이지 않게 한다 */
+    background: var(--bg);
+    padding: calc(1px + var(--nav-pad, 4px)) calc(13px + var(--nav-pad, 4px));
+    margin: 0 -12px 6px;
     position: sticky;
     top: 0;
     z-index: 60;
+  }
+  .top-nav::before {
+    content: '';
+    position: absolute;
+    inset: 0 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    box-shadow: var(--shadow);
+    pointer-events: none;
+    z-index: -1;
   }
   .nav-btn {
     border: none;
@@ -120,7 +130,7 @@
   }
   @media (max-width: 380px) {
     .nav-btn { font-size: 12px; padding: 6px 2px; }
-    .top-nav { gap: 3px; padding: 3px; }
+    .top-nav { gap: 3px; --nav-pad: 3px; }
   }
   /* 탭별 상단 고정 영역(탭 바 아래에 붙는다) */
   .head-sticky {
@@ -188,21 +198,27 @@
     max-width: 100%;
   }
   .search-wrap { position: relative; display: flex; align-items: center; }
+  /* 검색창은 핫딜 탭의 쿠팡 검색창(.coupang-search-bar)과 같은 크기(높이 46px·15px 글씨)로 통일 */
   .search-input {
     width: 100%;
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--text);
-    border-radius: 12px;
-    padding: 10px 36px 10px 34px;
-    font-size: 14px;
+    min-height: 46px;
+    border: 2px solid #111827;
+    background: #fff;
+    color: #111827;
+    border-radius: 999px;
+    padding: 10px 42px 10px 40px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
     outline: none;
+    box-shadow: 0 2px 6px rgba(17, 24, 39, 0.08);
   }
+  .search-input::placeholder { color: #6b7280; font-weight: 500; }
   .search-input:focus { border-color: var(--brand); }
-  .search-icon { position: absolute; left: 11px; font-size: 15px; pointer-events: none; }
+  .search-icon { position: absolute; left: 14px; font-size: 17px; pointer-events: none; }
   .clear-btn {
-    position: absolute; right: 10px; border: none; background: var(--card-sub);
-    color: var(--text-muted); width: 22px; height: 22px; border-radius: 50%;
+    position: absolute; right: 8px; border: none; background: #e5e7eb;
+    color: #374151; width: 26px; height: 26px; border-radius: 999px;
     font-size: 12px; cursor: pointer; display: none;
   }
   .clear-btn.show { display: inline-flex; align-items: center; justify-content: center; }
@@ -837,10 +853,11 @@
     border: 2px solid #111827;
     border-radius: 999px;
     padding: 5px 6px 5px 14px;
+    min-height: 46px;
     box-shadow: 0 2px 6px rgba(17, 24, 39, 0.08);
   }
   .coupang-search-bar .cs-ico {
-    font-size: 16px;
+    font-size: 17px;
     flex-shrink: 0;
   }
   .coupang-search-bar input {
@@ -849,9 +866,10 @@
     border: none;
     outline: none;
     background: transparent;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 600;
-    color: var(--text);
+    line-height: 1.3;
+    color: #111827;
     font-family: inherit;
   }
   .coupang-search-bar input::placeholder {
@@ -863,8 +881,8 @@
     border: none;
     background: #E5E7EB;
     color: #374151;
-    width: 22px;
-    height: 22px;
+    width: 24px;
+    height: 24px;
     border-radius: 999px;
     font-size: 12px;
     cursor: pointer;
@@ -875,9 +893,9 @@
     text-decoration: none;
     background: #0F4C81;
     color: #fff;
-    font-size: 12.5px;
+    font-size: 13px;
     font-weight: 800;
-    padding: 8px 13px;
+    padding: 6px 14px;
     border-radius: 999px;
     white-space: nowrap;
   }
@@ -1087,19 +1105,12 @@
   .head-sticky .hero-top { margin-bottom: 4px; gap: 4px 6px; }
   .head-sticky .ver-badge { font-size: 9.5px; padding: 2px 6px; line-height: 1.2; }
   .head-sticky .share-btn { font-size: 10px; padding: 3px 7px; }
-  .head-sticky .search-input { padding: 6px 30px 6px 28px; font-size: 13px; line-height: 1.3; }
-  .head-sticky .search-icon { left: 9px; font-size: 13px; }
-  .head-sticky .clear-btn { right: 6px; width: 20px; height: 20px; }
   .head-sticky .date-chip { padding: 4px 8px; min-width: 50px; gap: 0; font-size: 11.5px; line-height: 1.25; }
   .head-sticky .date-chip .today-tag { font-size: 9px; line-height: 1.1; }
   .head-sticky .strip { padding-bottom: 0; }
   .head-sticky .controls { margin: 4px 0 0; }
   .head-sticky .controls .pill { padding: 4px 9px; font-size: 12px; line-height: 1.25; }
-  .head-sticky .coupang-search-bar { margin-top: 0; padding: 2px 4px 2px 11px; border-width: 1.5px; gap: 6px; }
-  .head-sticky .coupang-search-bar .cs-ico { font-size: 14px; }
-  .head-sticky .coupang-search-bar input { font-size: 13px; }
-  .head-sticky .coupang-search-bar .cs-go { padding: 6px 11px; font-size: 12px; }
-  .head-sticky .coupang-search-bar .cs-clear { width: 20px; height: 20px; }
+  .head-sticky .coupang-search-bar { margin-top: 0; }
   /* 스크롤을 내리면 브랜드 헤더(제목·공유) 줄을 접어 핵심 조작만 남긴다 */
   html.scrolled .head-sticky .hero-top { display: none; }
   html.scrolled .head-sticky { padding-top: 2px; padding-bottom: 3px; }
@@ -1115,7 +1126,6 @@
   #view-night .head-sticky { padding: 2px 12px 3px; margin-bottom: 6px; }
   #view-night .head-sticky .hero { padding: 4px 8px 5px; border-radius: 11px; }
   #view-night .head-sticky .hero-top { margin-bottom: 3px; }
-  #view-night .head-sticky .search-input { padding: 5px 28px 5px 26px; font-size: 12.5px; }
   #view-night .night-search { margin-top: 4px; }
   #view-night .night-status { margin-top: 4px; gap: 4px; }
   #view-night .night-status .pill { font-size: 11px; padding: 3px 8px; line-height: 1.2; }
@@ -2845,10 +2855,19 @@ dateStrip.innerHTML = dateKeys.map(k => {
 }).join('');
 function centerDateChip(btn, smooth) {
   if (!btn) return;
-  const left = btn.offsetLeft - (dateStrip.clientWidth / 2) + (btn.offsetWidth / 2);
-  dateStrip.scrollTo({ left: Math.max(0, left), behavior: smooth ? 'smooth' : 'auto' });
+  // offsetLeft는 offsetParent(.head-sticky) 기준이라 스트립 왼쪽 여백만큼 어긋난다.
+  // 화면 좌표로 스트립 안에서의 위치를 구해 선택한 칩을 가로 스크롤 정중앙에 딱 맞춘다.
+  const sb = dateStrip.getBoundingClientRect();
+  const bb = btn.getBoundingClientRect();
+  const center = dateStrip.scrollLeft + (bb.left - sb.left) + bb.width / 2 - dateStrip.clientWidth / 2;
+  const max = Math.max(0, dateStrip.scrollWidth - dateStrip.clientWidth);
+  dateStrip.scrollTo({ left: Math.max(0, Math.min(max, center)), behavior: smooth ? 'smooth' : 'auto' });
 }
 requestAnimationFrame(() => centerDateChip(dateStrip.querySelector('.date-chip.active'), false));
+// 글꼴·화면 크기가 바뀌면 칩 너비가 달라지므로 다시 정중앙으로 맞춘다
+window.addEventListener('load', () => centerDateChip(dateStrip.querySelector('.date-chip.active'), false));
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => centerDateChip(dateStrip.querySelector('.date-chip.active'), false));
+window.addEventListener('resize', () => centerDateChip(dateStrip.querySelector('.date-chip.active'), false));
 
 function estimateKcal(name, items) {
   if (!items || items.includes('미운영') || /^(PLUS|추가찬|후식|안내|운영)$/.test(name)) return null;
