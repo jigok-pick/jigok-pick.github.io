@@ -3342,15 +3342,6 @@ function dealReviewCount(item) {
   return 0;
 }
 
-// 🔥 불 표시 기준 — features 안의 '상품평 18,485' 표기에서 상품평 수만 읽는다.
-function dealFeatureReviewCount(item) {
-  for (const f of ((item && item.features) || [])) {
-    const m = /상품평\s*([\d,]+)/.exec(String(f == null ? '' : f));
-    if (m) { const n = Number(m[1].replace(/,/g, '')); if (isFinite(n)) return n; }
-  }
-  return 0;
-}
-
 function renderDealCard(item) {
   // 상품평 수가 정렬 기준이므로 카드마다 항상 보이게 맨 뒤 태그로 붙인다(features에 표기가 없으면 숫자로 만든다).
   const REV_TAG_RE = /(?:상품평|리뷰|후기)/;
@@ -3421,7 +3412,7 @@ function renderDeals() {
   }
   list.innerHTML = html;
 
-  // 식단표 하단 TOP 3 티저 — '전체' 탭과 같은 목록·같은 정렬(사진 있는 상품 먼저, 고정 상품 먼저)에서 3건
+  // 식단표 하단 TOP 3 티저 — '전체' 탭과 같은 목록·같은 정렬(사진 있는 상품, 상품평 많은순)에서 3건
   const teaserItems = dealsData.items.filter(x => x.pinned || x.cat !== 'pantry');
   const allTabCount = teaserItems.length;
   const top3 = teaserItems.slice(0, 3);
@@ -3480,7 +3471,7 @@ function renderDeals() {
     .then(res => (res.ok ? res.json() : null))
     .catch(() => null);
   try {
-    // 1) 로컬(지곡픽)과 원격(청주픽)을 합치되 상품 사진이 없는 상품은 빼고, 중복도 빼고, 고정 상품 → 상품평 많은 순(동률 시 할인율 순)으로 정렬한다.
+    // 1) 로컬(지곡픽)과 원격(청주픽)을 합치되 상품 사진이 없는 상품은 빼고, 중복도 빼고, 순수 상품평 많은 순(동률 시 할인율 → 쿠팡 순위)으로 정렬한다.
     const [local, remote] = await Promise.all([fetchJson(LOCAL_DEALS_URL), fetchJson(REMOTE_DEALS_URL)]);
     const localItems = (local && Array.isArray(local.items)) ? local.items.slice() : [];
     const remoteItems = (remote && Array.isArray(remote.items)) ? remote.items.slice() : [];
@@ -3506,22 +3497,17 @@ function renderDeals() {
       if (name) seenNames.add(name);
       allItems.push(it);
     }
-    // 사진 없는 상품은 위에서 모두 걸러졌으니, 남은 상품은 고정(pinned) 상품을 최상단에 두고
-    // 나머지는 상품평 많은순(실구매 전환율 유리)으로, 동률이면 할인율 → 쿠팡 순위 순으로 정렬한다.
-    allItems.sort((a, b) => {
-      const pa = (a && a.pinned) ? 1 : 0;
-      const pb = (b && b.pinned) ? 1 : 0;
-      if (pa !== pb) return pb - pa;                 // 고정 상품은 최상단 유지(그 안에서도 상품평 많은순)
-      return (dealReviewCount(b) - dealReviewCount(a)) ||
-        ((Number(b && b.discount) || 0) - (Number(a && a.discount) || 0)) ||
-        ((Number(a && a.rank) || 1e9) - (Number(b && b.rank) || 1e9));
-    });
+    // 사진 없는 상품은 위에서 모두 걸러졌으니, 남은 상품은 고정(pinned) 여부와 관계없이
+    // 순수 상품평 많은순(실구매 전환율 유리)으로, 동률이면 할인율 → 쿠팡 순위 순으로 정렬한다.
+    allItems.sort((a, b) =>
+      (dealReviewCount(b) - dealReviewCount(a)) ||
+      ((Number(b && b.discount) || 0) - (Number(a && a.discount) || 0)) ||
+      ((Number(a && a.rank) || 1e9) - (Number(b && b.rank) || 1e9)));
 
-    // 🔥 불은 데이터의 hot 값 대신 상품평 수 내림차순 상위 8개 상품에만 붙인다.
+    // 🔥 불은 '전체' 탭에 실제로 보이는 상품(탕비실 제외, 고정 상품 포함) 중
+    // 상품평 수 최상위 8개에만 붙인다. 전체 탭 맨 위·식단표 하단 TOP 3가 이 순서 그대로 나온다.
     const HOT_TOP_N = 8;
-    const hotTop = allItems.slice()
-      .sort((a, b) => dealFeatureReviewCount(b) - dealFeatureReviewCount(a))
-      .slice(0, HOT_TOP_N);
+    const hotTop = allItems.filter(x => x.cat !== 'pantry' || x.pinned).slice(0, HOT_TOP_N);
     const hotSet = new Set(hotTop);
     allItems.forEach(it => { it.hot = hotSet.has(it); });
 
