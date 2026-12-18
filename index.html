@@ -241,6 +241,13 @@
     font-size: 12px; cursor: pointer; display: none;
   }
   .clear-btn.show { display: inline-flex; align-items: center; justify-content: center; }
+  /* 검색 입력(input[type=search])의 브라우저 기본 ✕ 버튼을 숨겨 커스텀 ✕ 버튼 하나만 보이게 */
+  input[type="search"]::-webkit-search-cancel-button,
+  input[type="search"]::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
+  }
   .quick-favs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
   .fav-chip {
     font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px;
@@ -906,6 +913,9 @@
     font-size: 12px;
     cursor: pointer;
     flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
   }
   .coupang-search-bar .cs-go {
     flex-shrink: 0;
@@ -3429,7 +3439,7 @@ function renderDeals() {
   const goBtn = document.getElementById('dealCoupangGo');
   input.addEventListener('input', () => {
     dealQuery = input.value;
-    clearBtn.style.display = dealQuery.trim() ? 'block' : 'none';
+    clearBtn.style.display = dealQuery.trim() ? 'inline-flex' : 'none';
     renderDeals();
   });
   clearBtn.addEventListener('click', () => {
