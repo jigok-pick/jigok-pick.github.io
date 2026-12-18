@@ -1350,10 +1350,6 @@
       </div>
     </div>
 
-    <div class="deal-notice" id="dealsDisclosure" style="margin-bottom:10px;">
-      <strong>안내:</strong> 이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
-    </div>
-
     <div class="controls">
       <div class="strip" id="dealCatStrip">
         <button class="pill active" data-dcat="all">전체</button>
@@ -1362,6 +1358,10 @@
 
     <div class="deals-grid" id="dealsList">
       <div class="empty-state">오늘의 최저가 상품을 불러오는 중이에요...</div>
+    </div>
+
+    <div class="deal-notice" id="dealsDisclosure" style="margin-top:12px; margin-bottom:0;">
+      <strong>안내:</strong> 이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
     </div>
   </section>
 
@@ -3352,10 +3352,10 @@ function renderDeals() {
       <h2>🛒 오늘의 쿠팡 최저가 TOP 3</h2>
       <button type="button" class="teaser-more" id="goDealsTab">전체 ${allTabCount || dealsData.items.length}개 보기 →</button>
     </div>
-    <div class="deal-notice" style="margin-bottom:10px;">
+    <div class="deals-grid">${top3.map(renderDealCard).join('')}</div>
+    <div class="deal-notice" style="margin-top:10px; margin-bottom:0;">
       ${dealsData.disclosure || '이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'}
     </div>
-    <div class="deals-grid">${top3.map(renderDealCard).join('')}</div>
   </div>`;
   document.getElementById('goDealsTab').addEventListener('click', () => {
     const btn = document.querySelector('.nav-btn[data-view="deals"]');
