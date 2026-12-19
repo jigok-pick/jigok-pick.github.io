@@ -180,6 +180,15 @@
   }
   .view { display: none; }
   .view.active { display: block; }
+  /* 탭 좌우 스와이프 전환 피드백: 짧은 페이드 + 미세한 슬라이드. 애니메이션이 끝나면 transform이 없어져
+     스티키 헤더·레이아웃에는 아무 영향이 없다 */
+  @keyframes viewSwipeNext { from { opacity: .5; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+  @keyframes viewSwipePrev { from { opacity: .5; transform: translateX(-16px); } to { opacity: 1; transform: none; } }
+  .view.active.swipe-next { animation: viewSwipeNext .2s ease-out; }
+  .view.active.swipe-prev { animation: viewSwipePrev .2s ease-out; }
+  @media (prefers-reduced-motion: reduce) {
+    .view.active.swipe-next, .view.active.swipe-prev { animation: none; }
+  }
 
   .hero {
     background: linear-gradient(135deg, var(--brand-soft), var(--card) 72%);
@@ -2900,6 +2909,84 @@ function activateView(view, updateHash) {
 document.querySelectorAll('.nav-btn').forEach(btn => {
   btn.addEventListener('click', () => activateView(btn.dataset.view, true));
 });
+
+// 탭 좌우 스와이프 전환 (🍱 식단 ↔ 🚌 버스 ↔ 🌙 새벽 ↔ 🛒 핫딜)
+// 터치를 가로채지 않도록 리스너는 모두 passive — 세로 스크롤·네이티브 고정 헤더에 영향 없음.
+(function initTabSwipe() {
+  const ORDER = ['menu', 'bus', 'night', 'deals'];
+  const MIN_DX = 70;      // 가로 이동이 이보다 커야 함
+  const ANGLE = 1.8;      // |dx| > |dy| * 1.8 (대각선·세로 스크롤 오작동 방지)
+  const BLOCK_SEL = 'input, textarea, select, button, [contenteditable="true"], .leaflet-container';
+  let start = null;
+
+  function isModalOpen() {
+    return !!document.querySelector('.food-modal.open, .map-modal.open, .a2hs-modal.open, dialog[open], [aria-modal="true"].open');
+  }
+  // 손가락이 닿은 요소부터 위로 올라가며 수평 스크롤이 가능한 조상이 있으면 스와이프 금지
+  // (날짜칩 줄, 식사·필터 칩 줄, 테이블, 캐러셀 등 overflow-x:auto/scroll 이면서 내용 폭 > 보이는 폭인 요소)
+  // ※ overflow-x:visible 인 조상은 내용이 조금 삐져나와 scrollWidth가 커도 실제 가로 스크롤이 되지 않으므로 제외
+  //   (예: .view는 자식 .head-sticky의 좌우 -12px 여백 때문에 scrollWidth가 +12px 크다)
+  function inHorizontalScroller(el) {
+    for (let n = el; n && n !== document.documentElement; n = n.parentElement) {
+      const ox = getComputedStyle(n).overflowX;
+      if ((ox === 'auto' || ox === 'scroll') && n.scrollWidth > n.clientWidth + 1 && n.clientWidth > 0) return true;
+    }
+    return false;
+  }
+  function isBlocked(target) {
+    if (isModalOpen()) return true;
+    const el = target instanceof Element ? target : (target && target.parentElement);
+    if (!el) return true;
+    if (el.closest(BLOCK_SEL)) return true;
+    if (inHorizontalScroller(el)) return true;
+    return false;
+  }
+
+  window.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) { start = null; return; } // 멀티터치(핀치 등) 무시
+    const t = e.touches[0];
+    start = { id: t.identifier, x: t.clientX, y: t.clientY, blocked: isBlocked(e.target), cancelled: false };
+  }, { passive: true });
+
+  window.addEventListener('touchmove', (e) => {
+    if (!start || start.blocked || start.cancelled) return;
+    const t = Array.from(e.touches).find(p => p.identifier === start.id);
+    if (!t) return;
+    const dx = Math.abs(t.clientX - start.x), dy = Math.abs(t.clientY - start.y);
+    // 세로로 먼저 움직이기 시작한 터치는 스와이프 대상에서 제외
+    if (dy > 18 && dy > dx) start.cancelled = true;
+  }, { passive: true });
+
+  window.addEventListener('touchend', (e) => {
+    const s = start;
+    start = null;
+    if (!s || s.blocked || s.cancelled) return;
+    const t = Array.from(e.changedTouches).find(p => p.identifier === s.id);
+    if (!t) return;
+    const dx = t.clientX - s.x, dy = t.clientY - s.y;
+    if (Math.abs(dx) <= MIN_DX) return;
+    if (Math.abs(dx) <= Math.abs(dy) * ANGLE) return;
+    const idx = ORDER.indexOf(document.documentElement.dataset.view);
+    if (idx < 0) return;
+    // 왼쪽으로 밀면(dx<0) 다음 탭, 오른쪽으로 밀면(dx>0) 이전 탭. 4개 탭을 무한 순환한다
+    // (핫딜에서 왼쪽 → 식단, 식단에서 오른쪽 → 핫딜)
+    const step = dx < 0 ? 1 : -1;
+    const nextIdx = (idx + step + ORDER.length) % ORDER.length;
+    const nextView = ORDER[nextIdx];
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('swipe-next', 'swipe-prev'));
+    activateView(nextView, true);
+    const panel = document.getElementById('view-' + nextView);
+    if (panel) {
+      const cls = dx < 0 ? 'swipe-next' : 'swipe-prev';
+      panel.classList.add(cls);
+      const clear = () => panel.classList.remove(cls);
+      panel.addEventListener('animationend', clear, { once: true });
+      setTimeout(clear, 320);
+    }
+  }, { passive: true });
+
+  window.addEventListener('touchcancel', () => { start = null; }, { passive: true });
+})();
 (function restoreView() {
   // 예전에 보던 탭(localStorage 'jigok_active_view') 복원은 쓰지 않는다.
   // 지곡픽을 열면(해시 없는 기본 주소) 항상 '🍱 식단'이 첫 화면이고,
