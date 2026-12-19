@@ -1129,9 +1129,9 @@
   }
 
   /* 상단 고정 영역은 컴팩트하게: 스크롤할 때 본문을 최대한 가리지 않도록 */
-  .head-sticky .hero { padding: 5px 9px 6px; border-radius: 12px; }
+  .head-sticky { transition: padding-top .24s cubic-bezier(.22, 1, .36, 1), padding-bottom .24s cubic-bezier(.22, 1, .36, 1); }
+  .head-sticky .hero { padding: 5px 9px 6px; border-radius: 12px; transition: padding .24s cubic-bezier(.22, 1, .36, 1); }
   .head-sticky .hero h1 { font-size: 13.5px; gap: 4px; line-height: 1.18; }
-  .head-sticky .hero-top { margin-bottom: 4px; gap: 4px 6px; }
   .head-sticky .ver-badge { font-size: 9.5px; padding: 2px 6px; line-height: 1.2; }
   .head-sticky .share-btn { font-size: 10px; padding: 3px 7px; }
   .head-sticky .date-chip { padding: 4px 8px; min-width: 50px; gap: 0; font-size: 11.5px; line-height: 1.25; }
@@ -1140,8 +1140,43 @@
   .head-sticky .controls { margin: 4px 0 0; }
   .head-sticky .controls .pill { padding: 4px 9px; font-size: 12px; line-height: 1.25; }
   .head-sticky .coupang-search-bar { margin-top: 0; }
-  /* 스크롤을 내리면 브랜드 헤더(제목·공유) 줄을 접어 핵심 조작만 남긴다 */
-  html.scrolled .head-sticky .hero-top { display: none; }
+  /* 스크롤을 내리면 브랜드 헤더(제목·공유) 줄을 부드럽게 접어 핵심 조작만 남긴다.
+     display:none 대신 max-height·opacity·transform·margin을 transition으로 줄여
+     높이가 서서히 줄고, 접히는 동안 펼쳐지는 높이(--hero-top-h, JS가 실측)를 그대로 따라간다 */
+  .head-sticky .hero-top {
+    overflow: hidden;
+    max-height: var(--hero-top-h, 48px);
+    margin-bottom: 4px;
+    gap: 4px 6px;
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+    will-change: max-height, opacity, transform;
+    transition: max-height .24s cubic-bezier(.22, 1, .36, 1),
+                margin-bottom .24s cubic-bezier(.22, 1, .36, 1),
+                padding-top .24s cubic-bezier(.22, 1, .36, 1),
+                padding-bottom .24s cubic-bezier(.22, 1, .36, 1),
+                opacity .18s ease-out,
+                transform .24s cubic-bezier(.22, 1, .36, 1),
+                visibility 0s linear 0s;
+  }
+  html.scrolled .head-sticky .hero-top {
+    max-height: 0;
+    margin-bottom: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    opacity: 0;
+    transform: translateY(-4px);
+    visibility: hidden;
+    pointer-events: none;
+    transition: max-height .24s cubic-bezier(.22, 1, .36, 1),
+                margin-bottom .24s cubic-bezier(.22, 1, .36, 1),
+                padding-top .24s cubic-bezier(.22, 1, .36, 1),
+                padding-bottom .24s cubic-bezier(.22, 1, .36, 1),
+                opacity .16s ease-out,
+                transform .24s cubic-bezier(.22, 1, .36, 1),
+                visibility 0s linear .24s;
+  }
   html.scrolled .head-sticky { padding-top: 2px; padding-bottom: 3px; }
   @media (max-width: 520px) {
     .head-sticky .ver-badge { display: none; }
@@ -1155,6 +1190,8 @@
   #view-night .head-sticky { padding: 2px 12px 3px; margin-bottom: 6px; }
   #view-night .head-sticky .hero { padding: 4px 8px 5px; border-radius: 12px; }
   #view-night .head-sticky .hero-top { margin-bottom: 3px; }
+  /* 새벽 탭 hero-top 규칙(위)이 접힘 시 margin-bottom:0을 덮지 않도록 동일 특이도로 명시 */
+  html.scrolled #view-night .head-sticky .hero-top { margin-bottom: 0; }
   #view-night .night-search { margin-top: 0; }
   #view-night .night-status { margin-top: 4px; gap: 4px; }
   #view-night .night-status .pill { font-size: 11px; padding: 3px 8px; line-height: 1.2; }
@@ -2836,23 +2873,79 @@ function setTopCover() {
   if (nr.top <= 0.5) h = Math.max(0, Math.ceil(Math.max(nr.bottom, hr.bottom) + 6));
   document.documentElement.style.setProperty('--cover-h', h + 'px');
 }
-window.addEventListener('resize', setTopCover);
-window.addEventListener('orientationchange', () => setTimeout(setTopCover, 120));
-window.addEventListener('load', setTopCover);
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(setTopCover);
-setTopCover();
-// 스크롤을 내리면 상단 고정 헤더의 제목 줄을 접어 본문 시야를 넓힌다
+// 상단 고정 헤더의 제목·공유 줄(.hero-top) 접기/펴기
+// - 히스테리시스: scrollY > 96 에서 접고, scrollY < 28 로 내려와야만 다시 편다
+//   (80px 경계 부근에서 살짝 위아래로 움직여도 접기/펴기가 반복되지 않는다)
+// - scroll 이벤트는 passive + requestAnimationFrame 쓰로틀
+// - 접기 높이는 CSS max-height transition으로 서서히 줄어 본문이 툭 튀지 않고,
+//   그동안 --cover-h도 매 프레임 실측해 불투명 커버가 헤더를 정확히 따라간다
+const HEADER_COLLAPSE_Y = 96;
+const HEADER_EXPAND_Y = 28;
+const HEADER_TRANSITION_MS = 260;
 let stickyScrolled = null;
-function setScrolled() {
-  const s = window.scrollY > 80;
-  if (s !== stickyScrolled) {
-    stickyScrolled = s;
-    document.documentElement.classList.toggle('scrolled', s);
-  }
+let scrollRafPending = false;
+let coverRafActive = false;
+let coverRafUntil = 0;
+// hero-top의 실제 펼친 높이를 측정해 max-height 기준값(--hero-top-h)으로 넣는다
+// (숨은 탭은 높이가 0이라 건너뛰고, 탭 전환·리사이즈·폰트 로드 때 다시 잰다.
+//  scrollHeight는 공유 버튼 안 이모지 overflow 때문에 실제 높이보다 크게 나와서
+//  잠깐 max-height:none으로 재고 바로 되돌리는 방식으로 잰다 — 같은 작업 안이라 화면엔 안 보인다)
+function measureHeroTops() {
+  document.querySelectorAll('.head-sticky .hero-top').forEach(el => {
+    const prev = el.style.maxHeight;
+    el.style.maxHeight = 'none';
+    const h = el.getBoundingClientRect().height;
+    el.style.maxHeight = prev;
+    if (h > 0) el.style.setProperty('--hero-top-h', (Math.round((h + 0.5) * 10) / 10) + 'px');
+  });
+}
+function refreshHeaderMetrics() {
+  setNavH();
+  measureHeroTops();
   setTopCover();
 }
-window.addEventListener('scroll', setScrolled, { passive: true });
-setScrolled();
+// 헤더 접기/펴기 transition이 진행되는 동안 커버 높이를 매 프레임 다시 계산
+function pumpCoverDuringTransition() {
+  if (coverRafActive) return;
+  coverRafActive = true;
+  const tick = () => {
+    setTopCover();
+    if (performance.now() < coverRafUntil) requestAnimationFrame(tick);
+    else coverRafActive = false;
+  };
+  requestAnimationFrame(tick);
+}
+function updateScrolledState() {
+  const y = window.scrollY;
+  let next = stickyScrolled;
+  if (next === null) next = y > HEADER_COLLAPSE_Y;
+  else if (next) { if (y < HEADER_EXPAND_Y) next = false; }
+  else if (y > HEADER_COLLAPSE_Y) next = true;
+  if (next !== stickyScrolled) {
+    const first = stickyScrolled === null;
+    stickyScrolled = next;
+    document.documentElement.classList.toggle('scrolled', next);
+    if (!first) coverRafUntil = performance.now() + HEADER_TRANSITION_MS + 60;
+  }
+  setTopCover();
+  if (performance.now() < coverRafUntil) pumpCoverDuringTransition();
+}
+function onHeaderScroll() {
+  if (scrollRafPending) return;
+  scrollRafPending = true;
+  requestAnimationFrame(() => {
+    scrollRafPending = false;
+    updateScrolledState();
+  });
+}
+window.addEventListener('scroll', onHeaderScroll, { passive: true });
+window.addEventListener('resize', refreshHeaderMetrics);
+window.addEventListener('orientationchange', () => setTimeout(refreshHeaderMetrics, 120));
+window.addEventListener('load', refreshHeaderMetrics);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(refreshHeaderMetrics);
+measureHeroTops();
+updateScrolledState();
+setTopCover();
 // 상단 메인 탭 전환 (새로고침해도 현재 탭 유지 · 해시 없는 기본 주소로 들어오면 항상 식단)
 function activateView(view, updateHash) {
   const btn = document.querySelector(`.nav-btn[data-view="${view}"]`);
@@ -2870,7 +2963,7 @@ function activateView(view, updateHash) {
   // (스크립트 로드 중 #night 로 바로 열린 경우를 대비해 다음 프레임으로 미룬다)
   if (view === 'night') requestAnimationFrame(() => { if (typeof renderNight === 'function') renderNight(); });
   if (view === 'menu') requestAnimationFrame(() => centerDateChip(dateStrip.querySelector('.date-chip.active'), false));
-  requestAnimationFrame(setTopCover);
+  requestAnimationFrame(() => { measureHeroTops(); setTopCover(); });
 }
 document.querySelectorAll('.nav-btn').forEach(btn => {
   btn.addEventListener('click', () => activateView(btn.dataset.view, true));
