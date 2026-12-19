@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide>
+<html lang="ko" data-wide data-view="menu">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1057,7 +1057,6 @@
   .share-btn::after { content: ''; position: absolute; inset: -9px; }
   .share-btn { position: relative; }
   .share-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
-  .head-sticky .share-btn { font-size: 10.5px; padding: 4px 8px; }
   .toast {
     position: fixed;
     left: 12px;
@@ -1129,69 +1128,54 @@
   }
 
   /* 상단 고정 영역은 컴팩트하게: 스크롤할 때 본문을 최대한 가리지 않도록 */
-  .head-sticky { transition: padding-top .24s cubic-bezier(.22, 1, .36, 1), padding-bottom .24s cubic-bezier(.22, 1, .36, 1); }
-  .head-sticky .hero { padding: 5px 9px 6px; border-radius: 12px; transition: padding .24s cubic-bezier(.22, 1, .36, 1); }
-  .head-sticky .hero h1 { font-size: 13.5px; gap: 4px; line-height: 1.18; }
-  .head-sticky .ver-badge { font-size: 9.5px; padding: 2px 6px; line-height: 1.2; }
-  .head-sticky .share-btn { font-size: 10px; padding: 3px 7px; }
+  .head-sticky .hero { padding: 5px 9px 6px; border-radius: 12px; }
   .head-sticky .date-chip { padding: 4px 8px; min-width: 50px; gap: 0; font-size: 11.5px; line-height: 1.25; }
   .head-sticky .date-chip .today-tag { font-size: 9px; line-height: 1.1; }
   .head-sticky .strip { padding-bottom: 0; }
   .head-sticky .controls { margin: 4px 0 0; }
   .head-sticky .controls .pill { padding: 4px 9px; font-size: 12px; line-height: 1.25; }
   .head-sticky .coupang-search-bar { margin-top: 0; }
-  /* 스크롤을 내리면 브랜드 헤더(제목·공유) 줄을 부드럽게 접어 핵심 조작만 남긴다.
-     display:none 대신 max-height·opacity·transform·margin을 transition으로 줄여
-     높이가 서서히 줄고, 접히는 동안 펼쳐지는 높이(--hero-top-h, JS가 실측)를 그대로 따라간다 */
-  .head-sticky .hero-top {
-    overflow: hidden;
-    max-height: var(--hero-top-h, 48px);
-    margin-bottom: 4px;
+
+  /* 제목·공유 줄(.hero-top)은 고정(sticky) 컨테이너 밖 — 문서 맨 위의 일반 흐름에 둔다.
+     스크롤하면 다른 본문과 똑같이 손가락 속도 1:1로 화면 위로 밀려 사라지고,
+     위로 올리면 1:1로 다시 내려온다. 높이 애니메이션·JS 클래스 토글·임계값 없음.
+     현재 탭(html[data-view])의 것 하나만 보여준다. */
+  .hero-top.page-hero-top {
+    display: none;
+    background: linear-gradient(135deg, var(--brand-soft), var(--card) 72%);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 5px 9px 6px;
+    margin-bottom: 6px;
+    box-shadow: var(--shadow);
     gap: 4px 6px;
-    opacity: 1;
-    transform: translateY(0);
-    visibility: visible;
-    will-change: max-height, opacity, transform;
-    transition: max-height .24s cubic-bezier(.22, 1, .36, 1),
-                margin-bottom .24s cubic-bezier(.22, 1, .36, 1),
-                padding-top .24s cubic-bezier(.22, 1, .36, 1),
-                padding-bottom .24s cubic-bezier(.22, 1, .36, 1),
-                opacity .18s ease-out,
-                transform .24s cubic-bezier(.22, 1, .36, 1),
-                visibility 0s linear 0s;
   }
-  html.scrolled .head-sticky .hero-top {
-    max-height: 0;
-    margin-bottom: 0;
-    padding-top: 0;
-    padding-bottom: 0;
-    opacity: 0;
-    transform: translateY(-4px);
-    visibility: hidden;
-    pointer-events: none;
-    transition: max-height .24s cubic-bezier(.22, 1, .36, 1),
-                margin-bottom .24s cubic-bezier(.22, 1, .36, 1),
-                padding-top .24s cubic-bezier(.22, 1, .36, 1),
-                padding-bottom .24s cubic-bezier(.22, 1, .36, 1),
-                opacity .16s ease-out,
-                transform .24s cubic-bezier(.22, 1, .36, 1),
-                visibility 0s linear .24s;
+  html[data-view="menu"] .hero-top[data-hero="menu"],
+  html[data-view="bus"] .hero-top[data-hero="bus"],
+  html[data-view="night"] .hero-top[data-hero="night"],
+  html[data-view="deals"] .hero-top[data-hero="deals"] { display: flex; }
+  .hero-top.page-hero-top h1 {
+    font-family: 'Do Hyeon', 'Jua', 'Pretendard', sans-serif;
+    font-size: 13.5px;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    line-height: 1.18;
   }
-  html.scrolled .head-sticky { padding-top: 2px; padding-bottom: 3px; }
+  .hero-top.page-hero-top .ver-badge { font-size: 9.5px; padding: 2px 6px; line-height: 1.2; }
+  .hero-top.page-hero-top .share-btn { font-size: 10px; padding: 3px 7px; }
   @media (max-width: 520px) {
-    .head-sticky .ver-badge { display: none; }
     .head-sticky .hero { padding: 4px 8px 5px; }
-    .head-sticky .hero h1 { font-size: 13px; }
-    .head-sticky .hero-top { margin-bottom: 3px; }
+    .hero-top.page-hero-top { padding: 4px 8px 5px; }
+    .hero-top.page-hero-top h1 { font-size: 13px; }
+    .hero-top.page-hero-top .ver-badge { display: none; }
   }
 
   /* ── 🌙 새벽 탭 ── */
   /* 상단 고정 헤더를 슬림하게: 모바일에서 스크롤할 때 본문 카드를 덜 가리도록 */
   #view-night .head-sticky { padding: 2px 12px 3px; margin-bottom: 6px; }
   #view-night .head-sticky .hero { padding: 4px 8px 5px; border-radius: 12px; }
-  #view-night .head-sticky .hero-top { margin-bottom: 3px; }
-  /* 새벽 탭 hero-top 규칙(위)이 접힘 시 margin-bottom:0을 덮지 않도록 동일 특이도로 명시 */
-  html.scrolled #view-night .head-sticky .hero-top { margin-bottom: 0; }
   #view-night .night-search { margin-top: 0; }
   #view-night .night-status { margin-top: 4px; gap: 4px; }
   #view-night .night-status .pill { font-size: 11px; padding: 3px 8px; line-height: 1.2; }
@@ -1298,6 +1282,31 @@
 </head>
 <body>
   <div class="top-cover" id="topCover" aria-hidden="true"></div>
+
+  <!-- 제목·공유 줄: 고정(sticky) 컨테이너 밖 — 문서 맨 위의 일반 흐름.
+       스크롤하면 손가락 속도 1:1로 화면 위로 밀려 사라지고, 위로 올리면 1:1로 다시 내려온다.
+       현재 탭(html[data-view])의 것 하나만 보인다. -->
+  <div class="hero-top page-hero-top" data-hero="menu">
+    <h1>🍱 지곡 주간 식단 비교</h1>
+    <span class="ver-badge">1·4공장 vs 3공장</span>
+    <button class="share-btn" type="button" data-share aria-label="지곡픽을 동료에게 공유하기">🔗 공유</button>
+  </div>
+  <div class="hero-top page-hero-top" data-hero="bus">
+    <h1>🚌 지곡 통근버스 노선도</h1>
+    <span class="ver-badge">현대트랜시스 · '26. 11/2 부</span>
+    <button class="share-btn" type="button" data-share aria-label="지곡픽을 동료에게 공유하기">🔗 공유</button>
+  </div>
+  <div class="hero-top page-hero-top" data-hero="night">
+    <h1>🌙 서산 새벽 식당</h1>
+    <span class="ver-badge" id="nightUpdated">불러오는 중</span>
+    <button class="share-btn" type="button" data-share aria-label="지곡픽을 동료에게 공유하기">🔗 공유</button>
+  </div>
+  <div class="hero-top page-hero-top" data-hero="deals">
+    <h1>🛒 오늘의 쿠팡 최저가 핫딜</h1>
+    <span class="ver-badge" id="dealsUpdated">업데이트 중</span>
+    <button class="share-btn" type="button" data-share aria-label="지곡픽을 동료에게 공유하기">🔗 공유</button>
+  </div>
+
   <div class="top-nav" id="topNav">
     <button class="nav-btn active" data-view="menu">🍱 식단</button>
     <button class="nav-btn" data-view="bus">🚌 버스</button>
@@ -1317,11 +1326,6 @@
   <section id="view-bus" class="view">
     <div class="head-sticky">
       <div class="hero">
-        <div class="hero-top">
-          <h1>🚌 지곡 통근버스 노선도</h1>
-          <span class="ver-badge">현대트랜시스 · '26. 11/2 부</span>
-          <button class="share-btn" type="button" data-share aria-label="지곡픽을 동료에게 공유하기">🔗 공유</button>
-        </div>
         <div class="search-wrap">
           <span class="search-icon">🔍</span>
           <input id="q" class="search-input" type="search" placeholder="정류장 이름 검색 (예: 코아루, 서산CGV, 힐스테이트, 당진)">
@@ -1369,11 +1373,6 @@
   <section id="view-menu" class="view active">
     <div class="head-sticky">
       <div class="hero">
-        <div class="hero-top">
-          <h1>🍱 지곡 주간 식단 비교</h1>
-          <span class="ver-badge">1·4공장 vs 3공장</span>
-          <button class="share-btn" type="button" data-share aria-label="지곡픽을 동료에게 공유하기">🔗 공유</button>
-        </div>
         <div class="strip" id="dateStrip"></div>
       </div>
       <div class="controls">
@@ -1413,11 +1412,6 @@
   <section id="view-deals" class="view">
     <div class="head-sticky">
       <div class="hero">
-        <div class="hero-top">
-          <h1>🛒 오늘의 쿠팡 최저가 핫딜</h1>
-          <span class="ver-badge" id="dealsUpdated">업데이트 중</span>
-          <button class="share-btn" type="button" data-share aria-label="지곡픽을 동료에게 공유하기">🔗 공유</button>
-        </div>
         <div class="coupang-search-bar">
           <span class="cs-ico">🔍</span>
           <input id="dealSearchInput" type="search" placeholder="쿠팡에서 검색하세요!" autocomplete="off">
@@ -1446,11 +1440,6 @@
   <section id="view-night" class="view">
     <div class="head-sticky">
       <div class="hero">
-        <div class="hero-top">
-          <h1>🌙 서산 새벽 식당</h1>
-          <span class="ver-badge" id="nightUpdated">불러오는 중</span>
-          <button class="share-btn" type="button" data-share aria-label="지곡픽을 동료에게 공유하기">🔗 공유</button>
-        </div>
         <div class="search-wrap night-search">
           <span class="search-icon">🔍</span>
           <input id="nightQ" class="search-input" type="search" placeholder="가게명·메뉴·동네 검색 (예: 순대, 국밥, 예천)" autocomplete="off" enterkeyhint="search">
@@ -2855,97 +2844,38 @@ function setNavH() {
   const n = document.getElementById('topNav');
   if (n) document.documentElement.style.setProperty('--nav-h', n.offsetHeight + 'px');
 }
-setNavH();
-window.addEventListener('load', setNavH);
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(setNavH);
-window.addEventListener('resize', setNavH);
-window.addEventListener('orientationchange', () => setTimeout(setNavH, 120));
-// 탭바가 상단에 고정된 동안, 화면 맨 위부터 헤더 하단(+하단 페이드 6px)까지
-// 불투명 배경으로 덮는다 — 탭바 위·아래 틈으로 아래 카드가 비치는 것 방지
+// 탭바와 활성 탭의 날짜/필터/검색 헤더가 화면 맨 위에 붙어 있는 동안,
+// 화면 맨 위부터 고정바 하단(+하단 페이드 6px)까지 불투명 배경으로 덮는다.
+// 고정바 높이는 스크롤과 무관하게 항상 일정하므로 --cover-h도 고정값이다.
+// (제목·공유 줄은 고정바 밖 일반 흐름으로 빠져 있어 여기 높이에 들어오지 않는다)
 function setTopCover() {
   const cover = document.getElementById('topCover');
   const nav = document.getElementById('topNav');
   const hs = document.querySelector('.view.active .head-sticky');
   if (!cover || !nav || !hs) return;
+  const navH = nav.offsetHeight;
   const nr = nav.getBoundingClientRect();
   const hr = hs.getBoundingClientRect();
+  // 탭바가 상단에 고정됐고, 헤더가 그 바로 아래(탭바 높이)에 닿아 있을 때만 덮는다.
+  // 헤더가 아직 아래에서 올라오는 중이면 덮지 않는다(그 구간은 본문이 자연스럽게 지나간다).
   let h = 0;
-  if (nr.top <= 0.5) h = Math.max(0, Math.ceil(Math.max(nr.bottom, hr.bottom) + 6));
+  if (nr.top <= 0.5 && hr.top <= navH + 0.5) h = Math.ceil(Math.max(navH, hr.bottom) + 6);
   document.documentElement.style.setProperty('--cover-h', h + 'px');
-}
-// 상단 고정 헤더의 제목·공유 줄(.hero-top) 접기/펴기
-// - 히스테리시스: scrollY > 96 에서 접고, scrollY < 28 로 내려와야만 다시 편다
-//   (80px 경계 부근에서 살짝 위아래로 움직여도 접기/펴기가 반복되지 않는다)
-// - scroll 이벤트는 passive + requestAnimationFrame 쓰로틀
-// - 접기 높이는 CSS max-height transition으로 서서히 줄어 본문이 툭 튀지 않고,
-//   그동안 --cover-h도 매 프레임 실측해 불투명 커버가 헤더를 정확히 따라간다
-const HEADER_COLLAPSE_Y = 96;
-const HEADER_EXPAND_Y = 28;
-const HEADER_TRANSITION_MS = 260;
-let stickyScrolled = null;
-let scrollRafPending = false;
-let coverRafActive = false;
-let coverRafUntil = 0;
-// hero-top의 실제 펼친 높이를 측정해 max-height 기준값(--hero-top-h)으로 넣는다
-// (숨은 탭은 높이가 0이라 건너뛰고, 탭 전환·리사이즈·폰트 로드 때 다시 잰다.
-//  scrollHeight는 공유 버튼 안 이모지 overflow 때문에 실제 높이보다 크게 나와서
-//  잠깐 max-height:none으로 재고 바로 되돌리는 방식으로 잰다 — 같은 작업 안이라 화면엔 안 보인다)
-function measureHeroTops() {
-  document.querySelectorAll('.head-sticky .hero-top').forEach(el => {
-    const prev = el.style.maxHeight;
-    el.style.maxHeight = 'none';
-    const h = el.getBoundingClientRect().height;
-    el.style.maxHeight = prev;
-    if (h > 0) el.style.setProperty('--hero-top-h', (Math.round((h + 0.5) * 10) / 10) + 'px');
-  });
 }
 function refreshHeaderMetrics() {
   setNavH();
-  measureHeroTops();
   setTopCover();
 }
-// 헤더 접기/펴기 transition이 진행되는 동안 커버 높이를 매 프레임 다시 계산
-function pumpCoverDuringTransition() {
-  if (coverRafActive) return;
-  coverRafActive = true;
-  const tick = () => {
-    setTopCover();
-    if (performance.now() < coverRafUntil) requestAnimationFrame(tick);
-    else coverRafActive = false;
-  };
-  requestAnimationFrame(tick);
-}
-function updateScrolledState() {
-  const y = window.scrollY;
-  let next = stickyScrolled;
-  if (next === null) next = y > HEADER_COLLAPSE_Y;
-  else if (next) { if (y < HEADER_EXPAND_Y) next = false; }
-  else if (y > HEADER_COLLAPSE_Y) next = true;
-  if (next !== stickyScrolled) {
-    const first = stickyScrolled === null;
-    stickyScrolled = next;
-    document.documentElement.classList.toggle('scrolled', next);
-    if (!first) coverRafUntil = performance.now() + HEADER_TRANSITION_MS + 60;
-  }
-  setTopCover();
-  if (performance.now() < coverRafUntil) pumpCoverDuringTransition();
-}
-function onHeaderScroll() {
-  if (scrollRafPending) return;
-  scrollRafPending = true;
-  requestAnimationFrame(() => {
-    scrollRafPending = false;
-    updateScrolledState();
-  });
-}
-window.addEventListener('scroll', onHeaderScroll, { passive: true });
+// 스크롤 이벤트는 브라우저가 프레임당 한 번으로 제한해 주고, setTopCover는 값이 바뀔 때만(고정 시작·해제) 문제되는 가벼운 계산이라
+// rAF를 한 번 더 거치지 않고 바로 갱신한다 (지연 없는 커버 높이)
+setNavH();
+setTopCover();
+window.addEventListener('scroll', setTopCover, { passive: true });
 window.addEventListener('resize', refreshHeaderMetrics);
 window.addEventListener('orientationchange', () => setTimeout(refreshHeaderMetrics, 120));
 window.addEventListener('load', refreshHeaderMetrics);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(refreshHeaderMetrics);
-measureHeroTops();
-updateScrolledState();
-setTopCover();
+
 // 상단 메인 탭 전환 (새로고침해도 현재 탭 유지 · 해시 없는 기본 주소로 들어오면 항상 식단)
 function activateView(view, updateHash) {
   const btn = document.querySelector(`.nav-btn[data-view="${view}"]`);
@@ -2955,6 +2885,8 @@ function activateView(view, updateHash) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   btn.classList.add('active');
   panel.classList.add('active');
+  // 제목·공유 줄은 탭마다 고정바 밖에 따로 있어, 지금 탭의 것만 보이게 표시한다
+  document.documentElement.dataset.view = view;
   if (updateHash && history.replaceState) {
     history.replaceState(null, '', '#' + view);
   }
@@ -2963,7 +2895,7 @@ function activateView(view, updateHash) {
   // (스크립트 로드 중 #night 로 바로 열린 경우를 대비해 다음 프레임으로 미룬다)
   if (view === 'night') requestAnimationFrame(() => { if (typeof renderNight === 'function') renderNight(); });
   if (view === 'menu') requestAnimationFrame(() => centerDateChip(dateStrip.querySelector('.date-chip.active'), false));
-  requestAnimationFrame(() => { measureHeroTops(); setTopCover(); });
+  requestAnimationFrame(() => { setTopCover(); });
 }
 document.querySelectorAll('.nav-btn').forEach(btn => {
   btn.addEventListener('click', () => activateView(btn.dataset.view, true));
