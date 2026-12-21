@@ -82,9 +82,8 @@
     background: var(--bg);
     color: var(--text);
     line-height: 1.45;
-    /* 상단: standalone PWA(edge-to-edge)에서 시스템 상태 표시줄에 가리지 않도록 safe-area-inset-top 포함
-       하단: 우측 하단 플로팅 공유 버튼(높이 44px + 여백 18px)에 마지막 콘텐츠가 가리지 않도록 여백 확보 */
-    padding: calc(12px + env(safe-area-inset-top, 0px)) 12px calc(84px + env(safe-area-inset-bottom, 0px));
+    /* 상단: standalone PWA(edge-to-edge)에서 시스템 상태 표시줄에 가리지 않도록 safe-area-inset-top 포함 */
+    padding: calc(12px + env(safe-area-inset-top, 0px)) 12px calc(32px + env(safe-area-inset-bottom, 0px));
     max-width: 1020px;
     margin: 0 auto;
   }
@@ -1044,45 +1043,36 @@
     border-radius: 12px;
     cursor: pointer;
   }
-  /* 동료에게 공유 — 화면 우측 하단 플로팅 버튼(FAB)
-     스크롤 위치·탭 전환·PWA standalone 여부와 무관하게 항상 화면에 고정된다.
-     z-index 70: 상단 고정바(60)·헤더(45)보다 위, 모달(9999·10001·10002)·토스트(10001)보다 아래 */
+  /* 동료에게 공유 */
   .share-btn {
-    position: fixed;
-    right: calc(16px + env(safe-area-inset-right, 0px));
-    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
-    z-index: 70;
+    margin-left: auto;
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: 5px;
-    min-height: 44px;
-    padding: 0 16px;
+    gap: 4px;
     border: 1px solid var(--brand);
-    background: var(--brand);
-    color: #ffffff;
-    font-size: 13px;
+    background: var(--brand-soft);
+    color: var(--brand-text);
+    font-size: 11px;
     font-weight: 800;
-    line-height: 1;
+    line-height: 1.2;
+    padding: 5px 9px;
     border-radius: 999px;
-    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.28);
     cursor: pointer;
     white-space: nowrap;
     -webkit-tap-highlight-color: transparent;
     transition: transform 0.12s, background 0.12s;
   }
   .share-btn:active { transform: scale(0.94); }
-  .share-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
-  @media (prefers-color-scheme: dark) {
-    .share-btn { color: #0d1117; }
-  }
+  /* 보이는 크기는 그대로, 손가락 터치 영역만 넓힌다 */
+  .share-btn::after { content: ''; position: absolute; inset: -9px; }
+  .share-btn { position: relative; }
+  .share-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
   .toast {
     position: fixed;
     left: 12px;
     right: 12px;
     margin: 0 auto;
-    /* 우측 하단 플로팅 공유 버튼 위로 띄워 겹치지 않게 한다 */
-    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(22px + env(safe-area-inset-bottom, 0px));
     transform: translateY(14px);
     width: fit-content;
     max-width: calc(100vw - 32px);
@@ -1184,6 +1174,7 @@
     line-height: 1.18;
   }
   .hero-top.page-hero-top .ver-badge { font-size: 9.5px; padding: 2px 6px; line-height: 1.2; }
+  .hero-top.page-hero-top .share-btn { font-size: 10px; padding: 3px 7px; }
   @media (max-width: 520px) {
     .head-sticky .hero { padding: 4px 8px 5px; }
     .hero-top.page-hero-top { padding: 4px 8px 5px; }
@@ -1308,18 +1299,22 @@
   <div class="hero-top page-hero-top" data-hero="menu">
     <h1>🍱 지곡 주간 식단 비교</h1>
     <span class="ver-badge">1·4공장 vs 3공장</span>
+    <button class="share-btn" type="button" data-share aria-label="지곡픽을 동료에게 공유하기">🔗 공유</button>
   </div>
   <div class="hero-top page-hero-top" data-hero="bus">
     <h1>🚌 지곡 통근버스 노선도</h1>
     <span class="ver-badge">현대트랜시스 · '26. 11/2 부</span>
+    <button class="share-btn" type="button" data-share aria-label="지곡픽을 동료에게 공유하기">🔗 공유</button>
   </div>
   <div class="hero-top page-hero-top" data-hero="night">
     <h1>🌙 서산 새벽 식당</h1>
     <span class="ver-badge" id="nightUpdated">불러오는 중</span>
+    <button class="share-btn" type="button" data-share aria-label="지곡픽을 동료에게 공유하기">🔗 공유</button>
   </div>
   <div class="hero-top page-hero-top" data-hero="deals">
     <h1>🛒 오늘의 쿠팡 최저가 핫딜</h1>
     <span class="ver-badge" id="dealsUpdated">업데이트 중</span>
+    <button class="share-btn" type="button" data-share aria-label="지곡픽을 동료에게 공유하기">🔗 공유</button>
   </div>
 
   <div class="top-nav" id="topNav">
@@ -4625,9 +4620,6 @@ document.querySelectorAll('.code-chip').forEach(btn => {
   window.shareJigok = shareJigok;
 })();
 </script>
-<!-- 화면 우측 하단 플로팅 공유 버튼: 스크롤·탭 전환과 무관하게 항상 표시.
-     [data-share] 속성으로 위 공유 스크립트(shareJigok)와 자동 연동된다. -->
-<button class="share-btn" type="button" data-share aria-label="지곡픽을 동료에게 공유하기">🔗 공유</button>
 <div id="foodModal" class="food-modal" role="dialog" aria-modal="true" aria-labelledby="foodTitle" aria-hidden="true">
   <div class="food-sheet">
     <div class="food-head">
