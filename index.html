@@ -4414,7 +4414,18 @@ function initA2HS() {
   }
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    const hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController) return;
+      try {
+        if (sessionStorage.getItem('jigok_sw_reloaded_20261221b') === '1') return;
+        sessionStorage.setItem('jigok_sw_reloaded_20261221b', '1');
+      } catch (e) { return; }
+      window.location.reload();
+    });
+    navigator.serviceWorker.register('sw.js?v=20261221-b', { updateViaCache: 'none' })
+      .then(reg => { reg.update().catch(() => {}); })
+      .catch(() => {});
   }
 
   let deferredPrompt = null;
