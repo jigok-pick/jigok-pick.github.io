@@ -1044,7 +1044,7 @@
     cursor: pointer;
   }
   /* 동료에게 공유 */
-  .share-btn {
+  .jg-link-btn {
     margin-left: auto;
     display: inline-flex;
     align-items: center;
@@ -1059,14 +1059,15 @@
     border-radius: 999px;
     cursor: pointer;
     white-space: nowrap;
+    flex-shrink: 0;
     -webkit-tap-highlight-color: transparent;
     transition: transform 0.12s, background 0.12s;
   }
-  .share-btn:active { transform: scale(0.94); }
+  .jg-link-btn:active { transform: scale(0.94); }
   /* 보이는 크기는 그대로, 손가락 터치 영역만 넓힌다 */
-  .share-btn::after { content: ''; position: absolute; inset: -9px; }
-  .share-btn { position: relative; }
-  .share-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .jg-link-btn::after { content: ''; position: absolute; inset: -9px; }
+  .jg-link-btn { position: relative; }
+  .jg-link-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
   .toast {
     position: fixed;
     left: 12px;
@@ -1174,7 +1175,7 @@
     line-height: 1.18;
   }
   .hero-top.page-hero-top .ver-badge { font-size: 9.5px; padding: 2px 6px; line-height: 1.2; }
-  .hero-top.page-hero-top .share-btn { font-size: 10px; padding: 3px 7px; }
+  .hero-top.page-hero-top .jg-link-btn { font-size: 10px; padding: 3px 7px; }
   @media (max-width: 520px) {
     .head-sticky .hero { padding: 4px 8px 5px; }
     .hero-top.page-hero-top { padding: 4px 8px 5px; }
@@ -1299,22 +1300,22 @@
   <div class="hero-top page-hero-top" data-hero="menu">
     <h1>🍱 지곡 주간 식단 비교</h1>
     <span class="ver-badge">1·4공장 vs 3공장</span>
-    <button class="share-btn" type="button" data-share aria-label="지곡픽을 동료에게 공유하기">🔗 공유</button>
+    <button class="jg-link-btn" type="button" data-jg-link aria-label="지곡픽을 동료에게 공유하기">🔗 공유</button>
   </div>
   <div class="hero-top page-hero-top" data-hero="bus">
     <h1>🚌 지곡 통근버스 노선도</h1>
     <span class="ver-badge">현대트랜시스 · '26. 11/2 부</span>
-    <button class="share-btn" type="button" data-share aria-label="지곡픽을 동료에게 공유하기">🔗 공유</button>
+    <button class="jg-link-btn" type="button" data-jg-link aria-label="지곡픽을 동료에게 공유하기">🔗 공유</button>
   </div>
   <div class="hero-top page-hero-top" data-hero="night">
     <h1>🌙 서산 새벽 식당</h1>
     <span class="ver-badge" id="nightUpdated">불러오는 중</span>
-    <button class="share-btn" type="button" data-share aria-label="지곡픽을 동료에게 공유하기">🔗 공유</button>
+    <button class="jg-link-btn" type="button" data-jg-link aria-label="지곡픽을 동료에게 공유하기">🔗 공유</button>
   </div>
   <div class="hero-top page-hero-top" data-hero="deals">
     <h1>🛒 오늘의 쿠팡 최저가 핫딜</h1>
     <span class="ver-badge" id="dealsUpdated">업데이트 중</span>
-    <button class="share-btn" type="button" data-share aria-label="지곡픽을 동료에게 공유하기">🔗 공유</button>
+    <button class="jg-link-btn" type="button" data-jg-link aria-label="지곡픽을 동료에게 공유하기">🔗 공유</button>
   </div>
 
   <div class="top-nav" id="topNav">
@@ -4418,12 +4419,12 @@ function initA2HS() {
     navigator.serviceWorker.addEventListener('controllerchange', () => {
       if (!hadController) return;
       try {
-        if (sessionStorage.getItem('jigok_sw_reloaded_20261221b') === '1') return;
-        sessionStorage.setItem('jigok_sw_reloaded_20261221b', '1');
+        if (sessionStorage.getItem('jigok_sw_reloaded_20261222a') === '1') return;
+        sessionStorage.setItem('jigok_sw_reloaded_20261222a', '1');
       } catch (e) { return; }
       window.location.reload();
     });
-    navigator.serviceWorker.register('sw.js?v=20261221-b', { updateViaCache: 'none' })
+    navigator.serviceWorker.register('sw.js?v=20261222-a', { updateViaCache: 'none' })
       .then(reg => { reg.update().catch(() => {}); })
       .catch(() => {});
   }
@@ -4622,7 +4623,7 @@ document.querySelectorAll('.code-chip').forEach(btn => {
   }
 
   document.addEventListener('click', function (e) {
-    const btn = e.target && e.target.closest ? e.target.closest('[data-share]') : null;
+    const btn = e.target && e.target.closest ? e.target.closest('[data-jg-link]') : null;
     if (!btn) return;
     e.preventDefault();
     shareJigok();
