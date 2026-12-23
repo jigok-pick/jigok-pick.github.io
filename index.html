@@ -275,29 +275,41 @@
     font-size: 13px; font-weight: 600; cursor: pointer;
   }
   .pill.active { background: var(--text); color: var(--bg); border-color: var(--text); }
-  /* 식사 탭 6개 — 이모지 없이 컴팩트하게 1줄 균등 배치(가로 스크롤 없음) */
+  /* 식사 탭 6개 — 글자 길이에 맞춰 유동 배분(flex) + 작은 이모지, 1줄(가로 스크롤 없음) */
   #mealStrip {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: nowrap;
     gap: 4px;
     overflow-x: visible;
     padding-bottom: 0;
   }
   #mealStrip .pill {
+    flex: 1 1 auto;
     min-width: 0;
-    padding: 4px 2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 4px 7px;
     font-size: 11.5px;
     line-height: 1.25;
     text-align: center;
     white-space: nowrap;
   }
+  #mealStrip .pill .em {
+    font-size: 11px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
   @media (max-width: 379px) {
     #mealStrip { gap: 3px; }
-    #mealStrip .pill { font-size: 11px; padding: 4px 1px; letter-spacing: -.3px; }
+    #mealStrip .pill { font-size: 11px; padding: 4px 4px; letter-spacing: -.2px; gap: 1px; }
+    #mealStrip .pill .em { font-size: 10.5px; }
   }
   @media (max-width: 339px) {
-    #mealStrip { gap: 2px; }
-    #mealStrip .pill { font-size: 10.5px; padding: 4px 0; }
+    #mealStrip { gap: 3px; }
+    #mealStrip .pill { font-size: 11px; padding: 4px 5px; letter-spacing: -.2px; }
+    #mealStrip .pill .em { display: none; }
   }
   .dir-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .dir-pills { display: flex; gap: 6px; }
@@ -1464,11 +1476,11 @@
       <div class="controls">
         <div class="strip" id="mealStrip">
           <button class="pill active" data-meal="all">전체</button>
-          <button class="pill" data-meal="bf">조식</button>
-          <button class="pill" data-meal="lu">중식</button>
-          <button class="pill" data-meal="dn">석식</button>
-          <button class="pill" data-meal="nl">야중식</button>
-          <button class="pill" data-meal="to">Take Out</button>
+          <button class="pill" data-meal="bf"><span class="em" aria-hidden="true">🌅</span>조식</button>
+          <button class="pill" data-meal="lu"><span class="em" aria-hidden="true">☀️</span>중식</button>
+          <button class="pill" data-meal="dn"><span class="em" aria-hidden="true">🌙</span>석식</button>
+          <button class="pill" data-meal="nl"><span class="em" aria-hidden="true">🌃</span>야중식</button>
+          <button class="pill" data-meal="to"><span class="em" aria-hidden="true">🥪</span>Take Out</button>
         </div>
       </div>
     </div>
@@ -4394,7 +4406,7 @@ function initA2HS() {
       } catch (e) { return; }
       window.location.reload();
     });
-    navigator.serviceWorker.register('sw.js?v=20261223-c', { updateViaCache: 'none' })
+    navigator.serviceWorker.register('sw.js?v=20261223-d', { updateViaCache: 'none' })
       .then(reg => { reg.update().catch(() => {}); })
       .catch(() => {});
   }
