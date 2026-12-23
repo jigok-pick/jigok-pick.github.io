@@ -403,6 +403,41 @@
     align-items: center;
     gap: 6px;
   }
+  /* Take Out 제목 옆 식당코드(탭해서 복사) — 390px에서도 제목과 한 줄에 들어간다 */
+  .meal-title.to-title {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    row-gap: 5px;
+  }
+  .to-title .to-name { flex-shrink: 0; }
+  .to-codes {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    margin-left: auto;
+    min-width: 0;
+  }
+  .to-code-cap {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    line-height: 1;
+    letter-spacing: -.2px;
+  }
+  .to-code-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .to-codes .code-chip {
+    font-size: 10.5px;
+    padding: 3px 6px;
+  }
+  @media (max-width: 379px) {
+    .to-title .to-name { font-size: 14px; }
+    .to-codes .code-chip { font-size: 10px; padding: 2px 5px; }
+  }
   .compare-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -3546,8 +3581,8 @@ document.addEventListener('keydown', e => {
 });
 
 /* ── 공장 배지 앱 바로가기 ──
-   식단 카드(일반 메뉴·Take Out 모두) 상단의 `1·4공장`(현대그린푸드 H-Cafeteria)와
-   `3공장`(삼성웰스토리 웰스토리플러스 welstory+) 배지를 누르면 해당 급식 앱을 연다.
+   Take Out 카드 상단의 `1·4공장`(현대그린푸드 H-Cafeteria)와 `3공장`(삼성웰스토리 웰스토리플러스 welstory+)
+   배지만 링크(↗)로 두고, 누르면 해당 급식 앱을 연다. 일반 식단 카드는 링크 없는 정적 배지다.
    Android 는 intent(미설치 시 Play 스토어 fallback), iOS 는 App Store, PC 는 Play 스토어 새 탭. */
 const PLANT_APPS = {
   p14: { name: 'H-Cafeteria 현대그린푸드', pkg: 'com.ehyundai.greenfood', ios: 'https://apps.apple.com/kr/app/h-cafeteria/id1316351839', ico: 'hcafeteria' },
@@ -3570,6 +3605,19 @@ function plantBadgeHtml(plant) {
   const blank = !/Android/i.test(ua) && !/iPhone|iPad|iPod/i.test(ua) ? ' target="_blank" rel="noopener noreferrer"' : '';
   return `<a class="plant-head plant-link ${plant}" href="${escAttr(plantAppHref(plant))}" data-app="${plant}" aria-label="${escAttr(label)}" title="${escAttr(label)}"${blank}><img class="app-ico" src="assets/${a.ico}.png" alt="">${plant === 'p3' ? '3공장' : '1·4공장'}<span class="plant-go" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.8 8.8 3.2M4.6 3.2h4.2v4.2"/></svg></span></a>`;
 }
+// 일반 식단 카드 상단 배지(링크 없는 정적 표시)
+function plantStaticBadgeHtml(plant) {
+  const a = PLANT_APPS[plant];
+  return `<span class="plant-head ${plant}"><img class="app-ico" src="assets/${a.ico}.png" alt="">${plant === 'p3' ? '3공장' : '1·4공장'}</span>`;
+}
+// Take Out 제목 옆 식당코드 — 숨겨진 원본 .code-bar 의 값·문구를 그대로 재사용한다
+function takeoutCodeHtml() {
+  const chips = [...document.querySelectorAll('.code-bar .code-chip')].map(b => {
+    const code = b.dataset.code, label = b.dataset.label;
+    return `<button type="button" class="code-chip mono" data-code="${escAttr(code)}" data-label="${escAttr(label)}" aria-label="식당코드 ${escAttr(label)} ${escAttr(code)} 복사" title="눌러서 복사">${b.textContent}</button>`;
+  }).join('');
+  return `<div class="to-codes" role="group" aria-label="식당코드"><span class="to-code-cap">식당코드</span><div class="to-code-row">${chips}</div></div>`;
+}
 
 function renderMenu(doSync = true) {
   const day = MENUS[menuState.date];
@@ -3588,20 +3636,24 @@ function renderMenu(doSync = true) {
     keysToSync.push(k14, k3);
     const v14 = getVote(k14), v3 = getVote(k3);
     const p14On = isMyPick(k14), p3On = isMyPick(k3);
+    // 앱 바로가기(↗) 배지는 Take Out 카드에만 — 일반 식단 카드는 링크 없는 정적 배지
+    const isTo = s.key === 'to';
+    const badge = plant => isTo ? plantBadgeHtml(plant) : plantStaticBadgeHtml(plant);
+    const titleHtml = isTo ? `<span class="to-name">${s.title}</span>${takeoutCodeHtml()}` : s.title;
     return `
     <div class="meal-section">
-      <div class="meal-title">${s.title}</div>
+      <div class="meal-title${isTo ? ' to-title' : ''}">${titleHtml}</div>
       <div class="compare-grid">
         <div class="plant-col">
           <div class="plant-head-row">
-            ${plantBadgeHtml('p14')}
+            ${badge('p14')}
             <button class="thumb-btn${p14On ? ' picked' : ''}" data-vkey="${k14}">👍 <span class="mono">${v14}</span></button>
           </div>
           ${renderCorners(day.p14[s.key], s.key, 'p14', s.short)}
         </div>
         <div class="plant-col">
           <div class="plant-head-row">
-            ${plantBadgeHtml('p3')}
+            ${badge('p3')}
             <button class="thumb-btn${p3On ? ' picked' : ''}" data-vkey="${k3}">👍 <span class="mono">${v3}</span></button>
           </div>
           ${renderCorners(day.p3[s.key], s.key, 'p3', s.short)}
@@ -4383,7 +4435,7 @@ function initA2HS() {
       } catch (e) { return; }
       window.location.reload();
     });
-    navigator.serviceWorker.register('sw.js?v=20261223-a', { updateViaCache: 'none' })
+    navigator.serviceWorker.register('sw.js?v=20261223-b', { updateViaCache: 'none' })
       .then(reg => { reg.update().catch(() => {}); })
       .catch(() => {});
   }
@@ -4431,21 +4483,22 @@ function initA2HS() {
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initA2HS);
 else initA2HS();
 
-document.querySelectorAll('.code-chip').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const code = btn.dataset.code;
-    const label = btn.dataset.label;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(code).catch(() => {});
-    }
-    btn.classList.add('copied');
-    btn.textContent = `${label} 복사됨 ✓`;
-    clearTimeout(btn._t);
-    btn._t = setTimeout(() => {
-      btn.classList.remove('copied');
-      btn.textContent = `${label} ${code}`;
-    }, 1500);
-  });
+// 식당코드는 renderMenu 가 다시 그리므로 위임으로 받는다(숨겨진 원본 .code-bar 칩도 동일하게 동작)
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.code-chip');
+  if (!btn) return;
+  const code = btn.dataset.code;
+  const label = btn.dataset.label;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(code).catch(() => {});
+  }
+  btn.classList.add('copied');
+  btn.textContent = `${label} 복사됨 ✓`;
+  clearTimeout(btn._t);
+  btn._t = setTimeout(() => {
+    btn.classList.remove('copied');
+    btn.textContent = `${label} ${code}`;
+  }, 1500);
 });
 </script>
 <script>
