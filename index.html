@@ -425,12 +425,39 @@
   .plant-head {
     font-size: 12px;
     font-weight: 800;
-    padding: 4px 8px;
+    padding: 4px 7px;
     border-radius: 8px;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
     white-space: nowrap;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  /* 공장 배지 = 해당 급식 앱 바로가기 */
+  .plant-link {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .08s ease, filter .08s ease;
+  }
+  .plant-link:active { transform: scale(.96); filter: brightness(.94); }
+  .plant-link:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  .plant-go {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+    margin-left: -2px;
+    opacity: .75;
+  }
+  .plant-go svg { display: block; width: 100%; height: 100%; }
+  /* 아주 좁은 화면(≤365px)에서는 👍 버튼과 겹치지 않게 배지를 살짝 줄인다 */
+  @media (max-width: 365px) {
+    .plant-head { padding: 4px 6px; gap: 3px; font-size: 11px; }
+    .plant-head .app-ico { width: 14px; height: 14px; }
+    .plant-go { width: 8px; height: 8px; margin-left: -1px; }
   }
   .app-ico {
     width: 16px;
@@ -3518,6 +3545,32 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeFoodPhoto();
 });
 
+/* ── 공장 배지 앱 바로가기 ──
+   식단 카드(일반 메뉴·Take Out 모두) 상단의 `1·4공장`(현대그린푸드 H-Cafeteria)와
+   `3공장`(삼성웰스토리 웰스토리플러스 welstory+) 배지를 누르면 해당 급식 앱을 연다.
+   Android 는 intent(미설치 시 Play 스토어 fallback), iOS 는 App Store, PC 는 Play 스토어 새 탭. */
+const PLANT_APPS = {
+  p14: { name: 'H-Cafeteria 현대그린푸드', pkg: 'com.ehyundai.greenfood', ios: 'https://apps.apple.com/kr/app/h-cafeteria/id1316351839', ico: 'hcafeteria' },
+  p3:  { name: '웰스토리플러스 welstory+', pkg: 'com.welstory.welplus',    ios: 'https://apps.apple.com/kr/app/%EC%9B%B0%EC%8A%A4%ED%86%A0%EB%A6%AC%ED%94%8C%EB%9F%AC%EC%8A%A4/id1604331561', ico: 'welstory' }
+};
+const playStoreUrl = pkg => 'https://play.google.com/store/apps/details?id=' + pkg;
+function plantAppHref(key) {
+  const a = PLANT_APPS[key];
+  const ua = navigator.userAgent || '';
+  if (/Android/i.test(ua)) {
+    return 'intent://#Intent;package=' + a.pkg + ';S.browser_fallback_url=' + encodeURIComponent(playStoreUrl(a.pkg)) + ';end';
+  }
+  if (/iPhone|iPad|iPod/i.test(ua)) return a.ios;
+  return playStoreUrl(a.pkg);
+}
+function plantBadgeHtml(plant) {
+  const a = PLANT_APPS[plant];
+  const label = a.name + ' 앱 열기';
+  const ua = navigator.userAgent || '';
+  const blank = !/Android/i.test(ua) && !/iPhone|iPad|iPod/i.test(ua) ? ' target="_blank" rel="noopener noreferrer"' : '';
+  return `<a class="plant-head plant-link ${plant}" href="${escAttr(plantAppHref(plant))}" data-app="${plant}" aria-label="${escAttr(label)}" title="${escAttr(label)}"${blank}><img class="app-ico" src="assets/${a.ico}.png" alt="">${plant === 'p3' ? '3공장' : '1·4공장'}<span class="plant-go" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.8 8.8 3.2M4.6 3.2h4.2v4.2"/></svg></span></a>`;
+}
+
 function renderMenu(doSync = true) {
   const day = MENUS[menuState.date];
   const sections = [
@@ -3541,14 +3594,14 @@ function renderMenu(doSync = true) {
       <div class="compare-grid">
         <div class="plant-col">
           <div class="plant-head-row">
-            <span class="plant-head p14"><img class="app-ico" src="assets/hcafeteria.png" alt="">1·4공장</span>
+            ${plantBadgeHtml('p14')}
             <button class="thumb-btn${p14On ? ' picked' : ''}" data-vkey="${k14}">👍 <span class="mono">${v14}</span></button>
           </div>
           ${renderCorners(day.p14[s.key], s.key, 'p14', s.short)}
         </div>
         <div class="plant-col">
           <div class="plant-head-row">
-            <span class="plant-head p3"><img class="app-ico" src="assets/welstory.png" alt="">3공장</span>
+            ${plantBadgeHtml('p3')}
             <button class="thumb-btn${p3On ? ' picked' : ''}" data-vkey="${k3}">👍 <span class="mono">${v3}</span></button>
           </div>
           ${renderCorners(day.p3[s.key], s.key, 'p3', s.short)}
@@ -3575,21 +3628,18 @@ document.getElementById('mealStrip').addEventListener('click', e => {
   btn.classList.add('active'); menuState.meal = btn.dataset.meal; renderMenu();
 });
 
-// OS별 간편식 예약 앱 링크 설정
+// OS별 간편식 예약 앱 링크 설정(숨김 막대) — 식단 배지와 같은 주소 규칙을 쓴다
 (function() {
   const ua = navigator.userAgent || '';
   const isAndroid = /Android/i.test(ua);
   const isIOS = /iPhone|iPad|iPod/i.test(ua);
   const r14 = document.getElementById('res14');
   const r3 = document.getElementById('res3');
-  if (isAndroid) {
-    r14.href = 'intent:#Intent;package=com.ehyundai.greenfood;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.ehyundai.greenfood;end';
-    r3.href = 'intent:#Intent;package=com.welstory.welplus;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.welstory.welplus;end';
+  r14.href = plantAppHref('p14');
+  r3.href = plantAppHref('p3');
+  if (isAndroid || isIOS) {
     r14.removeAttribute('target');
     r3.removeAttribute('target');
-  } else if (isIOS) {
-    r14.href = 'https://apps.apple.com/kr/app/id1316351839';
-    r3.href = 'https://apps.apple.com/kr/app/id1604331561';
   }
 })();
 
@@ -4333,7 +4383,7 @@ function initA2HS() {
       } catch (e) { return; }
       window.location.reload();
     });
-    navigator.serviceWorker.register('sw.js?v=20261222-a', { updateViaCache: 'none' })
+    navigator.serviceWorker.register('sw.js?v=20261223-a', { updateViaCache: 'none' })
       .then(reg => { reg.update().catch(() => {}); })
       .catch(() => {});
   }
