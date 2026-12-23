@@ -3785,6 +3785,13 @@ function renderDeals() {
       return hay.includes(q);
     });
   }
+  // '전체' 탭(검색 없음) 맨 위 1번 자리에 세탁기+건조기 세트 1개만 자연 배치 — 헤더·구분선·배지 없음.
+  if (dealCat === 'all' && !q) {
+    const isLaundrySet = x => /joG9DCqGk0/i.test(String(x.link || '')) ||
+      (/세탁기/.test(String(x.name || '')) && /건조기/.test(String(x.name || '')));
+    const idx = items.findIndex(isLaundrySet);
+    if (idx > 0) items = [items[idx], ...items.slice(0, idx), ...items.slice(idx + 1)];
+  }
 
   let html = '';
   if (q) {
@@ -4415,7 +4422,7 @@ function initA2HS() {
       } catch (e) { return; }
       window.location.reload();
     });
-    navigator.serviceWorker.register('sw.js?v=20261223-f', { updateViaCache: 'none' })
+    navigator.serviceWorker.register('sw.js?v=20261223-g', { updateViaCache: 'none' })
       .then(reg => { reg.update().catch(() => {}); })
       .catch(() => {});
   }
