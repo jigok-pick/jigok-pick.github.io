@@ -275,6 +275,30 @@
     font-size: 13px; font-weight: 600; cursor: pointer;
   }
   .pill.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+  /* 식사 탭 6개 — 이모지 없이 컴팩트하게 1줄 균등 배치(가로 스크롤 없음) */
+  #mealStrip {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 4px;
+    overflow-x: visible;
+    padding-bottom: 0;
+  }
+  #mealStrip .pill {
+    min-width: 0;
+    padding: 4px 2px;
+    font-size: 11.5px;
+    line-height: 1.25;
+    text-align: center;
+    white-space: nowrap;
+  }
+  @media (max-width: 379px) {
+    #mealStrip { gap: 3px; }
+    #mealStrip .pill { font-size: 11px; padding: 4px 1px; letter-spacing: -.3px; }
+  }
+  @media (max-width: 339px) {
+    #mealStrip { gap: 2px; }
+    #mealStrip .pill { font-size: 10.5px; padding: 4px 0; }
+  }
   .dir-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .dir-pills { display: flex; gap: 6px; }
   .dir-pill {
@@ -403,40 +427,49 @@
     align-items: center;
     gap: 6px;
   }
-  /* Take Out 제목 옆 식당코드(탭해서 복사) — 390px에서도 제목과 한 줄에 들어간다 */
+  /* Take Out 헤더 2줄 칼정렬 — 1줄: 왼쪽 제목 · 오른쪽 캡션(수평 중앙 일치), 2줄: 식당코드 칩 3개 균등 3칸 그리드 */
   .meal-title.to-title {
-    justify-content: space-between;
-    flex-wrap: wrap;
-    row-gap: 5px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 8px;
+    row-gap: 7px;
   }
-  .to-title .to-name { flex-shrink: 0; }
-  .to-codes {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2px;
-    margin-left: auto;
+  .to-title .to-name {
+    grid-column: 1;
+    grid-row: 1;
     min-width: 0;
+    line-height: 1.2;
   }
-  .to-code-cap {
+  .to-title .to-code-cap {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
     font-size: 10px;
     font-weight: 700;
     color: var(--text-muted);
-    line-height: 1;
+    line-height: 1.2;
     letter-spacing: -.2px;
+    white-space: nowrap;
   }
-  .to-code-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
+  .to-title .to-code-row {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
   }
-  .to-codes .code-chip {
+  .to-title .code-chip {
+    width: 100%;
+    min-width: 0;
+    text-align: center;
     font-size: 10.5px;
-    padding: 3px 6px;
+    line-height: 1.2;
+    padding: 5px 4px;
   }
   @media (max-width: 379px) {
     .to-title .to-name { font-size: 14px; }
-    .to-codes .code-chip { font-size: 10px; padding: 2px 5px; }
+    .to-title .code-chip { font-size: 10px; padding: 4px 2px; }
   }
   .compare-grid {
     display: grid;
@@ -488,7 +521,7 @@
     opacity: .75;
   }
   .plant-go svg { display: block; width: 100%; height: 100%; }
-  /* 아주 좁은 화면(≤365px)에서는 👍 버튼과 겹치지 않게 배지를 살짝 줄인다 */
+  /* 아주 좁은 화면(≤365px)에서는 배지를 살짝 줄인다 */
   @media (max-width: 365px) {
     .plant-head { padding: 4px 6px; gap: 3px; font-size: 11px; }
     .plant-head .app-ico { width: 14px; height: 14px; }
@@ -553,26 +586,6 @@
     width: 20px;
     height: 20px;
     border-radius: 5px;
-  }
-  .thumb-btn {
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--text-muted);
-    font-size: 11px;
-    font-weight: 700;
-    padding: 3px 7px;
-    border-radius: 999px;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-  .thumb-btn.picked {
-    background: var(--hl);
-    color: var(--hl-text);
-    border-color: var(--star);
   }
   .plant-head.p14 { background: var(--p14-soft); color: var(--p14); }
   .plant-head.p3 { background: var(--p3-soft); color: var(--p3); }
@@ -1451,11 +1464,11 @@
       <div class="controls">
         <div class="strip" id="mealStrip">
           <button class="pill active" data-meal="all">전체</button>
-          <button class="pill" data-meal="bf">🌅 조식</button>
-          <button class="pill" data-meal="lu">☀️ 중식</button>
-          <button class="pill" data-meal="dn">🌙 석식·(야)조식</button>
-          <button class="pill" data-meal="nl">🌃 (야)중식</button>
-          <button class="pill" data-meal="to">🥪 Take Out</button>
+          <button class="pill" data-meal="bf">조식</button>
+          <button class="pill" data-meal="lu">중식</button>
+          <button class="pill" data-meal="dn">석식</button>
+          <button class="pill" data-meal="nl">야중식</button>
+          <button class="pill" data-meal="to">Take Out</button>
         </div>
       </div>
     </div>
@@ -3495,47 +3508,6 @@ function renderCorners(arr, sectionKey, plant, mealTitle) {
   }).join('');
 }
 
-const VOTE_NS = 'transys-jigok-2026-v1';
-const voteCache = {};
-function getVote(key) {
-  return voteCache[key] ?? 0;
-}
-function isMyPick(key) {
-  try { return localStorage.getItem('pick_' + key) === '1'; } catch { return false; }
-}
-async function syncVotes(keys) {
-  await Promise.all(keys.map(async k => {
-    try {
-      const res = await fetch(`https://abacus.jasoncameron.dev/get/${VOTE_NS}/${k}`);
-      if (res.ok) {
-        const data = await res.json();
-        voteCache[k] = Number(data.value) || 0;
-      } else {
-        voteCache[k] = voteCache[k] ?? 0;
-      }
-    } catch {}
-  }));
-  document.querySelectorAll('.thumb-btn').forEach(btn => {
-    const k = btn.dataset.vkey;
-    const numEl = btn.querySelector('.mono');
-    if (numEl && voteCache[k] !== undefined) numEl.textContent = voteCache[k];
-  });
-}
-async function toggleVote(key) {
-  if (isMyPick(key)) return;
-  try { localStorage.setItem('pick_' + key, '1'); } catch {}
-  voteCache[key] = (voteCache[key] ?? 0) + 1;
-  renderMenu(false);
-  try {
-    const res = await fetch(`https://abacus.jasoncameron.dev/hit/${VOTE_NS}/${key}`);
-    if (res.ok) {
-      const data = await res.json();
-      voteCache[key] = Number(data.value) || voteCache[key];
-      renderMenu(false);
-    }
-  } catch {}
-}
-
 /* ── 음식 사진 팝업 ── */
 function openFoodPhoto(el) {
   const key = el.dataset.fk;
@@ -3616,10 +3588,10 @@ function takeoutCodeHtml() {
     const code = b.dataset.code, label = b.dataset.label;
     return `<button type="button" class="code-chip mono" data-code="${escAttr(code)}" data-label="${escAttr(label)}" aria-label="식당코드 ${escAttr(label)} ${escAttr(code)} 복사" title="눌러서 복사">${b.textContent}</button>`;
   }).join('');
-  return `<div class="to-codes" role="group" aria-label="식당코드"><span class="to-code-cap">식당코드</span><div class="to-code-row">${chips}</div></div>`;
+  return `<span class="to-code-cap">식당코드 · 눌러서 복사</span><div class="to-code-row" role="group" aria-label="식당코드">${chips}</div>`;
 }
 
-function renderMenu(doSync = true) {
+function renderMenu() {
   const day = MENUS[menuState.date];
   const sections = [
     { key:'bf', title:'🌅 조식', short:'조식' },
@@ -3629,13 +3601,7 @@ function renderMenu(doSync = true) {
     { key:'to', title:'🥪 Take Out', short:'Take Out' }
   ].filter(s => menuState.meal === 'all' || menuState.meal === s.key);
 
-  const keysToSync = [];
   document.getElementById('menuBoard').innerHTML = sections.map(s => {
-    const k14 = `${menuState.date}_${s.key}_p14`;
-    const k3 = `${menuState.date}_${s.key}_p3`;
-    keysToSync.push(k14, k3);
-    const v14 = getVote(k14), v3 = getVote(k3);
-    const p14On = isMyPick(k14), p3On = isMyPick(k3);
     // 앱 바로가기(↗) 배지는 Take Out 카드에만 — 일반 식단 카드는 링크 없는 정적 배지
     const isTo = s.key === 'to';
     const badge = plant => isTo ? plantBadgeHtml(plant) : plantStaticBadgeHtml(plant);
@@ -3647,25 +3613,18 @@ function renderMenu(doSync = true) {
         <div class="plant-col">
           <div class="plant-head-row">
             ${badge('p14')}
-            <button class="thumb-btn${p14On ? ' picked' : ''}" data-vkey="${k14}">👍 <span class="mono">${v14}</span></button>
           </div>
           ${renderCorners(day.p14[s.key], s.key, 'p14', s.short)}
         </div>
         <div class="plant-col">
           <div class="plant-head-row">
             ${badge('p3')}
-            <button class="thumb-btn${p3On ? ' picked' : ''}" data-vkey="${k3}">👍 <span class="mono">${v3}</span></button>
           </div>
           ${renderCorners(day.p3[s.key], s.key, 'p3', s.short)}
         </div>
       </div>
     </div>`;
   }).join('');
-
-  document.querySelectorAll('.thumb-btn').forEach(btn => {
-    btn.addEventListener('click', () => toggleVote(btn.dataset.vkey));
-  });
-  if (doSync) syncVotes(keysToSync);
 }
 
 dateStrip.addEventListener('click', e => {
@@ -4435,7 +4394,7 @@ function initA2HS() {
       } catch (e) { return; }
       window.location.reload();
     });
-    navigator.serviceWorker.register('sw.js?v=20261223-b', { updateViaCache: 'none' })
+    navigator.serviceWorker.register('sw.js?v=20261223-c', { updateViaCache: 'none' })
       .then(reg => { reg.update().catch(() => {}); })
       .catch(() => {});
   }
