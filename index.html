@@ -3811,7 +3811,7 @@ function renderDeals() {
   if (items.length) {
     if (dealCat === 'all' && !q) {
       // '전체' 탭 맨 위에는 고단가 '가전·디지털' 픽 3개를 먼저 보여주고, 그 아래에 인기 핫딜을 잇는다.
-      const featured = sortApplianceByPrice(items).slice(0, 3);
+      const featured = sortApplianceByPrice(items.filter(x => x.cat === 'appliance')).slice(0, 3);
       const featSet = new Set(featured);
       const rest = items.filter(x => !featSet.has(x));
       if (featured.length) {
