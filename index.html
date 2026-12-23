@@ -855,6 +855,18 @@
     display: grid;
     gap: 10px;
   }
+  .deal-feature-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 2px 2px 0;
+  }
+  .deal-feature-head h2 {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
   .deal-split {
     display: flex;
     align-items: center;
@@ -3675,10 +3687,10 @@ let dealQuery = '';
 const COUPANG_HOME_LINK = 'https://link.coupang.com/a/jlgCzcwn3Q';
 const CAT_LABELS = {
   all: '전체',
-  pantry: '☕ 탕비실·비품',
+  appliance: '가전·디지털',
+  pantry: '탕비실·비품',
   living: '생활·주방',
   food: '식품·간식',
-  appliance: '가전·디지털',
   beauty: '뷰티·케어',
   fashion: '패션·잡화',
   health: '건강·영양',
@@ -3722,6 +3734,14 @@ function dealReviewCount(item) {
     if (m) { const n = parseDealCount(m[1]); if (n) return n; }
   }
   return 0;
+}
+
+// '가전·디지털' 정렬 — 고단가 순(가격 내림차순), 동률이면 상품평 많은 순 → 쿠팡 순위.
+function sortApplianceByPrice(list) {
+  return list.slice().sort((a, b) =>
+    ((Number(b && b.price) || 0) - (Number(a && a.price) || 0)) ||
+    (dealReviewCount(b) - dealReviewCount(a)) ||
+    ((Number(a && a.rank) || 1e9) - (Number(b && b.rank) || 1e9)));
 }
 
 function renderDealCard(item) {
@@ -3770,6 +3790,7 @@ function renderDeals() {
   let items = dealCat === 'all'
     ? dealsData.items.filter(x => x.cat !== 'pantry' || x.pinned)
     : dealsData.items.filter(x => x.cat === dealCat);
+  if (dealCat === 'appliance') items = sortApplianceByPrice(items);
   if (q) {
     items = items.filter(x => {
       const hay = (x.name + ' ' + (x.features || []).join(' ')).toLowerCase();
@@ -3788,11 +3809,29 @@ function renderDeals() {
     </a>`;
   }
   if (items.length) {
-    html += items.map(renderDealCard).join('');
+    if (dealCat === 'all' && !q) {
+      // '전체' 탭 맨 위에는 고단가 '가전·디지털' 픽 3개를 먼저 보여주고, 그 아래에 인기 핫딜을 잇는다.
+      const featured = sortApplianceByPrice(items).slice(0, 3);
+      const featSet = new Set(featured);
+      const rest = items.filter(x => !featSet.has(x));
+      if (featured.length) {
+        html += `<div class="deal-feature-head"><h2>가전·디지털 고가 픽</h2><button type="button" class="teaser-more" id="dealApplianceMore">가전·디지털 전체 →</button></div>`;
+        html += `<div class="deals-grid deals-feature-grid">${featured.map(renderDealCard).join('')}</div>`;
+        if (rest.length) html += '<div class="deal-split">인기 핫딜</div>';
+      }
+      html += rest.map(renderDealCard).join('');
+    } else {
+      html += items.map(renderDealCard).join('');
+    }
   } else if (q) {
     html += '<div class="empty-state">오늘 핫딜 목록엔 없는 상품이에요. 위 버튼을 눌러 쿠팡에서 바로 찾아보세요!</div>';
   }
   list.innerHTML = html;
+  const applianceMore = document.getElementById('dealApplianceMore');
+  if (applianceMore) applianceMore.addEventListener('click', () => {
+    const pill = document.querySelector('#dealCatStrip .pill[data-dcat="appliance"]');
+    if (pill) pill.click();
+  });
 
   // 식단표 하단 TOP 3 티저 — '전체' 탭과 같은 목록·같은 정렬(사진 있는 상품, 상품평 많은순)에서 3건
   const teaserItems = dealsData.items.filter(x => x.pinned || x.cat !== 'pantry');
@@ -3918,9 +3957,9 @@ function renderDeals() {
       document.getElementById('dealsDisclosure').innerHTML = `<strong>안내:</strong> ${dealsData.disclosure}`;
     }
     const rawCats = [...new Set(dealsData.items.map(x => x.cat).filter(Boolean))];
-    const orderedCats = rawCats.includes('pantry')
-      ? ['pantry', ...rawCats.filter(c => c !== 'pantry')]
-      : rawCats;
+    // 칩 순서: 전체 → 가전·디지털 → 탕비실·비품 → 나머지(데이터 순)
+    const headCats = ['appliance', 'pantry'].filter(c => rawCats.includes(c));
+    const orderedCats = headCats.concat(rawCats.filter(c => !headCats.includes(c)));
     const cats = ['all', ...orderedCats];
     const strip = document.getElementById('dealCatStrip');
     strip.innerHTML = cats.map((c, idx) => `<button class="pill${idx === 0 ? ' active' : ''}" data-dcat="${c}">${CAT_LABELS[c] || c}</button>`).join('');
@@ -4406,7 +4445,7 @@ function initA2HS() {
       } catch (e) { return; }
       window.location.reload();
     });
-    navigator.serviceWorker.register('sw.js?v=20261223-d', { updateViaCache: 'none' })
+    navigator.serviceWorker.register('sw.js?v=20261223-e', { updateViaCache: 'none' })
       .then(reg => { reg.update().catch(() => {}); })
       .catch(() => {});
   }
