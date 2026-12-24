@@ -1097,29 +1097,16 @@
     }, TREND_ROTATE_MS);
   }
 
-  /* 검색어 탭 → 네이버 앱 우선 연결
-     - 안드로이드: 네이버 앱 인앱 브라우저로 검색 결과 페이지를 바로 연다 (미설치 시 m.search.naver.com 폴백)
-     - 그 외(아이폰·PC): PC·모바일 웹 새 탭 */
-  function isAndroidUa() {
-    return /Android/i.test(navigator.userAgent || '');
-  }
+  /* 검색어 탭 → 모든 기기(안드로이드·아이폰·PC)에서 네이버 모바일 검색 결과를 새 탭으로 연다 */
   function naverSearchHref(keyword) {
-    var q = encodeURIComponent(keyword);
-    if (isAndroidUa()) {
-      var webUrl = 'https://m.search.naver.com/search.naver?query=' + q;
-      return 'intent://inappbrowser?url=' + encodeURIComponent(webUrl)
-        + '&target=replace&version=6#Intent;scheme=naversearchapp;package=com.nhn.android.search;S.browser_fallback_url='
-        + encodeURIComponent(webUrl) + ';end';
-    }
-    return 'https://search.naver.com/search.naver?query=' + q;
+    return 'https://m.search.naver.com/search.naver?query=' + encodeURIComponent(keyword);
   }
 
   function renderTrendList() {
-    var android = isAndroidUa();
     trendList.innerHTML = trends.items.map(function (it) {
       return '<li class="trend-item"><a class="trend-link" href="' + esc(naverSearchHref(it.keyword)) + '"'
-        + (android ? '' : ' target="_blank" rel="noopener noreferrer"')
-        + ' aria-label="' + esc(it.keyword) + ' 네이버 검색' + (android ? '' : ' (새 창)') + '">'
+        + ' target="_blank" rel="noopener noreferrer"'
+        + ' aria-label="' + esc(it.keyword) + ' 네이버 검색 (새 창)">'
         + '<span class="t-rank">' + esc(it.rank) + '</span>'
         + '<span class="t-kw">' + esc(it.keyword) + '</span>'
         + '<span class="t-go" aria-hidden="true">↗</span>'
