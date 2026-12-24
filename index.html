@@ -3969,7 +3969,7 @@ function renderDealCard(item) {
     <div class="deal-left">
       ${ico}
       <div class="deal-info">
-        <div class="deal-title">${item.hot ? '🔥 ' : ''}${item.name}</div>
+        <div class="deal-title">${item.name}</div>
         ${tags ? `<div class="deal-tags">${tags}</div>` : ''}
         <div class="deal-price-row">
           ${disc}
@@ -4116,13 +4116,6 @@ function renderDeals() {
       (dealReviewCount(b) - dealReviewCount(a)) ||
       ((Number(b && b.discount) || 0) - (Number(a && a.discount) || 0)) ||
       ((Number(a && a.rank) || 1e9) - (Number(b && b.rank) || 1e9)));
-
-    // 🔥 불은 '전체' 탭에 실제로 보이는 상품(탕비실 제외, 고정 상품 포함) 중
-    // 상품평 수 최상위 8개에만 붙인다. 전체 탭 맨 위·식단표 하단 TOP 3가 이 순서 그대로 나온다.
-    const HOT_TOP_N = 8;
-    const hotTop = allItems.filter(x => x.cat !== 'pantry' || x.pinned).slice(0, HOT_TOP_N);
-    const hotSet = new Set(hotTop);
-    allItems.forEach(it => { it.hot = hotSet.has(it); });
 
     // 라벨은 최신 날짜를 쓴다. 같은 날짜면 지곡픽 로컬 라벨(탕비실·인기 핫딜 표기)을 우선.
     const labelDate = (s) => {
@@ -4637,7 +4630,7 @@ function initA2HS() {
       } catch (e) { return; }
       window.location.reload();
     });
-    navigator.serviceWorker.register('sw.js?v=20261223-h', { updateViaCache: 'none' })
+    navigator.serviceWorker.register('sw.js?v=20261224-d', { updateViaCache: 'none' })
       .then(reg => { reg.update().catch(() => {}); })
       .catch(() => {});
   }
