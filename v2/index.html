@@ -44,6 +44,7 @@
     --warn-bd: #fcd34d;
     --sh-day-bg: #dbeafe;   --sh-day-fg: #1d4ed8;
     --sh-night-bg: #ede9fe; --sh-night-fg: #6d28d9;
+    --sh-deep-bg: #312e81;  --sh-deep-fg: #e0e7ff;
     --sh-off-bg: #fef3c7;   --sh-off-fg: #b45309;
     --sh-rest-bg: #e2e8f0;  --sh-rest-fg: #475569;
     --sh-leave-bg: #d1fae5; --sh-leave-fg: #047857;
@@ -72,6 +73,7 @@
     --warn-bd: rgba(251, 191, 36, 0.38);
     --sh-day-bg: rgba(59, 130, 246, 0.22);   --sh-day-fg: #93c5fd;
     --sh-night-bg: rgba(139, 92, 246, 0.24); --sh-night-fg: #c4b5fd;
+    --sh-deep-bg: #3730a3;                   --sh-deep-fg: #e0e7ff;
     --sh-off-bg: rgba(245, 158, 11, 0.20);   --sh-off-fg: #fcd34d;
     --sh-rest-bg: rgba(148, 163, 184, 0.20); --sh-rest-fg: #cbd5e1;
     --sh-leave-bg: rgba(16, 185, 129, 0.20); --sh-leave-fg: #6ee7b7;
@@ -292,7 +294,19 @@
   @media (max-width: 339px) {
     .trend-list { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; }
   }
-  .trend-item { display: flex; align-items: baseline; gap: 7px; padding: 5px 0; font-size: 12.5px; min-width: 0; }
+  .trend-item { padding: 0; font-size: 12.5px; min-width: 0; }
+  .trend-link {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    padding: 5px 0;
+    color: inherit;
+    text-decoration: none;
+    min-width: 0;
+  }
+  .trend-link:hover .t-kw { text-decoration: underline; }
+  .trend-link:active { color: var(--brand-text); }
+  .t-go { flex: 0 0 auto; margin-left: auto; font-size: 10.5px; color: var(--muted); line-height: 1; }
   .t-rank { flex: 0 0 auto; width: 16px; font-weight: 800; color: var(--brand-text); text-align: center; font-variant-numeric: tabular-nums; }
   .t-kw { font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
   .trend-meta { font-size: 11px; color: var(--muted); margin-top: 6px; }
@@ -420,12 +434,17 @@
 
   .summary { margin-top: 12px; }
   .sum-title, .quick-title { font-size: 13px; font-weight: 800; margin-bottom: 6px; }
-  .sum-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .sum-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  @media (max-width: 359px) {
+    .sum-grid { grid-template-columns: repeat(3, 1fr); }
+  }
   .sum-cell {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 7px 9px;
+    gap: 2px;
+    min-width: 0;
+    padding: 7px 8px;
     border-radius: 10px;
     background: var(--sh-bg);
     color: var(--sh-fg);
@@ -437,7 +456,8 @@
 
   .quick { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); }
   .quick .hint { font-size: 11.5px; color: var(--muted); margin-bottom: 8px; }
-  .quick-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  .quick-btns { display: flex; flex-direction: column; gap: 6px; }
+  .q-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .btn-soft {
     padding: 8px 12px;
     border-radius: 10px;
@@ -448,11 +468,35 @@
     font-weight: 700;
     cursor: pointer;
   }
+  .btn-soft.q-pat { flex: 0 1 auto; min-width: 104px; text-align: center; }
   .btn-soft.danger { color: var(--danger); }
+  .q-start {
+    flex: 0 1 auto;
+    display: inline-flex;
+    gap: 2px;
+    padding: 2px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card-sub);
+    min-width: 0;
+  }
+  .q-start-btn {
+    border: 0;
+    border-radius: 8px;
+    padding: 6px 8px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .q-start-btn[aria-pressed="true"] { background: var(--brand); color: var(--on-brand); }
 
   /* 교대 배지 색 토큰 (custom property로만 지정) */
   .sh-day   { --sh-bg: var(--sh-day-bg);   --sh-fg: var(--sh-day-fg); }
   .sh-night { --sh-bg: var(--sh-night-bg); --sh-fg: var(--sh-night-fg); }
+  .sh-deep  { --sh-bg: var(--sh-deep-bg);  --sh-fg: var(--sh-deep-fg); }
   .sh-off   { --sh-bg: var(--sh-off-bg);   --sh-fg: var(--sh-off-fg); }
   .sh-rest  { --sh-bg: var(--sh-rest-bg);  --sh-fg: var(--sh-rest-fg); }
   .sh-leave { --sh-bg: var(--sh-leave-bg); --sh-fg: var(--sh-leave-fg); }
@@ -676,6 +720,7 @@
         <div class="dp-shifts" role="group" aria-label="근무 배지 선택">
           <button type="button" class="sh-btn sh-day" data-shift="day">주간</button>
           <button type="button" class="sh-btn sh-night" data-shift="night">야간</button>
+          <button type="button" class="sh-btn sh-deep" data-shift="deep">심야</button>
           <button type="button" class="sh-btn sh-off" data-shift="off">비번</button>
           <button type="button" class="sh-btn sh-rest" data-shift="rest">휴무</button>
           <button type="button" class="sh-btn sh-leave" data-shift="leave">연차</button>
@@ -696,11 +741,26 @@
 
     <div class="quick">
       <div class="quick-title">교대 패턴 빠른 채우기</div>
-      <p class="hint">이 달 1일부터 차례대로 채워요 · 한 줄 메모는 그대로 둬요</p>
+      <p class="hint">이 달 첫 평일이 든 주(월~일)를 1주차로, 평일 근무가 1주씩 바뀌어요 · 토·일은 휴무 · 한 줄 메모는 그대로 둬요</p>
       <div class="quick-btns" id="quickBtns">
-        <button type="button" class="btn-soft" data-preset="cycle2" title="주간 2일 → 야간 2일 → 비번 2일 순환 (2교대)">주2·야2·비2 순환</button>
-        <button type="button" class="btn-soft" data-preset="weekday" title="월~금 주간, 토·일 휴무">평일 주간 · 주말 휴무</button>
-        <button type="button" class="btn-soft danger" data-preset="clear">이 달 초기화</button>
+        <div class="q-row">
+          <button type="button" class="btn-soft q-pat" data-preset="alt-day-night" title="평일 주간 ↔ 야간 1주 격주, 토·일 휴무">주·야 격주</button>
+          <div class="q-start" role="group" aria-label="주·야 격주 첫 주 시작 근무">
+            <button type="button" class="q-start-btn" data-start-group="alt-day-night" data-start="day" aria-pressed="true">주간 시작</button>
+            <button type="button" class="q-start-btn" data-start-group="alt-day-night" data-start="night" aria-pressed="false">야간 시작</button>
+          </div>
+        </div>
+        <div class="q-row">
+          <button type="button" class="btn-soft q-pat" data-preset="alt-day-deep" title="평일 주간 ↔ 심야 1주 격주, 토·일 휴무">주·심야 격주</button>
+          <div class="q-start" role="group" aria-label="주·심야 격주 첫 주 시작 근무">
+            <button type="button" class="q-start-btn" data-start-group="alt-day-deep" data-start="day" aria-pressed="true">주간 시작</button>
+            <button type="button" class="q-start-btn" data-start-group="alt-day-deep" data-start="deep" aria-pressed="false">심야 시작</button>
+          </div>
+        </div>
+        <div class="q-row">
+          <button type="button" class="btn-soft q-pat" data-preset="day-fixed" title="월~금 주간, 토·일 휴무">주간 고정</button>
+          <button type="button" class="btn-soft danger" data-preset="clear">이 달 초기화</button>
+        </div>
       </div>
     </div>
   </section>
@@ -1000,9 +1060,29 @@
     }, TREND_ROTATE_MS);
   }
 
+  /* 검색어 탭 → 네이버 앱 우선 연결 (안드로이드: naversearchapp intent + 미설치 시 모바일 웹 폴백 / 그 외: PC·모바일 웹 새 탭) */
+  function isAndroidUa() {
+    return /Android/i.test(navigator.userAgent || '');
+  }
+  function naverSearchHref(keyword) {
+    var q = encodeURIComponent(keyword);
+    if (isAndroidUa()) {
+      var mWebUrl = 'https://m.search.naver.com/search.naver?query=' + q;
+      return 'intent://keywordsearch?query=' + q + '&version=2#Intent;scheme=naversearchapp;package=com.nhn.android.search;S.browser_fallback_url=' + encodeURIComponent(mWebUrl) + ';end';
+    }
+    return 'https://search.naver.com/search.naver?query=' + q;
+  }
+
   function renderTrendList() {
+    var android = isAndroidUa();
     trendList.innerHTML = trends.items.map(function (it) {
-      return '<li class="trend-item"><span class="t-rank">' + esc(it.rank) + '</span><span class="t-kw">' + esc(it.keyword) + '</span></li>';
+      return '<li class="trend-item"><a class="trend-link" href="' + esc(naverSearchHref(it.keyword)) + '"'
+        + (android ? '' : ' target="_blank" rel="noopener noreferrer"')
+        + ' aria-label="' + esc(it.keyword) + ' 네이버 검색' + (android ? '' : ' (새 창)') + '">'
+        + '<span class="t-rank">' + esc(it.rank) + '</span>'
+        + '<span class="t-kw">' + esc(it.keyword) + '</span>'
+        + '<span class="t-go" aria-hidden="true">↗</span>'
+        + '</a></li>';
     }).join('');
     trendMeta.textContent = trends.meta;
   }
@@ -1243,6 +1323,7 @@
   var SHIFTS = [
     { key: 'day', label: '주간' },
     { key: 'night', label: '야간' },
+    { key: 'deep', label: '심야' },
     { key: 'off', label: '비번' },
     { key: 'rest', label: '휴무' },
     { key: 'leave', label: '연차' },
@@ -1450,7 +1531,72 @@
   });
   memoInput.addEventListener('change', function () { saveMemo(false); });
 
+  /* 빠른 채우기 시작 근무 선택 (기억해 둔다: jigok_v2_quick_start_v1) */
+  var QUICK_START_KEY = 'jigok_v2_quick_start_v1';
+  var quickStart = { 'alt-day-night': 'day', 'alt-day-deep': 'day' };
+  (function loadQuickStart() {
+    try {
+      var raw = localStorage.getItem(QUICK_START_KEY);
+      if (!raw) return;
+      var obj = JSON.parse(raw);
+      if (!obj || typeof obj !== 'object') return;
+      if (obj['alt-day-night'] === 'day' || obj['alt-day-night'] === 'night') quickStart['alt-day-night'] = obj['alt-day-night'];
+      if (obj['alt-day-deep'] === 'day' || obj['alt-day-deep'] === 'deep') quickStart['alt-day-deep'] = obj['alt-day-deep'];
+    } catch (e) {}
+  })();
+  function saveQuickStart() {
+    try { localStorage.setItem(QUICK_START_KEY, JSON.stringify(quickStart)); } catch (e) {}
+  }
+  function syncQuickStartUi() {
+    var btns = quickBtns.querySelectorAll('.q-start-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var g = btns[i].getAttribute('data-start-group');
+      var s = btns[i].getAttribute('data-start');
+      btns[i].setAttribute('aria-pressed', (quickStart[g] === s) ? 'true' : 'false');
+    }
+  }
+
+  /* 월~일 한 주의 월요일 날짜 */
+  function mondayOf(y, m, d) {
+    var dt = new Date(y, m, d);
+    var dow = dt.getDay();
+    dt.setDate(dt.getDate() - (dow === 0 ? 6 : dow - 1));
+    return dt;
+  }
+  /* 그 달 첫 평일(월~금)의 날짜 */
+  function firstWeekdayOfMonth(y, m) {
+    var total = new Date(y, m + 1, 0).getDate();
+    for (var d = 1; d <= total; d++) {
+      var dow = new Date(y, m, d).getDay();
+      if (dow !== 0 && dow !== 6) return d;
+    }
+    return 1;
+  }
+  /* 격주 패턴: 첫 평일이 든 주(월~일)를 1주차로, 평일 근무가 1주씩 firstShift ↔ secondShift, 토·일은 휴무 */
+  function altWeekPattern(y, m, firstShift, secondShift) {
+    var baseMon = mondayOf(y, m, firstWeekdayOfMonth(y, m));
+    return function (d) {
+      var dt = new Date(y, m, d);
+      var dow = dt.getDay();
+      if (dow === 0 || dow === 6) return 'rest';
+      var wk = Math.floor(Math.round((dt - baseMon) / 86400000) / 7);
+      return (wk % 2 === 0) ? firstShift : secondShift;
+    };
+  }
+
   quickBtns.addEventListener('click', function (e) {
+    var sb = e.target.closest('.q-start-btn');
+    if (sb) {
+      var g = sb.getAttribute('data-start-group');
+      var st = sb.getAttribute('data-start');
+      if (!g || !st || !quickStart.hasOwnProperty(g)) return;
+      if (quickStart[g] === st) return;
+      quickStart[g] = st;
+      saveQuickStart();
+      syncQuickStartUi();
+      toast((g === 'alt-day-night' ? '주·야 격주' : '주·심야 격주') + ' 시작 근무: ' + SHIFT_LABEL[st]);
+      return;
+    }
     var b = e.target.closest('[data-preset]');
     if (!b) return;
     var p = b.getAttribute('data-preset');
@@ -1471,20 +1617,27 @@
     }
 
     var pattern = null;
-    var okMsg = '';
-    if (p === 'cycle2') {
-      pattern = function (d) { return ['day', 'day', 'night', 'night', 'off', 'off'][(d - 1) % 6]; };
-      okMsg = mm + '을 주2·야2·비2 패턴으로 채웠어요';
-    } else if (p === 'weekday') {
+    var patName = '';
+    if (p === 'alt-day-night') {
+      var s1 = quickStart['alt-day-night'];
+      pattern = altWeekPattern(y, m, s1, s1 === 'day' ? 'night' : 'day');
+      patName = '주·야 격주(' + SHIFT_LABEL[s1] + ' 시작)';
+    } else if (p === 'alt-day-deep') {
+      var s2 = quickStart['alt-day-deep'];
+      pattern = altWeekPattern(y, m, s2, s2 === 'day' ? 'deep' : 'day');
+      patName = '주·심야 격주(' + SHIFT_LABEL[s2] + ' 시작)';
+    } else if (p === 'day-fixed') {
       pattern = function (d) {
         var dow = new Date(y, m, d).getDay();
         return (dow === 0 || dow === 6) ? 'rest' : 'day';
       };
-      okMsg = mm + '을 평일 주간·주말 휴무로 채웠어요';
+      patName = '주간 고정';
     } else {
       return;
     }
-    if (has && !confirm(mm + ' 기존 근무 기록이 이 패턴으로 덮어써져요 (한 줄 메모는 그대로). 계속할까요?')) return;
+    var msg = mm + '을 ' + patName + ' 패턴으로 채울까요?\n'
+      + (has ? '기존 근무 기록은 덮어써지고, ' : '') + '한 줄 메모는 그대로 둬요.';
+    if (!confirm(msg)) return;
     for (var d = 1; d <= days; d++) {
       var key = prefix + pad2(d);
       var prev = shifts[key] || {};
@@ -1494,8 +1647,10 @@
     }
     saveShifts();
     renderCalendar();
-    toast(okMsg);
+    toast(mm + '을 ' + patName + ' 패턴으로 채웠어요');
   });
+
+  syncQuickStartUi();
 
   /* ───────── 시작 ───────── */
   renderCalendar();
