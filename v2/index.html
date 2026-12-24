@@ -378,7 +378,9 @@
   .cal-cell.today .cal-num { font-weight: 800; }
   .cal-cell.selected { border-color: var(--brand); box-shadow: inset 0 0 0 1px var(--brand); }
   .cal-cell.has-memo::after { content: ''; position: absolute; top: 5px; right: 5px; width: 5px; height: 5px; border-radius: 50%; background: var(--brand); }
+  .cal-cell.is-ovr::before { content: ''; position: absolute; top: 5px; left: 5px; width: 5px; height: 5px; border-radius: 50%; background: var(--warn-fg); }
   .cal-sh { font-size: 10px; font-weight: 800; line-height: 1; padding: 3px 5px; border-radius: 6px; white-space: nowrap; background: var(--sh-bg); color: var(--sh-fg); }
+  .cal-sh.is-ovr { box-shadow: inset 0 0 0 1px currentColor; }
   .cal-sh-empty { height: 16px; }
 
   .day-panel { margin-top: 10px; border-top: 1px dashed var(--border); padding-top: 10px; }
@@ -433,7 +435,8 @@
   }
 
   .summary { margin-top: 12px; }
-  .sum-title, .quick-title { font-size: 13px; font-weight: 800; margin-bottom: 6px; }
+  .sum-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .sum-title { font-size: 13px; font-weight: 800; }
   .sum-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
   @media (max-width: 359px) {
     .sum-grid { grid-template-columns: repeat(3, 1fr); }
@@ -454,10 +457,6 @@
   .sum-v small { font-size: 10px; font-weight: 700; margin-left: 1px; }
   .sum-cell.zero { background: var(--card-sub); color: var(--muted); }
 
-  .quick { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); }
-  .quick .hint { font-size: 11.5px; color: var(--muted); margin-bottom: 8px; }
-  .quick-btns { display: flex; flex-direction: column; gap: 6px; }
-  .q-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .btn-soft {
     padding: 8px 12px;
     border-radius: 10px;
@@ -467,31 +466,75 @@
     font-size: 12.5px;
     font-weight: 700;
     cursor: pointer;
+    touch-action: manipulation;
   }
-  .btn-soft.q-pat { flex: 0 1 auto; min-width: 104px; text-align: center; }
   .btn-soft.danger { color: var(--danger); }
-  .q-start {
-    flex: 0 1 auto;
-    display: inline-flex;
-    gap: 2px;
-    padding: 2px;
-    border-radius: 10px;
+
+  /* ── 내 근무조 선택 ── */
+  .team-pick { margin-bottom: 10px; }
+  .team-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .team-title { font-size: 12.5px; font-weight: 800; letter-spacing: -0.1px; }
+  .flip-btn {
     border: 1px solid var(--border);
-    background: var(--card-sub);
+    border-radius: 999px;
+    padding: 4px 10px;
+    background: var(--card);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .flip-btn[aria-pressed="true"] { background: var(--warn-bg); color: var(--warn-fg); border-color: var(--warn-bd); }
+  .flip-btn:disabled { opacity: 0.4; cursor: default; }
+  .team-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .team-chip {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 4px;
+    background: var(--card);
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 800;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-align: center;
+    cursor: pointer;
+    touch-action: manipulation;
     min-width: 0;
   }
-  .q-start-btn {
-    border: 0;
+  .team-chip.full { grid-column: 1 / -1; }
+  .team-chip[aria-checked="true"] { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+  .team-chip:active { transform: scale(0.98); }
+  .team-hint { margin-top: 6px; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+  .team-hint b { color: var(--brand-text); font-weight: 800; }
+  .cal-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin: 8px 2px 0; font-size: 10.5px; color: var(--muted); }
+  .cal-legend .lg { width: 6px; height: 6px; border-radius: 50%; display: inline-block; margin-left: 8px; }
+  .cal-legend .lg:first-child { margin-left: 0; }
+  .cal-legend .lg-ovr { background: var(--warn-fg); }
+  .cal-legend .lg-memo { background: var(--brand); }
+  .dp-tools { display: flex; gap: 6px; margin-top: 6px; }
+  .dp-tools .btn-soft { padding: 8px 10px; font-size: 12px; }
+  .dp-revert { flex: 1 1 auto; background: var(--brand-soft); color: var(--brand-text); border-color: transparent; }
+  .dp-revert:disabled, .dp-clear-one:disabled { opacity: 0.45; cursor: default; }
+  .dp-clear-one { flex: 0 0 auto; }
+  .month-reset {
+    flex: 0 0 auto;
+    border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 6px 8px;
+    padding: 5px 9px;
     background: transparent;
-    color: var(--muted);
+    color: var(--danger);
     font-size: 11.5px;
     font-weight: 700;
     white-space: nowrap;
     cursor: pointer;
+    touch-action: manipulation;
   }
-  .q-start-btn[aria-pressed="true"] { background: var(--brand); color: var(--on-brand); }
+  .month-reset[aria-pressed="true"] { background: var(--sh-extra-bg); color: var(--sh-extra-fg); border-color: var(--sh-extra-fg); }
+  .month-reset.cancel { color: var(--muted); }
+  .month-reset.cancel[hidden] { display: none; }
 
   /* 교대 배지 색 토큰 (custom property로만 지정) */
   .sh-day   { --sh-bg: var(--sh-day-bg);   --sh-fg: var(--sh-day-fg); }
@@ -544,11 +587,11 @@
     display: grid;
     place-items: center;
   }
-  .dl-chips { flex: 0 0 auto; display: flex; gap: 6px; overflow-x: auto; padding: 4px 14px 10px; scrollbar-width: none; }
-  .dl-chips::-webkit-scrollbar { display: none; }
+  .dl-chips { flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 14px 8px; }
   .dl-chip {
     flex: 0 0 auto;
-    padding: 6px 11px;
+    touch-action: manipulation;
+    padding: 7px 11px;
     border-radius: 999px;
     border: 1px solid var(--border);
     background: var(--card);
@@ -708,10 +751,20 @@
     </div>
     <p class="cal-note">※ 이 캘린더는 내 폰에만 저장되며 다른 사람에게 보이지 않아요</p>
 
+    <div class="team-pick" id="teamPick">
+      <div class="team-head">
+        <span class="team-title" id="teamTitle">내 근무조 선택</span>
+        <button type="button" class="flip-btn" id="teamFlip" aria-pressed="false" title="회사 실제 A/B조가 반대로 보일 때 켜서 맞춰요">A↔B 뒤집기</button>
+      </div>
+      <div class="team-chips" id="teamChips" role="radiogroup" aria-labelledby="teamTitle"></div>
+      <p class="team-hint" id="teamHint"></p>
+    </div>
+
     <div class="cal-grid" id="calGrid" role="group" aria-label="월간 교대근무 달력"></div>
+    <p class="cal-legend"><span class="lg lg-ovr"></span>직접 수정한 날 <span class="lg lg-memo"></span>메모 있는 날</p>
 
     <div class="day-panel" id="dayPanel">
-      <div class="dp-empty" id="dpEmpty">날짜를 누르면 근무 배지와 한 줄 메모를 기록할 수 있어요.</div>
+      <div class="dp-empty" id="dpEmpty">날짜를 누르면 그날만 근무를 바꾸거나 한 줄 메모를 남길 수 있어요.</div>
       <div id="dpBody" hidden>
         <div class="dp-head">
           <b id="dpDate"></b>
@@ -725,7 +778,10 @@
           <button type="button" class="sh-btn sh-rest" data-shift="rest">휴무</button>
           <button type="button" class="sh-btn sh-leave" data-shift="leave">연차</button>
           <button type="button" class="sh-btn sh-extra" data-shift="extra">특근</button>
-          <button type="button" class="sh-btn sh-clear" data-shift="">지우기</button>
+        </div>
+        <div class="dp-tools">
+          <button type="button" class="btn-soft dp-revert" id="dpRevert">↩ 기본(패턴)으로 되돌리기</button>
+          <button type="button" class="btn-soft danger dp-clear-one" id="dpClear">이 날 기록 지우기</button>
         </div>
         <div class="dp-memo">
           <input id="memoInput" type="text" maxlength="60" placeholder="한 줄 메모 (예: 잔업, 2조)" autocomplete="off" enterkeyhint="done" aria-label="한 줄 메모">
@@ -735,33 +791,14 @@
     </div>
 
     <div class="summary">
-      <div class="sum-title" id="sumTitle">이번 달 근무 요약</div>
-      <div class="sum-grid" id="sumGrid"></div>
-    </div>
-
-    <div class="quick">
-      <div class="quick-title">교대 패턴 빠른 채우기</div>
-      <p class="hint">이 달 첫 평일이 든 주(월~일)를 1주차로, 평일 근무가 1주씩 바뀌어요 · 토·일은 휴무 · 한 줄 메모는 그대로 둬요</p>
-      <div class="quick-btns" id="quickBtns">
-        <div class="q-row">
-          <button type="button" class="btn-soft q-pat" data-preset="alt-day-night" title="평일 주간 ↔ 야간 1주 격주, 토·일 휴무">주·야 격주</button>
-          <div class="q-start" role="group" aria-label="주·야 격주 첫 주 시작 근무">
-            <button type="button" class="q-start-btn" data-start-group="alt-day-night" data-start="day" aria-pressed="true">주간 시작</button>
-            <button type="button" class="q-start-btn" data-start-group="alt-day-night" data-start="night" aria-pressed="false">야간 시작</button>
-          </div>
-        </div>
-        <div class="q-row">
-          <button type="button" class="btn-soft q-pat" data-preset="alt-day-deep" title="평일 주간 ↔ 심야 1주 격주, 토·일 휴무">주·심야 격주</button>
-          <div class="q-start" role="group" aria-label="주·심야 격주 첫 주 시작 근무">
-            <button type="button" class="q-start-btn" data-start-group="alt-day-deep" data-start="day" aria-pressed="true">주간 시작</button>
-            <button type="button" class="q-start-btn" data-start-group="alt-day-deep" data-start="deep" aria-pressed="false">심야 시작</button>
-          </div>
-        </div>
-        <div class="q-row">
-          <button type="button" class="btn-soft q-pat" data-preset="day-fixed" title="월~금 주간, 토·일 휴무">주간 고정</button>
-          <button type="button" class="btn-soft danger" data-preset="clear">이 달 초기화</button>
+      <div class="sum-head">
+        <div class="sum-title" id="sumTitle">이번 달 근무 요약</div>
+        <div class="reset-wrap" id="resetWrap">
+          <button type="button" class="month-reset cancel" id="monthResetCancel" hidden>취소</button>
+          <button type="button" class="month-reset" id="monthReset" aria-pressed="false" title="이 달에 직접 수정한 근무와 메모만 지워요 (근무조 선택은 유지)">이 달 수정·메모 초기화</button>
         </div>
       </div>
+      <div class="sum-grid" id="sumGrid"></div>
     </div>
   </section>
 
@@ -1060,15 +1097,19 @@
     }, TREND_ROTATE_MS);
   }
 
-  /* 검색어 탭 → 네이버 앱 우선 연결 (안드로이드: naversearchapp intent + 미설치 시 모바일 웹 폴백 / 그 외: PC·모바일 웹 새 탭) */
+  /* 검색어 탭 → 네이버 앱 우선 연결
+     - 안드로이드: 네이버 앱 인앱 브라우저로 검색 결과 페이지를 바로 연다 (미설치 시 m.search.naver.com 폴백)
+     - 그 외(아이폰·PC): PC·모바일 웹 새 탭 */
   function isAndroidUa() {
     return /Android/i.test(navigator.userAgent || '');
   }
   function naverSearchHref(keyword) {
     var q = encodeURIComponent(keyword);
     if (isAndroidUa()) {
-      var mWebUrl = 'https://m.search.naver.com/search.naver?query=' + q;
-      return 'intent://keywordsearch?query=' + q + '&version=2#Intent;scheme=naversearchapp;package=com.nhn.android.search;S.browser_fallback_url=' + encodeURIComponent(mWebUrl) + ';end';
+      var webUrl = 'https://m.search.naver.com/search.naver?query=' + q;
+      return 'intent://inappbrowser?url=' + encodeURIComponent(webUrl)
+        + '&target=replace&version=6#Intent;scheme=naversearchapp;package=com.nhn.android.search;S.browser_fallback_url='
+        + encodeURIComponent(webUrl) + ';end';
     }
     return 'https://search.naver.com/search.naver?query=' + q;
   }
@@ -1210,6 +1251,8 @@
       dlList.innerHTML = '<div class="dl-msg">핫딜을 불러오는 중…</div>';
       return;
     }
+    /* 데이터가 바뀌어 선택해 둔 카테고리가 사라졌으면 전체로 본다 */
+    if (deals.cats.indexOf(dealsCat) < 0) dealsCat = 'all';
     dlUpdated.textContent = deals.updatedLabel;
     dlDisclosure.textContent = deals.disclosure;
     dlChips.innerHTML = deals.cats.map(function (c) {
@@ -1319,7 +1362,9 @@
   });
 
   /* ───────── 5. 교대근무 캘린더 (localStorage 전용) ───────── */
-  var SHIFT_KEY = 'jigok_v2_shifts_v1';
+  var SHIFT_KEY = 'jigok_v2_shifts_v1';   // 날짜별 직접 수정(오버라이드)·한 줄 메모
+  var TEAM_KEY = 'jigok_v2_team_v1';      // 선택한 근무조
+  var FLIP_KEY = 'jigok_v2_team_flip_v1'; // A↔B 뒤집기 ('1' = 켜짐)
   var SHIFTS = [
     { key: 'day', label: '주간' },
     { key: 'night', label: '야간' },
@@ -1333,17 +1378,36 @@
   SHIFTS.forEach(function (s) { SHIFT_LABEL[s.key] = s.label; });
   var WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
 
+  /* 근무조 규칙 배열 — 새 조(C조·3조 등)는 여기에 항목만 추가하면 달력·요약·칩에 자동 반영된다.
+     - alt: true  → 평일은 ISO 주차 홀/짝에 따라 even / odd 근무, 토·일 휴무
+     - alt: false → 평일은 weekday 고정 근무, 토·일 휴무 */
+  var TEAMS = [
+    { id: 'ya-a',   label: '주·야 A조',   alt: true,  even: 'day',   odd: 'night' },
+    { id: 'ya-b',   label: '주·야 B조',   alt: true,  even: 'night', odd: 'day' },
+    { id: 'deep-a', label: '주·심야 A조', alt: true,  even: 'day',   odd: 'deep' },
+    { id: 'deep-b', label: '주·심야 B조', alt: true,  even: 'deep',  odd: 'day' },
+    { id: 'fixed',  label: '주간 고정',   alt: false, weekday: 'day' }
+  ];
+  var TEAM_BY_ID = {};
+  TEAMS.forEach(function (t) { TEAM_BY_ID[t.id] = t; });
+
   var calGrid = document.getElementById('calGrid');
   var calMonthEl = document.getElementById('calMonth');
   var dpEmpty = document.getElementById('dpEmpty');
   var dpBody = document.getElementById('dpBody');
   var dpDate = document.getElementById('dpDate');
   var dpNow = document.getElementById('dpNow');
+  var dpRevertBtn = document.getElementById('dpRevert');
+  var dpClearBtn = document.getElementById('dpClear');
   var memoInput = document.getElementById('memoInput');
   var memoSaveBtn = document.getElementById('memoSave');
   var sumTitle = document.getElementById('sumTitle');
   var sumGrid = document.getElementById('sumGrid');
-  var quickBtns = document.getElementById('quickBtns');
+  var teamChips = document.getElementById('teamChips');
+  var teamHint = document.getElementById('teamHint');
+  var teamFlipBtn = document.getElementById('teamFlip');
+  var monthResetBtn = document.getElementById('monthReset');
+  var monthResetCancelBtn = document.getElementById('monthResetCancel');
 
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function ymd(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
@@ -1352,6 +1416,43 @@
   var todayKey = ymd(todayDate);
   var calView = new Date(todayDate.getFullYear(), todayDate.getMonth(), 1);
   var selDate = todayKey;
+
+  /* ISO 8601 주차 (월요일 시작 · 그 해 첫 목요일이 든 주가 1주차) — 연도 경계에서도 A/B가 이어진다 */
+  function isoWeekNumber(dt) {
+    var t = new Date(Date.UTC(dt.getFullYear(), dt.getMonth(), dt.getDate()));
+    var dow = t.getUTCDay() || 7;
+    t.setUTCDate(t.getUTCDate() + 4 - dow);
+    var yearStart = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+    return Math.ceil((((t - yearStart) / 86400000) + 1) / 7);
+  }
+
+  /* 선택한 근무조·뒤집기 상태 */
+  var teamId = TEAMS[0].id;
+  var teamFlip = false;
+  (function loadTeam() {
+    try {
+      var id = localStorage.getItem(TEAM_KEY);
+      if (id && TEAM_BY_ID[id]) teamId = id;
+      teamFlip = localStorage.getItem(FLIP_KEY) === '1';
+      if (localStorage.getItem(TEAM_KEY) !== teamId) localStorage.setItem(TEAM_KEY, teamId);
+    } catch (e) {}
+  })();
+
+  /* 그 주의 평일 기준 근무 — 주말이어도 주차 기준으로 계산 */
+  function weekBaseShift(dt) {
+    var team = TEAM_BY_ID[teamId];
+    if (!team) return '';
+    if (!team.alt) return team.weekday;
+    var odd = (isoWeekNumber(dt) % 2 === 1);
+    if (teamFlip) odd = !odd;
+    return odd ? team.odd : team.even;
+  }
+  /* 그 날의 기본 패턴 (토·일은 휴무) */
+  function baseShiftFor(dt) {
+    var dow = dt.getDay();
+    if (dow === 0 || dow === 6) return 'rest';
+    return weekBaseShift(dt);
+  }
 
   var shifts = {};
   (function loadShifts() {
@@ -1382,18 +1483,49 @@
     }
   }
 
+  /* 예전 '빠른 채우기'(한 달 전체 덮어쓰기) 기록이 남아 있으면 패턴 표시를 가리므로
+     한 달이 통째로 채워진 달은 근무 배지만 비우고 한 줄 메모는 남긴다. */
+  (function dropLegacyQuickFill() {
+    var byMonth = {};
+    Object.keys(shifts).forEach(function (k) {
+      var ym = k.slice(0, 7);
+      (byMonth[ym] = byMonth[ym] || []).push(k);
+    });
+    var changed = false;
+    Object.keys(byMonth).forEach(function (ym) {
+      var y = Number(ym.slice(0, 4)), m = Number(ym.slice(5, 7));
+      var dim = new Date(y, m, 0).getDate();
+      var keys = byMonth[ym];
+      var withS = 0;
+      keys.forEach(function (k) { if (shifts[k].s) withS += 1; });
+      if (withS < dim) return;
+      keys.forEach(function (k) { delete shifts[k].s; if (!shifts[k].m) delete shifts[k]; });
+      changed = true;
+    });
+    if (changed) saveShifts();
+  })();
+
   function monthPrefix(y, m) { return y + '-' + pad2(m + 1) + '-'; }
+
+  /* 그 날의 최종 표시: 직접 수정(오버라이드)이 있으면 그것, 없으면 기본 패턴 */
+  function overrideShiftOf(key) {
+    var r = shifts[key];
+    return (r && r.s && SHIFT_LABEL[r.s]) ? r.s : '';
+  }
+  function effectiveShiftOf(key, dt) {
+    return overrideShiftOf(key) || baseShiftFor(dt);
+  }
 
   function renderSummary() {
     var y = calView.getFullYear(), m = calView.getMonth();
-    var prefix = monthPrefix(y, m);
+    var days = new Date(y, m + 1, 0).getDate();
     var counts = {};
     SHIFTS.forEach(function (s) { counts[s.key] = 0; });
-    Object.keys(shifts).forEach(function (k) {
-      if (k.indexOf(prefix) !== 0) return;
-      var s = shifts[k] && shifts[k].s;
+    for (var d = 1; d <= days; d++) {
+      var dt = new Date(y, m, d);
+      var s = effectiveShiftOf(ymd(dt), dt);
       if (s && counts[s] != null) counts[s] += 1;
-    });
+    }
     var isThisMonth = (todayDate.getFullYear() === y && todayDate.getMonth() === m);
     sumTitle.textContent = (isThisMonth ? '이번 달' : (m + 1) + '월') + ' 근무 요약';
     sumGrid.innerHTML = SHIFTS.map(function (s) {
@@ -1417,15 +1549,30 @@
     var yy = Number(parts[0]), mm = Number(parts[1]), dd = Number(parts[2]);
     var dt = new Date(yy, mm - 1, dd);
     var rec = shifts[selDate] || {};
+    var base = baseShiftFor(dt);
+    var ovr = overrideShiftOf(selDate);
+    var eff = ovr || base;
     dpDate.textContent = mm + '월 ' + dd + '일 (' + WEEKDAYS[dt.getDay()] + ')';
-    var hasShift = rec.s && SHIFT_LABEL[rec.s];
-    dpNow.textContent = hasShift ? ('현재: ' + SHIFT_LABEL[rec.s]) : '기록 없음';
-    dpNow.className = 'dp-now' + (hasShift ? ' sh-' + rec.s : '');
+    if (ovr) {
+      dpNow.textContent = '직접 수정: ' + SHIFT_LABEL[ovr] + (base ? ' (기본 ' + SHIFT_LABEL[base] + ')' : '');
+      dpNow.className = 'dp-now sh-' + ovr;
+    } else if (eff) {
+      dpNow.textContent = '패턴: ' + SHIFT_LABEL[eff];
+      dpNow.className = 'dp-now sh-' + eff;
+    } else {
+      dpNow.textContent = '기록 없음';
+      dpNow.className = 'dp-now';
+    }
     var btns = dpBody.querySelectorAll('.sh-btn');
     for (var i = 0; i < btns.length; i++) {
       var k = btns[i].getAttribute('data-shift') || '';
-      btns[i].classList.toggle('active', !!k && k === (rec.s || ''));
+      var on = (!!k && k === ovr);
+      btns[i].classList.toggle('active', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
     }
+    dpRevertBtn.disabled = !ovr;
+    dpRevertBtn.title = ovr ? '기본 패턴으로 되돌려요' : '이미 기본 패턴이에요';
+    dpClearBtn.disabled = !(ovr || (rec.m && rec.m.trim()));
     if (document.activeElement !== memoInput) memoInput.value = rec.m || '';
   }
 
@@ -1444,24 +1591,79 @@
       var key = ymd(dt);
       var dow = dt.getDay();
       var rec = shifts[key] || {};
-      var shLabel = (rec.s && SHIFT_LABEL[rec.s]) ? SHIFT_LABEL[rec.s] : '';
+      var ovr = overrideShiftOf(key);
+      var eff = ovr || baseShiftFor(dt);
+      var shLabel = eff ? SHIFT_LABEL[eff] : '';
       var cls = ['cal-cell'];
       if (dow === 0) cls.push('sun');
       if (dow === 6) cls.push('sat');
       if (key === todayKey) cls.push('today');
       if (key === selDate) cls.push('selected');
+      if (ovr) cls.push('is-ovr');
       if (rec.m) cls.push('has-memo');
-      var aria = (m + 1) + '월 ' + d + '일 (' + WEEKDAYS[dow] + ')' + (shLabel ? ', ' + shLabel : '');
+      var aria = (m + 1) + '월 ' + d + '일 (' + WEEKDAYS[dow] + ')' + (shLabel ? ', ' + shLabel : '') + (ovr ? ' (직접 수정)' : '');
       html += '<button type="button" class="' + cls.join(' ') + '" data-date="' + key + '"'
         + (key === todayKey ? ' aria-current="date"' : '') + ' aria-label="' + esc(aria) + '">'
         + '<span class="cal-num">' + d + '</span>'
-        + (shLabel ? '<span class="cal-sh sh-' + rec.s + '">' + shLabel + '</span>' : '<span class="cal-sh-empty" aria-hidden="true"></span>')
+        + (shLabel ? '<span class="cal-sh sh-' + eff + (ovr ? ' is-ovr' : '') + '">' + shLabel + '</span>' : '<span class="cal-sh-empty" aria-hidden="true"></span>')
         + '</button>';
     }
     calGrid.innerHTML = html;
     renderDayPanel();
     renderSummary();
   }
+
+  /* ── 내 근무조 선택 칩 ── */
+  function renderTeamChips() {
+    teamChips.innerHTML = TEAMS.map(function (t, i) {
+      var checked = t.id === teamId;
+      var full = (i === TEAMS.length - 1 && TEAMS.length % 2 === 1) ? ' full' : '';
+      return '<button type="button" role="radio" class="team-chip' + full + '" data-team="' + t.id + '" aria-checked="' + (checked ? 'true' : 'false') + '">' + t.label + '</button>';
+    }).join('');
+  }
+  function teamRuleText(t) {
+    if (!t.alt) return '월~금 ' + SHIFT_LABEL[t.weekday] + ' · 토·일 휴무';
+    var evenKey = teamFlip ? t.odd : t.even;
+    var oddKey = teamFlip ? t.even : t.odd;
+    return '짝수 주 ' + SHIFT_LABEL[evenKey] + ' · 홀수 주 ' + SHIFT_LABEL[oddKey] + ' · 토·일 휴무';
+  }
+  function syncTeamUi() {
+    var btns = teamChips.querySelectorAll('.team-chip');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-checked', btns[i].getAttribute('data-team') === teamId ? 'true' : 'false');
+    }
+    var t = TEAM_BY_ID[teamId];
+    teamFlipBtn.setAttribute('aria-pressed', teamFlip ? 'true' : 'false');
+    teamFlipBtn.disabled = !(t && t.alt);
+    teamFlipBtn.title = (t && t.alt) ? '회사 실제 A/B조가 반대로 보일 때 켜서 맞춰요' : '주간 고정은 A/B 구분이 없어요';
+    var wk = isoWeekNumber(todayDate);
+    teamHint.innerHTML = esc(teamRuleText(t))
+      + '<br>이번 주(' + wk + '주차) <b>' + SHIFT_LABEL[weekBaseShift(todayDate)] + '</b>'
+      + (teamFlip && t.alt ? ' · <b>A↔B 뒤집힘</b>' : '');
+  }
+
+  teamChips.addEventListener('click', function (e) {
+    var b = e.target.closest('.team-chip');
+    if (!b) return;
+    var id = b.getAttribute('data-team');
+    if (!TEAM_BY_ID[id]) return;
+    var changed = (id !== teamId);
+    teamId = id;
+    try { localStorage.setItem(TEAM_KEY, teamId); } catch (e2) {}
+    syncTeamUi();
+    renderCalendar();
+    if (changed) toast(TEAM_BY_ID[teamId].label + ' 선택 · 달력에 바로 적용했어요');
+  });
+
+  teamFlipBtn.addEventListener('click', function () {
+    var t = TEAM_BY_ID[teamId];
+    if (!t || !t.alt) return;
+    teamFlip = !teamFlip;
+    try { localStorage.setItem(FLIP_KEY, teamFlip ? '1' : '0'); } catch (e) {}
+    syncTeamUi();
+    renderCalendar();
+    toast(teamFlip ? 'A↔B 뒤집기 켜짐 · 주차별 A/B가 바뀌었어요' : 'A↔B 뒤집기 꺼짐');
+  });
 
   calGrid.addEventListener('click', function (e) {
     var cell = e.target.closest('button.cal-cell[data-date]');
@@ -1473,11 +1675,13 @@
   document.getElementById('calPrev').addEventListener('click', function () {
     calView = new Date(calView.getFullYear(), calView.getMonth() - 1, 1);
     selDate = null;
+    disarmMonthReset();
     renderCalendar();
   });
   document.getElementById('calNext').addEventListener('click', function () {
     calView = new Date(calView.getFullYear(), calView.getMonth() + 1, 1);
     selDate = null;
+    disarmMonthReset();
     renderCalendar();
   });
 
@@ -1499,26 +1703,53 @@
     if (showToast) toast(m ? '메모를 저장했어요' : '메모를 지웠어요');
   }
 
+  /* 날짜별 근무 배지 → 그 날만 기본 패턴 위에 덮어쓰기(오버라이드) */
   dpBody.addEventListener('click', function (e) {
     var b = e.target.closest('.sh-btn');
     if (!b || !selDate) return;
     var key = b.getAttribute('data-shift') || '';
-    if (!key) {
-      delete shifts[selDate];
+    if (!SHIFT_LABEL[key]) return;
+    var parts = selDate.split('-');
+    var dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    var base = baseShiftFor(dt);
+    var prev = shifts[selDate] || {};
+    var rec = {};
+    if (prev.m) rec.m = prev.m;
+    if (key === base) {
+      /* 기본 패턴과 같은 근무를 고르면 오버라이드를 두지 않고 패턴으로 되돌린다 */
+      if (rec.m) shifts[selDate] = rec;
+      else delete shifts[selDate];
       saveShifts();
-      memoInput.value = '';
       renderCalendar();
-      toast('이 날 기록을 지웠어요');
+      toast('기본 패턴과 같아 되돌렸어요 (' + SHIFT_LABEL[key] + ')');
       return;
     }
-    if (!SHIFT_LABEL[key]) return;
-    var m = memoInput.value.trim().slice(0, 60);
-    var rec = { s: key };
-    if (m) rec.m = m;
+    rec.s = key;
     shifts[selDate] = rec;
     saveShifts();
     renderCalendar();
-    toast(SHIFT_LABEL[key] + ' 저장');
+    toast(SHIFT_LABEL[key] + '로 수정 · 이 날만 적용했어요');
+  });
+
+  dpRevertBtn.addEventListener('click', function () {
+    if (!selDate) return;
+    var rec = shifts[selDate] || {};
+    if (!rec.s) return;
+    delete rec.s;
+    if (rec.m) shifts[selDate] = rec;
+    else delete shifts[selDate];
+    saveShifts();
+    renderCalendar();
+    toast('기본 패턴으로 되돌렸어요');
+  });
+
+  dpClearBtn.addEventListener('click', function () {
+    if (!selDate || !shifts[selDate]) return;
+    delete shifts[selDate];
+    saveShifts();
+    memoInput.value = '';
+    renderCalendar();
+    toast('이 날 수정·메모를 지웠어요');
   });
 
   memoSaveBtn.addEventListener('click', function () { saveMemo(true); });
@@ -1531,126 +1762,47 @@
   });
   memoInput.addEventListener('change', function () { saveMemo(false); });
 
-  /* 빠른 채우기 시작 근무 선택 (기억해 둔다: jigok_v2_quick_start_v1) */
-  var QUICK_START_KEY = 'jigok_v2_quick_start_v1';
-  var quickStart = { 'alt-day-night': 'day', 'alt-day-deep': 'day' };
-  (function loadQuickStart() {
-    try {
-      var raw = localStorage.getItem(QUICK_START_KEY);
-      if (!raw) return;
-      var obj = JSON.parse(raw);
-      if (!obj || typeof obj !== 'object') return;
-      if (obj['alt-day-night'] === 'day' || obj['alt-day-night'] === 'night') quickStart['alt-day-night'] = obj['alt-day-night'];
-      if (obj['alt-day-deep'] === 'day' || obj['alt-day-deep'] === 'deep') quickStart['alt-day-deep'] = obj['alt-day-deep'];
-    } catch (e) {}
-  })();
-  function saveQuickStart() {
-    try { localStorage.setItem(QUICK_START_KEY, JSON.stringify(quickStart)); } catch (e) {}
-  }
-  function syncQuickStartUi() {
-    var btns = quickBtns.querySelectorAll('.q-start-btn');
-    for (var i = 0; i < btns.length; i++) {
-      var g = btns[i].getAttribute('data-start-group');
-      var s = btns[i].getAttribute('data-start');
-      btns[i].setAttribute('aria-pressed', (quickStart[g] === s) ? 'true' : 'false');
-    }
-  }
-
-  /* 월~일 한 주의 월요일 날짜 */
-  function mondayOf(y, m, d) {
-    var dt = new Date(y, m, d);
-    var dow = dt.getDay();
-    dt.setDate(dt.getDate() - (dow === 0 ? 6 : dow - 1));
-    return dt;
-  }
-  /* 그 달 첫 평일(월~금)의 날짜 */
-  function firstWeekdayOfMonth(y, m) {
-    var total = new Date(y, m + 1, 0).getDate();
-    for (var d = 1; d <= total; d++) {
-      var dow = new Date(y, m, d).getDay();
-      if (dow !== 0 && dow !== 6) return d;
-    }
-    return 1;
-  }
-  /* 격주 패턴: 첫 평일이 든 주(월~일)를 1주차로, 평일 근무가 1주씩 firstShift ↔ secondShift, 토·일은 휴무 */
-  function altWeekPattern(y, m, firstShift, secondShift) {
-    var baseMon = mondayOf(y, m, firstWeekdayOfMonth(y, m));
-    return function (d) {
-      var dt = new Date(y, m, d);
-      var dow = dt.getDay();
-      if (dow === 0 || dow === 6) return 'rest';
-      var wk = Math.floor(Math.round((dt - baseMon) / 86400000) / 7);
-      return (wk % 2 === 0) ? firstShift : secondShift;
-    };
-  }
-
-  quickBtns.addEventListener('click', function (e) {
-    var sb = e.target.closest('.q-start-btn');
-    if (sb) {
-      var g = sb.getAttribute('data-start-group');
-      var st = sb.getAttribute('data-start');
-      if (!g || !st || !quickStart.hasOwnProperty(g)) return;
-      if (quickStart[g] === st) return;
-      quickStart[g] = st;
-      saveQuickStart();
-      syncQuickStartUi();
-      toast((g === 'alt-day-night' ? '주·야 격주' : '주·심야 격주') + ' 시작 근무: ' + SHIFT_LABEL[st]);
-      return;
-    }
-    var b = e.target.closest('[data-preset]');
-    if (!b) return;
-    var p = b.getAttribute('data-preset');
-    var y = calView.getFullYear(), m = calView.getMonth();
-    var days = new Date(y, m + 1, 0).getDate();
+  /* 이 달 수정·메모 초기화 (두 번 눌러 확인 · 근무조 선택은 유지) */
+  var resetArmed = false;
+  var resetArmedTimer = null;
+  function monthHasRecords(y, m) {
     var prefix = monthPrefix(y, m);
-    var has = Object.keys(shifts).some(function (k) { return k.indexOf(prefix) === 0; });
-    var mm = (m + 1) + '월';
-
-    if (p === 'clear') {
-      if (!has) { toast(mm + '에 지울 기록이 없어요'); return; }
-      if (!confirm(mm + '에 기록된 근무와 메모를 모두 지울까요?')) return;
-      Object.keys(shifts).forEach(function (k) { if (k.indexOf(prefix) === 0) delete shifts[k]; });
-      saveShifts();
-      renderCalendar();
-      toast(mm + ' 기록을 지웠어요');
+    return Object.keys(shifts).some(function (k) { return k.indexOf(prefix) === 0; });
+  }
+  function disarmMonthReset() {
+    clearTimeout(resetArmedTimer);
+    resetArmedTimer = null;
+    resetArmed = false;
+    monthResetBtn.setAttribute('aria-pressed', 'false');
+    monthResetBtn.textContent = '이 달 수정·메모 초기화';
+    monthResetCancelBtn.hidden = true;
+  }
+  monthResetBtn.addEventListener('click', function () {
+    var y = calView.getFullYear(), m = calView.getMonth();
+    if (!resetArmed) {
+      if (!monthHasRecords(y, m)) {
+        toast((m + 1) + '월에 지울 수정·메모가 없어요');
+        return;
+      }
+      resetArmed = true;
+      monthResetBtn.setAttribute('aria-pressed', 'true');
+      monthResetBtn.textContent = (m + 1) + '월 수정·메모 지울까요?';
+      monthResetCancelBtn.hidden = false;
+      clearTimeout(resetArmedTimer);
+      resetArmedTimer = setTimeout(disarmMonthReset, 6000);
       return;
     }
-
-    var pattern = null;
-    var patName = '';
-    if (p === 'alt-day-night') {
-      var s1 = quickStart['alt-day-night'];
-      pattern = altWeekPattern(y, m, s1, s1 === 'day' ? 'night' : 'day');
-      patName = '주·야 격주(' + SHIFT_LABEL[s1] + ' 시작)';
-    } else if (p === 'alt-day-deep') {
-      var s2 = quickStart['alt-day-deep'];
-      pattern = altWeekPattern(y, m, s2, s2 === 'day' ? 'deep' : 'day');
-      patName = '주·심야 격주(' + SHIFT_LABEL[s2] + ' 시작)';
-    } else if (p === 'day-fixed') {
-      pattern = function (d) {
-        var dow = new Date(y, m, d).getDay();
-        return (dow === 0 || dow === 6) ? 'rest' : 'day';
-      };
-      patName = '주간 고정';
-    } else {
-      return;
-    }
-    var msg = mm + '을 ' + patName + ' 패턴으로 채울까요?\n'
-      + (has ? '기존 근무 기록은 덮어써지고, ' : '') + '한 줄 메모는 그대로 둬요.';
-    if (!confirm(msg)) return;
-    for (var d = 1; d <= days; d++) {
-      var key = prefix + pad2(d);
-      var prev = shifts[key] || {};
-      var rec = { s: pattern(d) };
-      if (prev.m) rec.m = prev.m;
-      shifts[key] = rec;
-    }
+    var prefix = monthPrefix(y, m);
+    Object.keys(shifts).forEach(function (k) { if (k.indexOf(prefix) === 0) delete shifts[k]; });
     saveShifts();
+    disarmMonthReset();
     renderCalendar();
-    toast(mm + '을 ' + patName + ' 패턴으로 채웠어요');
+    toast((m + 1) + '월 수정·메모를 지웠어요 (근무조는 그대로)');
   });
+  monthResetCancelBtn.addEventListener('click', disarmMonthReset);
 
-  syncQuickStartUi();
+  renderTeamChips();
+  syncTeamUi();
 
   /* ───────── 시작 ───────── */
   renderCalendar();
