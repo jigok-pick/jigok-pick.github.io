@@ -1630,6 +1630,7 @@
   var trendList = document.getElementById('trendList');
   var trendMeta = document.getElementById('trendMeta');
   var trends = null;
+  var trendsShownMs = 0;
   var trendIdx = 0;
   var trendTimer = null;
   var trendOpen = false;
@@ -1639,6 +1640,7 @@
   var TREND_ROTATE_MS = 3600;
   var TRENDS_LIVE_URL = 'https://api.signal.bz/news/realtime';
   var TRENDS_FALLBACK_URL = './trends.json';
+  var TRENDS_CACHE_KEY = 'jigok_v2_trends_cache_v1';
   var TREND_LIVE_TIMEOUT_MS = 6000;
   var TREND_REFRESH_MS = 300000;
 
@@ -1730,14 +1732,16 @@
       .slice(0, 10);
   }
 
-  /* 실시간 검색어: api.signal.bz를 브라우저가 직접 호출한다 (CORS 허용, 키·비용 없음). 실패 시에만 ./trends.json으로 폴백 */
+  /* 실시간 검색어: api.signal.bz를 브라우저가 직접 호출한다 (CORS 허용, 키·비용 없음).
+     성공 결과는 localStorage에 저장해 두고, 이후 실패(타임아웃·오프라인·차단) 시 화면을 비우지 않고 캐시를 계속 보여 준다. */
   function fetchTrendsLive() {
     return trendFetchJson(TRENDS_LIVE_URL, TREND_LIVE_TIMEOUT_MS).then(function (data) {
       var items = normalizeTrendItems(data && data.top10);
       if (!items.length) throw new Error('empty live trends');
       var nowMs = Number(data && data.now);
-      var label = (isFinite(nowMs) && nowMs > 0) ? fmtTrendUpdated(nowMs, '실시간') : '';
-      return { items: items, label: label || '방금 갱신', live: true };
+      var valid = isFinite(nowMs) && nowMs > 0;
+      var label = valid ? fmtTrendUpdated(nowMs, '실시간') : '';
+      return { items: items, updatedMs: valid ? nowMs : Date.now(), label: label || '방금 갱신', live: true };
     });
   }
 
@@ -1745,9 +1749,53 @@
     return trendFetchJson(TRENDS_FALLBACK_URL, TREND_LIVE_TIMEOUT_MS).then(function (data) {
       var items = normalizeTrendItems(data && data.items);
       if (!items.length) throw new Error('empty trends');
+      var fileMs = data && data.updated ? Date.parse(data.updated) : 0;
+      if (!isFinite(fileMs) || fileMs < 0) fileMs = 0;
       var label = (data && data.updatedLabel) ? String(data.updatedLabel) : fmtTrendUpdated(data && data.updated, '기준');
-      return { items: items, label: label ? label + ' (예비)' : '예비 데이터', live: false };
+      return { items: items, updatedMs: fileMs, label: label ? label + ' (예비)' : '예비 데이터', live: false };
     });
+  }
+
+  function readTrendsCache() {
+    try {
+      var raw = localStorage.getItem(TRENDS_CACHE_KEY);
+      if (!raw) return null;
+      var c = JSON.parse(raw);
+      var items = normalizeTrendItems(c && c.items);
+      if (!items.length) return null;
+      var updatedMs = Number(c.updatedMs);
+      if (!isFinite(updatedMs) || updatedMs <= 0) updatedMs = Number(c.savedAt) || 0;
+      return {
+        items: items,
+        updatedMs: updatedMs,
+        label: c.label ? String(c.label) : fmtTrendUpdated(updatedMs, '실시간'),
+        savedAt: Number(c.savedAt) || updatedMs
+      };
+    } catch (e) { return null; }
+  }
+
+  function writeTrendsCache(result) {
+    try {
+      localStorage.setItem(TRENDS_CACHE_KEY, JSON.stringify({
+        items: result.items,
+        updatedMs: result.updatedMs,
+        label: result.label,
+        savedAt: Date.now()
+      }));
+    } catch (e) {}
+  }
+
+  function applyTrends(items, label, updatedMs) {
+    ticker.classList.remove('ticker-error');
+    trends = {
+      items: items,
+      meta: (label ? label + ' · ' : '') + '실시간 검색어는 수시로 바뀌어요'
+    };
+    trendsShownMs = Number(updatedMs) || 0;
+    renderTrendList();
+    trendIdx = 0;
+    setTickerNow(0);
+    startTrendTimer();
   }
 
   function clearTrendRefresh() {
@@ -1771,21 +1819,33 @@
     if (trendLoading) return;
     trendLoading = true;
     trendLastLoadAt = Date.now();
+
+    /* 1) 캐시가 있으면 먼저 바로 그린다 (로딩 중 빈 칸·오류 없음) */
+    if (!trends) {
+      var cache0 = readTrendsCache();
+      if (cache0) applyTrends(cache0.items, cache0.label, cache0.updatedMs);
+    }
+
+    /* 2) 실시간 호출 → 성공 시 최신 데이터로 교체 + 캐시 저장 */
     fetchTrendsLive()
-      .catch(function () { return fetchTrendsFallback(); })
-      .then(function (result) {
-        ticker.classList.remove('ticker-error');
-        trends = {
-          items: result.items,
-          meta: (result.label ? result.label + ' · ' : '') + '실시간 검색어는 수시로 바뀌어요'
-        };
-        renderTrendList();
-        trendIdx = 0;
-        setTickerNow(0);
-        startTrendTimer();
+      .then(function (live) {
+        writeTrendsCache(live);
+        applyTrends(live.items, live.label, live.updatedMs);
+      }, function () {
+        /* 3) 실패 시 예비 파일(trends.json)로 넘어간다.
+           현재 떠 있는 것(라이브·캐시)이 예비 파일보다 최신이면 아무것도 바꾸지 않고 그대로 유지한다 */
+        return fetchTrendsFallback().then(function (file) {
+          var cache = readTrendsCache();
+          var shownMs = trendsShownMs || 0;
+          var cacheMs = cache ? cache.updatedMs : 0;
+          if (!trends || (file.updatedMs && file.updatedMs > Math.max(shownMs, cacheMs))) {
+            applyTrends(file.items, file.label, file.updatedMs);
+          }
+        });
       })
       .catch(function () {
-        /* 이미 보여주던 검색어가 있으면 자동 재조회 실패로 화면을 지우지 않는다 */
+        /* 4) 실시간·예비 둘 다 실패: 이미 떠 있는 목록(캐시 포함)이 있으면 그대로 유지한다.
+              아무것도 없을 때만 오류 문구를 보여 준다 */
         if (trends) return;
         ticker.classList.add('ticker-error');
         tickerRank.textContent = '';
