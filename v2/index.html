@@ -1427,14 +1427,16 @@
   var WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
 
   /* 근무조 규칙 배열 — 새 조(C조·3조 등)는 여기에 항목만 추가하면 달력·요약·칩에 자동 반영된다.
-     - alt: true  → 평일은 ISO 주차 홀/짝에 따라 even / odd 근무, 토·일 휴무
+     - alt: true  → 평일은 기준 주 패리티(짝수/홀수)에 따라 even / odd 근무, 토·일 휴무
+                   기준 주 = 2026-12-21~27(ISO 52주차) → 짝수(even): A조 주간, B조 야간/심야
+                   다음 주(2026-12-28~)부터 매주 홀/짝이 계속 교대한다
      - alt: false → 평일은 weekday 고정 근무, 토·일 휴무 */
   var TEAMS = [
     { id: 'ya-a',   label: '주·야 A조',   alt: true,  even: 'day',   odd: 'night' },
     { id: 'ya-b',   label: '주·야 B조',   alt: true,  even: 'night', odd: 'day' },
     { id: 'deep-a', label: '주·심야 A조', alt: true,  even: 'day',   odd: 'deep' },
     { id: 'deep-b', label: '주·심야 B조', alt: true,  even: 'deep',  odd: 'day' },
-    { id: 'fixed',  label: '주간 고정',   alt: false, weekday: 'day' }
+    { id: 'fixed',  label: 'C조 (주간 고정)', alt: false, weekday: 'day' }
   ];
   var TEAM_BY_ID = {};
   TEAMS.forEach(function (t) { TEAM_BY_ID[t.id] = t; });
@@ -1470,13 +1472,26 @@
   var calView = new Date(todayDate.getFullYear(), todayDate.getMonth(), 1);
   var selDate = todayKey;
 
-  /* ISO 8601 주차 (월요일 시작 · 그 해 첫 목요일이 든 주가 1주차) — 연도 경계에서도 A/B가 이어진다 */
+  /* ISO 8601 주차 (월요일 시작 · 그 해 첫 목요일이 든 주가 1주차) — 주차 표시용 */
   function isoWeekNumber(dt) {
     var t = new Date(Date.UTC(dt.getFullYear(), dt.getMonth(), dt.getDate()));
     var dow = t.getUTCDay() || 7;
     t.setUTCDate(t.getUTCDate() + 4 - dow);
     var yearStart = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
     return Math.ceil((((t - yearStart) / 86400000) + 1) / 7);
+  }
+
+  /* 기본 주차 기준 고정 — 기준 주 2026-12-21(월)~27(일) = ISO 52주차를 '짝수(even)'로 둔다.
+     2026년은 53주가 있는 해라 ISO 주차 번호의 홀/짝은 2026년 53주(홀) → 2027년 1주(홀)로
+     두 주 연속 홀수가 되어 격주 교대가 끊긴다. 그래서 번호 대신 기준 주와의 '주 간격'을 세어
+     매주 홀/짝이 계속 교대하게 한다. (기준 주 짝수 → 다음 주 홀수 → 그다음 주 짝수 ...) */
+  var BASE_WEEK_UTC = Date.UTC(2026, 11, 21); // 2026-12-21 월요일
+  function weekParityOdd(dt) {
+    var u = Date.UTC(dt.getFullYear(), dt.getMonth(), dt.getDate());
+    var dow = (new Date(u).getUTCDay() + 6) % 7; // 월=0 … 일=6
+    var monday = u - dow * 86400000;
+    var weeks = Math.round((monday - BASE_WEEK_UTC) / (7 * 86400000));
+    return (((weeks % 2) + 2) % 2) === 1;
   }
 
   /* 선택한 근무조·뒤집기 상태 · 근무조 영역 펼침/접힘 */
@@ -1507,11 +1522,11 @@
   }
 
   /* 그 주의 평일 기준 근무 — 주말이어도 주차 기준으로 계산 */
-  function weekBaseShift(dt) {
-    var team = TEAM_BY_ID[teamId];
+  function weekBaseShift(dt, team) {
+    team = team || TEAM_BY_ID[teamId];
     if (!team) return '';
     if (!team.alt) return team.weekday;
-    var odd = (isoWeekNumber(dt) % 2 === 1);
+    var odd = weekParityOdd(dt);
     if (teamFlip) odd = !odd;
     return odd ? team.odd : team.even;
   }
@@ -1691,9 +1706,9 @@
   }
   function teamRuleText(t) {
     if (!t.alt) return '월~금 ' + SHIFT_LABEL[t.weekday] + ' · 토·일 휴무';
-    var evenKey = teamFlip ? t.odd : t.even;
-    var oddKey = teamFlip ? t.even : t.odd;
-    return '짝수 주 ' + SHIFT_LABEL[evenKey] + ' · 홀수 주 ' + SHIFT_LABEL[oddKey] + ' · 토·일 휴무';
+    var nextWeek = new Date(todayDate.getFullYear(), todayDate.getMonth(), todayDate.getDate() + 7);
+    return '이번 주 ' + SHIFT_LABEL[weekBaseShift(todayDate, t)]
+      + ' · 다음 주 ' + SHIFT_LABEL[weekBaseShift(nextWeek, t)] + ' · 매주 교대 · 토·일 휴무';
   }
   function syncTeamUi() {
     var btns = teamChips.querySelectorAll('.team-chip');
@@ -1703,10 +1718,12 @@
     var t = TEAM_BY_ID[teamId];
     teamFlipBtn.setAttribute('aria-pressed', teamFlip ? 'true' : 'false');
     teamFlipBtn.disabled = !(t && t.alt);
-    teamFlipBtn.title = (t && t.alt) ? '회사 실제 A/B조가 반대로 보일 때 켜서 맞춰요' : '주간 고정은 A/B 구분이 없어요';
+    teamFlipBtn.title = (t && t.alt) ? '회사 실제 A/B조가 반대로 보일 때 켜서 맞춰요' : 'C조 (주간 고정)은 A/B 구분이 없어요';
     var wk = isoWeekNumber(todayDate);
+    var nextWeekDt = new Date(todayDate.getFullYear(), todayDate.getMonth(), todayDate.getDate() + 7);
     teamHint.innerHTML = esc(teamRuleText(t))
       + '<br>이번 주(' + wk + '주차) <b>' + SHIFT_LABEL[weekBaseShift(todayDate)] + '</b>'
+      + (t.alt ? ' · 다음 주 <b>' + SHIFT_LABEL[weekBaseShift(nextWeekDt)] + '</b>' : '')
       + (teamFlip && t.alt ? ' · <b>A↔B 뒤집힘</b>' : '');
     teamNow.innerHTML = '현재: ' + esc(t.label)
       + (t.alt && teamFlip ? ' <b>(반전)</b>' : '')
