@@ -783,7 +783,7 @@
   .al-sum-toggle:active { transform: scale(0.98); }
   .al-sum-panel { display: flex; flex-direction: column; gap: 5px; padding: 8px 7px 7px; border-radius: 10px; background: var(--card-sub); }
   .al-sum-panel[hidden] { display: none; }
-  .al-sum-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  .al-sum-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; }
   .al-sum-f { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
   .al-sum-f > span:first-child { padding-left: 1px; font-size: 10px; font-weight: 700; line-height: 1.2; color: var(--muted); }
   .al-sum-in { display: block; min-width: 0; border: 1px solid var(--border); border-radius: 7px; background: var(--bg); }
@@ -1239,11 +1239,11 @@
         <!-- 5개 수당 간편 합산 (기본 접힘 · 비워 둠 · localStorage 전용, 합계는 위 통상수당에 자동 반영) -->
         <div class="al-sum-panel" id="alSumPanel" hidden>
           <div class="al-sum-grid">
-            <label class="al-sum-f"><span>근속</span><span class="al-sum-in"><input id="alSum0" type="text" inputmode="numeric" maxlength="11" autocomplete="off" placeholder="0" aria-label="근속 수당 (월, 원)"></span></label>
-            <label class="al-sum-f"><span>업무</span><span class="al-sum-in"><input id="alSum1" type="text" inputmode="numeric" maxlength="11" autocomplete="off" placeholder="0" aria-label="업무 수당 (월, 원)"></span></label>
-            <label class="al-sum-f"><span>능률</span><span class="al-sum-in"><input id="alSum2" type="text" inputmode="numeric" maxlength="11" autocomplete="off" placeholder="0" aria-label="능률 수당 (월, 원)"></span></label>
-            <label class="al-sum-f"><span>교대</span><span class="al-sum-in"><input id="alSum3" type="text" inputmode="numeric" maxlength="11" autocomplete="off" placeholder="0" aria-label="교대 수당 (월, 원)"></span></label>
-            <label class="al-sum-f"><span>조정</span><span class="al-sum-in"><input id="alSum4" type="text" inputmode="numeric" maxlength="11" autocomplete="off" placeholder="0" aria-label="조정 수당 (월, 원)"></span></label>
+            <label class="al-sum-f"><span>근속수당</span><span class="al-sum-in"><input id="alSum0" type="text" inputmode="numeric" maxlength="11" autocomplete="off" placeholder="0" aria-label="근속수당 (월, 원)"></span></label>
+            <label class="al-sum-f"><span>업무수당</span><span class="al-sum-in"><input id="alSum1" type="text" inputmode="numeric" maxlength="11" autocomplete="off" placeholder="0" aria-label="업무수당 (월, 원)"></span></label>
+            <label class="al-sum-f"><span>근무능률향상수당</span><span class="al-sum-in"><input id="alSum2" type="text" inputmode="numeric" maxlength="11" autocomplete="off" placeholder="0" aria-label="근무능률향상수당 (월, 원)"></span></label>
+            <label class="al-sum-f"><span>연속2교대전환수당</span><span class="al-sum-in"><input id="alSum3" type="text" inputmode="numeric" maxlength="11" autocomplete="off" placeholder="0" aria-label="연속2교대전환수당 (월, 원)"></span></label>
+            <label class="al-sum-f"><span>조정수당</span><span class="al-sum-in"><input id="alSum4" type="text" inputmode="numeric" maxlength="11" autocomplete="off" placeholder="0" aria-label="조정수당 (월, 원)"></span></label>
           </div>
           <p class="al-sum-note">기본급2·~수당2·연장/특근/심야·가족·유류 제외</p>
         </div>
