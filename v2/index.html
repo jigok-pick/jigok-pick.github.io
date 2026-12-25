@@ -352,6 +352,7 @@
   }
   .cal-month { min-width: 94px; text-align: center; font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
   .cal-note { font-size: 11.5px; color: var(--muted); background: var(--card-sub); border-radius: 8px; padding: 6px 8px; margin-bottom: 10px; }
+  .team-panel .cal-note { margin: 8px 0 0; }
   .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
   .cal-wd { text-align: center; font-size: 11px; font-weight: 700; color: var(--muted); padding-bottom: 3px; }
   .cal-wd.sun { color: var(--sun); }
@@ -791,8 +792,6 @@
         <button type="button" id="calNext" aria-label="다음 달">▶</button>
       </div>
     </div>
-    <p class="cal-note">※ 이 캘린더는 내 폰에만 저장되며 다른 사람에게 보이지 않아요</p>
-
     <div class="team-pick" id="teamPick">
       <div class="team-bar" id="teamBar" hidden>
         <span class="team-now" id="teamNow"></span>
@@ -814,6 +813,7 @@
           </span>
         </div>
         <p class="team-hint" id="teamHint"></p>
+        <p class="cal-note">※ 이 캘린더는 내 폰에만 저장되며 다른 사람에게 보이지 않아요</p>
       </div>
     </div>
 
