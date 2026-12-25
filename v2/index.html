@@ -509,6 +509,44 @@
   .team-chip:active { transform: scale(0.98); }
   .team-hint { margin-top: 6px; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
   .team-hint b { color: var(--brand-text); font-weight: 800; }
+  .team-head-actions { display: flex; align-items: center; gap: 6px; }
+  .team-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--card);
+  }
+  .team-bar[hidden], .team-panel[hidden], .team-collapse[hidden] { display: none; }
+  .team-now {
+    min-width: 0;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: -0.1px;
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .team-now b { color: var(--warn-fg); font-weight: 800; }
+  .team-now .team-sub { font-weight: 600; color: var(--muted); }
+  .team-toggle {
+    flex: 0 0 auto;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px 10px;
+    background: var(--card);
+    color: var(--brand-text);
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .team-toggle:active { transform: scale(0.98); }
   .cal-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin: 8px 2px 0; font-size: 10.5px; color: var(--muted); }
   .cal-legend .lg { width: 6px; height: 6px; border-radius: 50%; display: inline-block; margin-left: 8px; }
   .cal-legend .lg:first-child { margin-left: 0; }
@@ -752,12 +790,21 @@
     <p class="cal-note">※ 이 캘린더는 내 폰에만 저장되며 다른 사람에게 보이지 않아요</p>
 
     <div class="team-pick" id="teamPick">
-      <div class="team-head">
-        <span class="team-title" id="teamTitle">내 근무조 선택</span>
-        <button type="button" class="flip-btn" id="teamFlip" aria-pressed="false" title="회사 실제 A/B조가 반대로 보일 때 켜서 맞춰요">A↔B 뒤집기</button>
+      <div class="team-bar" id="teamBar" hidden>
+        <span class="team-now" id="teamNow"></span>
+        <button type="button" class="team-toggle" id="teamToggle" aria-expanded="false" aria-controls="teamPanel">조 변경</button>
       </div>
-      <div class="team-chips" id="teamChips" role="radiogroup" aria-labelledby="teamTitle"></div>
-      <p class="team-hint" id="teamHint"></p>
+      <div class="team-panel" id="teamPanel">
+        <div class="team-head">
+          <span class="team-title" id="teamTitle">내 근무조 선택</span>
+          <div class="team-head-actions">
+            <button type="button" class="flip-btn" id="teamFlip" aria-pressed="false" title="회사 실제 A/B조가 반대로 보일 때 켜서 맞춰요">A↔B 뒤집기</button>
+            <button type="button" class="team-toggle team-collapse" id="teamCollapse" aria-expanded="true" aria-controls="teamPanel" hidden>접기</button>
+          </div>
+        </div>
+        <div class="team-chips" id="teamChips" role="radiogroup" aria-labelledby="teamTitle"></div>
+        <p class="team-hint" id="teamHint"></p>
+      </div>
     </div>
 
     <div class="cal-grid" id="calGrid" role="group" aria-label="월간 교대근무 달력"></div>
@@ -1365,6 +1412,7 @@
   var SHIFT_KEY = 'jigok_v2_shifts_v1';   // 날짜별 직접 수정(오버라이드)·한 줄 메모
   var TEAM_KEY = 'jigok_v2_team_v1';      // 선택한 근무조
   var FLIP_KEY = 'jigok_v2_team_flip_v1'; // A↔B 뒤집기 ('1' = 켜짐)
+  var TEAM_PANEL_KEY = 'jigok_v2_team_panel_open_v1'; // 근무조 선택 영역 펼침('1')/접힘('0')
   var SHIFTS = [
     { key: 'day', label: '주간' },
     { key: 'night', label: '야간' },
@@ -1406,6 +1454,11 @@
   var teamChips = document.getElementById('teamChips');
   var teamHint = document.getElementById('teamHint');
   var teamFlipBtn = document.getElementById('teamFlip');
+  var teamBar = document.getElementById('teamBar');
+  var teamNow = document.getElementById('teamNow');
+  var teamToggleBtn = document.getElementById('teamToggle');
+  var teamCollapseBtn = document.getElementById('teamCollapse');
+  var teamPanel = document.getElementById('teamPanel');
   var monthResetBtn = document.getElementById('monthReset');
   var monthResetCancelBtn = document.getElementById('monthResetCancel');
 
@@ -1426,17 +1479,32 @@
     return Math.ceil((((t - yearStart) / 86400000) + 1) / 7);
   }
 
-  /* 선택한 근무조·뒤집기 상태 */
+  /* 선택한 근무조·뒤집기 상태 · 근무조 영역 펼침/접힘 */
   var teamId = TEAMS[0].id;
   var teamFlip = false;
+  var teamSelected = false;   // 이 기기에서 근무조를 실제로 고른 적 있는지
+  var teamPanelOpen = true;   // 처음 접속(미선택)은 항상 펼침
   (function loadTeam() {
     try {
       var id = localStorage.getItem(TEAM_KEY);
-      if (id && TEAM_BY_ID[id]) teamId = id;
+      if (id && TEAM_BY_ID[id]) { teamId = id; teamSelected = true; }
       teamFlip = localStorage.getItem(FLIP_KEY) === '1';
-      if (localStorage.getItem(TEAM_KEY) !== teamId) localStorage.setItem(TEAM_KEY, teamId);
+      if (teamSelected) teamPanelOpen = localStorage.getItem(TEAM_PANEL_KEY) !== '0';
     } catch (e) {}
   })();
+
+  /* 근무조 선택 영역 펼침/접힘 — 접히면 한 줄 요약 바만 보인다 */
+  function applyTeamPanel(open, persist) {
+    teamPanelOpen = !!open;
+    teamBar.hidden = teamPanelOpen;
+    teamPanel.hidden = !teamPanelOpen;
+    teamToggleBtn.setAttribute('aria-expanded', teamPanelOpen ? 'true' : 'false');
+    teamCollapseBtn.setAttribute('aria-expanded', teamPanelOpen ? 'true' : 'false');
+    teamCollapseBtn.hidden = !teamSelected;
+    if (persist) {
+      try { localStorage.setItem(TEAM_PANEL_KEY, teamPanelOpen ? '1' : '0'); } catch (e) {}
+    }
+  }
 
   /* 그 주의 평일 기준 근무 — 주말이어도 주차 기준으로 계산 */
   function weekBaseShift(dt) {
@@ -1640,6 +1708,10 @@
     teamHint.innerHTML = esc(teamRuleText(t))
       + '<br>이번 주(' + wk + '주차) <b>' + SHIFT_LABEL[weekBaseShift(todayDate)] + '</b>'
       + (teamFlip && t.alt ? ' · <b>A↔B 뒤집힘</b>' : '');
+    teamNow.innerHTML = '현재: ' + esc(t.label)
+      + (t.alt && teamFlip ? ' <b>(반전)</b>' : '')
+      + ' <span class="team-sub">· 이번 주 ' + esc(SHIFT_LABEL[weekBaseShift(todayDate)]) + '</span>';
+    applyTeamPanel(teamPanelOpen, false);
   }
 
   teamChips.addEventListener('click', function (e) {
@@ -1649,10 +1721,20 @@
     if (!TEAM_BY_ID[id]) return;
     var changed = (id !== teamId);
     teamId = id;
+    teamSelected = true;
     try { localStorage.setItem(TEAM_KEY, teamId); } catch (e2) {}
     syncTeamUi();
     renderCalendar();
+    applyTeamPanel(false, true);
     if (changed) toast(TEAM_BY_ID[teamId].label + ' 선택 · 달력에 바로 적용했어요');
+  });
+
+  teamToggleBtn.addEventListener('click', function () {
+    applyTeamPanel(true, true);
+  });
+
+  teamCollapseBtn.addEventListener('click', function () {
+    applyTeamPanel(false, true);
   });
 
   teamFlipBtn.addEventListener('click', function () {
