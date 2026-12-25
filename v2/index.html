@@ -518,35 +518,20 @@
   .team-bar {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     gap: 8px;
-    padding: 7px 10px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: var(--card);
   }
   .team-bar[hidden], .team-panel[hidden], .team-collapse[hidden] { display: none; }
-  .team-now {
-    min-width: 0;
-    font-size: 12.5px;
-    font-weight: 800;
-    letter-spacing: -0.1px;
-    color: var(--text);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .team-now b { color: var(--warn-fg); font-weight: 800; }
-  .team-now .team-sub { font-weight: 600; color: var(--muted); }
   .team-toggle {
     flex: 0 0 auto;
     border: 1px solid var(--border);
     border-radius: 999px;
-    padding: 4px 10px;
+    padding: 5px 12px;
     background: var(--card);
     color: var(--brand-text);
-    font-size: 11px;
+    font-size: 11.5px;
     font-weight: 800;
+    line-height: 1.3;
     white-space: nowrap;
     cursor: pointer;
     touch-action: manipulation;
@@ -794,7 +779,6 @@
     </div>
     <div class="team-pick" id="teamPick">
       <div class="team-bar" id="teamBar" hidden>
-        <span class="team-now" id="teamNow"></span>
         <button type="button" class="team-toggle" id="teamToggle" aria-expanded="false" aria-controls="teamPanel">조 변경</button>
       </div>
       <div class="team-panel" id="teamPanel">
@@ -1466,7 +1450,6 @@
   var teamHint = document.getElementById('teamHint');
   var teamNightRow = document.getElementById('teamNightRow');
   var teamBar = document.getElementById('teamBar');
-  var teamNow = document.getElementById('teamNow');
   var teamToggleBtn = document.getElementById('teamToggle');
   var teamCollapseBtn = document.getElementById('teamCollapse');
   var teamPanel = document.getElementById('teamPanel');
@@ -1764,8 +1747,6 @@
     teamHint.innerHTML = esc(teamRuleText(t))
       + '<br>이번 주(' + wk + '주차) <b>' + SHIFT_LABEL[weekBaseShift(todayDate)] + '</b>'
       + (t.alt ? ' · 다음 주 <b>' + SHIFT_LABEL[weekBaseShift(nextWeekDt)] + '</b>' : '');
-    teamNow.innerHTML = '현재: ' + esc(t.label)
-      + ' <span class="team-sub">· 이번 주 ' + esc(SHIFT_LABEL[weekBaseShift(todayDate)]) + '</span>';
     applyTeamPanel(teamPanelOpen, false);
   }
 
