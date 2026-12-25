@@ -763,6 +763,8 @@
   .al-inwrap input::placeholder { font-weight: 600; color: var(--muted); }
   .al-unit { flex: 0 0 auto; font-size: 10px; font-weight: 600; color: var(--muted); white-space: nowrap; }
   .al-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .al-rate-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .al-hint { margin-top: -3px; font-size: 10px; font-weight: 600; line-height: 1.35; color: var(--muted); }
   .al-results { margin-top: 2px; }
   .al-row { padding: 7px 0; border-bottom: 1px dashed var(--border); }
   .al-row-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
@@ -780,10 +782,8 @@
   /* ── 성과금 계산기 (접이식 · localStorage 전용) ── */
   .bonus { margin-top: 8px; }
   .bonus .allow-panel { margin-top: 8px; }
-  .bn-check { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: var(--muted); cursor: pointer; -webkit-user-select: none; user-select: none; }
-  .bn-check input[type="checkbox"] { width: 15px; height: 15px; margin: 0; accent-color: var(--brand); cursor: pointer; }
-  .bonus-ot { display: flex; flex-direction: column; gap: 3px; }
-  .bonus-ot[hidden] { display: none; }
+  .bn-base-note { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 8px; font-size: 10.5px; line-height: 1.35; color: var(--muted); }
+  .bn-base-note .wage-toggle[hidden] { display: none; }
   .bn-chips { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
   .bn-chips-l { font-size: 10.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
   .bn-chip {
@@ -1151,10 +1151,17 @@
         <div class="al-counts">
           <div class="al-count"><span class="al-count-l">이 달 특근</span><b id="alExtraDays">0</b><span class="al-count-u">일</span></div>
         </div>
-        <label class="al-field">
-          <span class="al-lbl" style="min-height:0">통상시급 (원)</span>
-          <span class="al-inwrap"><input id="alRate" type="text" inputmode="decimal" maxlength="12" autocomplete="off" placeholder="예: 12,000" aria-label="통상시급 (원)"><span class="al-unit">원</span></span>
-        </label>
+        <div class="al-rate-grid">
+          <label class="al-field">
+            <span class="al-lbl" style="min-height:0">통상시급 (원)</span>
+            <span class="al-inwrap"><input id="alRate" type="text" inputmode="decimal" maxlength="12" autocomplete="off" placeholder="예: 12,000" aria-label="통상시급 (원)"><span class="al-unit">원</span></span>
+          </label>
+          <label class="al-field">
+            <span class="al-lbl" style="min-height:0">기본시급 (원)</span>
+            <span class="al-inwrap"><input id="alBaseRate" type="text" inputmode="decimal" maxlength="12" autocomplete="off" placeholder="예: 12,000" aria-label="기본시급 (원)"><span class="al-unit">원</span></span>
+          </label>
+        </div>
+        <p class="al-hint">통상시급 → 특근 계산 · 기본시급 → 아래 성과금 계산</p>
         <!-- 통상시급을 모르면 계산기 (접힘 · localStorage 전용 · 기본 금액 미리 채움 없음) -->
         <div class="wage" id="wageCalc">
           <button type="button" class="wage-toggle" id="wageToggle" aria-expanded="false" aria-controls="wagePanel">시급을 모르면 계산하기</button>
@@ -1212,33 +1219,9 @@
           <span class="al-lbl" style="min-height:0">100% 기준급 (월)</span>
           <span class="al-inwrap"><input id="bnBase" type="text" inputmode="numeric" maxlength="15" autocomplete="off" placeholder="예: 0" aria-label="100% 기준급 (월)"><span class="al-unit">원</span></span>
         </label>
-        <!-- 100% 기준급 간편 계산 (접힘 · localStorage 전용 · 기본 금액 미리 채움 없음) -->
-        <div class="wage" id="bnCalc">
-          <button type="button" class="wage-toggle" id="bnCalcToggle" aria-expanded="false" aria-controls="bnCalcPanel">기본급 + 수당으로 100% 기준 계산</button>
-          <div class="wage-panel" id="bnCalcPanel" hidden>
-            <div class="wage-field">
-              <div class="wage-top"><label class="wage-lbl" for="bnPay">기본급 (월)</label></div>
-              <span class="al-inwrap"><input id="bnPay" type="text" inputmode="numeric" maxlength="15" autocomplete="off" placeholder="예: 0" aria-label="기본급 (월)"><span class="al-unit">원</span></span>
-            </div>
-            <div class="wage-field">
-              <div class="wage-top"><label class="wage-lbl" for="bnAllow">통상수당 (월)</label></div>
-              <span class="al-inwrap"><input id="bnAllow" type="text" inputmode="numeric" maxlength="15" autocomplete="off" placeholder="예: 0" aria-label="통상수당 (월)"><span class="al-unit">원</span></span>
-            </div>
-            <label class="bn-check" for="bnOtOn">
-              <input type="checkbox" id="bnOtOn">
-              <span>고정 연장 포함 (구통상시급 × 30h × 1.5)</span>
-            </label>
-            <div class="bonus-ot" id="bnOtRow" hidden>
-              <div class="wage-top"><label class="wage-lbl" for="bnOtRate">구통상시급 (선택)</label><span class="wage-div">× 30h × 1.5</span></div>
-              <span class="al-inwrap"><input id="bnOtRate" type="text" inputmode="numeric" maxlength="15" autocomplete="off" placeholder="비우면 (기본급+통상수당) ÷ 240" aria-label="구통상시급 (원)"><span class="al-unit">원</span></span>
-              <p class="wage-foot" id="bnOtNote"></p>
-            </div>
-            <div class="wage-result">
-              <span class="wage-res-l">100% 기준급 예상</span>
-              <b class="wage-res-v" id="bnCalcResult">0원</b>
-              <button type="button" class="wage-apply" id="bnCalcApply" disabled>기준급 적용</button>
-            </div>
-          </div>
+        <div class="bn-base-note">
+          <span id="bnBaseNote">기본시급을 넣으면 × 240h로 자동 계산돼요</span>
+          <button type="button" class="wage-toggle" id="bnBaseAuto" hidden>기본시급 × 240h로 되돌리기</button>
         </div>
         <div class="al-grid">
           <label class="al-field">
@@ -2675,6 +2658,7 @@
   var allowPanel = document.getElementById('allowPanel');
   var alExtraDays = document.getElementById('alExtraDays');
   var alRate = document.getElementById('alRate');
+  var alBaseRate = document.getElementById('alBaseRate');
   var alOtDay = document.getElementById('alOtDay');
   var alOtExt = document.getElementById('alOtExt');
   var alAmtOt = document.getElementById('alAmtOt');
@@ -2738,7 +2722,7 @@
     return String(n);
   }
 
-  var allow = { rate: '', otDay: 8, otExt: 0 };
+  var allow = { rate: '', baseRate: '', otDay: 8, otExt: 0 };
   (function loadAllow() {
     try {
       var raw = localStorage.getItem(ALLOW_KEY);
@@ -2746,6 +2730,7 @@
       var o = JSON.parse(raw);
       if (!o || typeof o !== 'object') return;
       if (o.rate != null && /^\d{1,9}(\.\d{1,2})?$/.test(String(o.rate))) allow.rate = String(o.rate);
+      if (o.baseRate != null && /^\d{1,9}(\.\d{1,2})?$/.test(String(o.baseRate))) allow.baseRate = String(o.baseRate);
       if (o.otDay != null && isFinite(Number(o.otDay))) allow.otDay = clampH(o.otDay, 24);
       if (o.otExt != null && isFinite(Number(o.otExt))) allow.otExt = clampH(o.otExt, 744);
     } catch (e) {}
@@ -2754,7 +2739,7 @@
   function saveAllow() {
     try {
       localStorage.setItem(ALLOW_KEY, JSON.stringify({
-        v: 2, rate: allow.rate, otDay: allow.otDay, otExt: allow.otExt
+        v: 3, rate: allow.rate, baseRate: allow.baseRate, otDay: allow.otDay, otExt: allow.otExt
       }));
     } catch (e) {}
   }
@@ -2814,6 +2799,7 @@
 
   function syncAllowInputs() {
     alRate.value = allow.rate ? formatRateInput(allow.rate) : '';
+    alBaseRate.value = allow.baseRate ? formatRateInput(allow.baseRate) : '';
     alOtDay.value = allow.otDay;
     alOtExt.value = allow.otExt;
   }
@@ -2895,6 +2881,15 @@
     saveAllow();
     calcAllowance();
   });
+  /* 기본시급 — 통상시급과 같은 소수점 입력 규칙, 바꾸면 아래 성과금 100% 기준급(× 240h) 자동 반영 */
+  alBaseRate.addEventListener('input', function () {
+    var raw = rateRawStr(alBaseRate.value);
+    var formatted = formatRateInput(raw);
+    if (alBaseRate.value !== formatted) alBaseRate.value = formatted;
+    allow.baseRate = raw.replace(/\.$/, '');
+    saveAllow();
+    syncBonusBaseFromRate();
+  });
   function bindHourInput(el, key, max) {
     el.addEventListener('input', function () {
       if (el.readOnly) return;
@@ -2932,16 +2927,8 @@
   var bonusToggleBtn = document.getElementById('bonusToggle');
   var bonusPanel = document.getElementById('bonusPanel');
   var bnBase = document.getElementById('bnBase');
-  var bnCalcToggle = document.getElementById('bnCalcToggle');
-  var bnCalcPanel = document.getElementById('bnCalcPanel');
-  var bnPay = document.getElementById('bnPay');
-  var bnAllow = document.getElementById('bnAllow');
-  var bnOtOn = document.getElementById('bnOtOn');
-  var bnOtRate = document.getElementById('bnOtRate');
-  var bnOtRow = document.getElementById('bnOtRow');
-  var bnOtNote = document.getElementById('bnOtNote');
-  var bnCalcResult = document.getElementById('bnCalcResult');
-  var bnCalcApply = document.getElementById('bnCalcApply');
+  var bnBaseNote = document.getElementById('bnBaseNote');
+  var bnBaseAuto = document.getElementById('bnBaseAuto');
   var bnRate = document.getElementById('bnRate');
   var bnExtra = document.getElementById('bnExtra');
   var bnChips = document.querySelectorAll('.bn-chip[data-bn-rate]');
@@ -2951,8 +2938,9 @@
   var bnFRate = document.getElementById('bnFRate');
   var bnFExtra = document.getElementById('bnFExtra');
 
-  /* 모든 입력값은 비워 둔다 — 사용자가 넣은 값만 localStorage에 저장 */
-  var bonus = { base: '', rate: '', extra: '', pay: '', allow: '', otOn: false, otRate: '' };
+  /* 모든 입력값은 비워 둔다 — 사용자가 넣은 값만 localStorage에 저장
+     baseManual=true면 100% 기준급을 직접 수정한 상태(기본시급을 바꿔도 자동 덮어쓰지 않음) */
+  var bonus = { base: '', baseManual: false, rate: '', extra: '' };
   (function loadBonus() {
     try {
       var raw = localStorage.getItem(BONUS_KEY);
@@ -2960,12 +2948,9 @@
       var o = JSON.parse(raw);
       if (!o || typeof o !== 'object') return;
       if (o.base != null && /^\d{1,12}$/.test(String(o.base))) bonus.base = String(o.base);
-      if (o.pay != null && /^\d{1,12}$/.test(String(o.pay))) bonus.pay = String(o.pay);
-      if (o.allow != null && /^\d{1,12}$/.test(String(o.allow))) bonus.allow = String(o.allow);
-      if (o.otRate != null && /^\d{1,12}$/.test(String(o.otRate))) bonus.otRate = String(o.otRate);
       if (o.rate != null && /^\d{1,4}(\.\d{1,2})?$/.test(String(o.rate))) bonus.rate = String(o.rate);
       if (o.extra != null && /^\d{1,4}(\.\d{1,2})?$/.test(String(o.extra))) bonus.extra = String(o.extra);
-      if (typeof o.otOn === 'boolean') bonus.otOn = o.otOn;
+      if (typeof o.baseManual === 'boolean') bonus.baseManual = o.baseManual;
     } catch (e) {}
   })();
   function saveBonus() {
@@ -2981,28 +2966,38 @@
   }
   function syncBonusInputs() {
     bnBase.value = bonus.base ? Number(bonus.base).toLocaleString('ko-KR') : '';
-    bnPay.value = bonus.pay ? Number(bonus.pay).toLocaleString('ko-KR') : '';
-    bnAllow.value = bonus.allow ? Number(bonus.allow).toLocaleString('ko-KR') : '';
-    bnOtRate.value = bonus.otRate ? Number(bonus.otRate).toLocaleString('ko-KR') : '';
-    bnOtOn.checked = !!bonus.otOn;
-    bnOtRow.hidden = !bonus.otOn;
     bnRate.value = bonus.rate;
     bnExtra.value = bonus.extra;
   }
-  function bindBonusDigits(el, key) {
-    el.addEventListener('input', function () {
-      var digits = el.value.replace(/[^\d]/g, '').slice(0, 12);
-      var formatted = digits ? Number(digits).toLocaleString('ko-KR') : '';
-      if (el.value !== formatted) el.value = formatted;
-      bonus[key] = digits;
-      saveBonus();
-      calcBonus();
-    });
+  /* 기본시급 × 240h → 100% 기준급 자동 반영 (직접 수정으로 잠기지 않은 경우에만) */
+  function syncBonusBaseFromRate() {
+    if (!bnBase) return;
+    if (!bonus.baseManual) {
+      var br = Number(allow.baseRate || 0);
+      var v = br > 0 ? Math.round(br * 240) : 0;
+      var s = v > 0 ? String(Math.min(v, 999999999999)) : '';
+      if (bonus.base !== s) {
+        bonus.base = s;
+        bnBase.value = v > 0 ? Math.min(v, 999999999999).toLocaleString('ko-KR') : '';
+        saveBonus();
+      }
+    }
+    calcBonus();
   }
-  bindBonusDigits(bnBase, 'base');
-  bindBonusDigits(bnPay, 'pay');
-  bindBonusDigits(bnAllow, 'allow');
-  bindBonusDigits(bnOtRate, 'otRate');
+  bnBase.addEventListener('input', function () {
+    var digits = bnBase.value.replace(/[^\d]/g, '').slice(0, 12);
+    var formatted = digits ? Number(digits).toLocaleString('ko-KR') : '';
+    if (bnBase.value !== formatted) bnBase.value = formatted;
+    bonus.base = digits;
+    bonus.baseManual = true;
+    saveBonus();
+    calcBonus();
+  });
+  bnBaseAuto.addEventListener('click', function () {
+    bonus.baseManual = false;
+    saveBonus();
+    syncBonusBaseFromRate();
+  });
   bnRate.addEventListener('input', function () {
     bonus.rate = bnRate.value.trim();
     saveBonus();
@@ -3013,34 +3008,6 @@
     saveBonus();
     calcBonus();
   });
-  bnOtOn.addEventListener('change', function () {
-    bonus.otOn = bnOtOn.checked;
-    bnOtRow.hidden = !bonus.otOn;
-    saveBonus();
-    calcBonus();
-  });
-
-  /* 100% 기준급 간편 계산 — 기본급 + 통상수당 (+ 선택: 구통상시급 × 30h × 1.5) */
-  function calcBonusBase() {
-    var pay = Number(bonus.pay || 0);
-    var allowAmt = Number(bonus.allow || 0);
-    var sum = pay + allowAmt;
-    var otAmt = 0;
-    if (bonus.otOn) {
-      var hourly = bonus.otRate !== '' ? Number(bonus.otRate) : sum / 240;
-      otAmt = hourly * 30 * 1.5;
-      bnOtNote.textContent = (bonus.otRate !== ''
-        ? '구통상시급 ' + fmtWon(hourly)
-        : '(기본급 + 통상수당) ÷ 240 = ' + fmtWon(hourly))
-        + ' × 30h × 1.5 = ' + fmtWon(otAmt);
-    } else {
-      bnOtNote.textContent = '';
-    }
-    var total = Math.round(sum + otAmt);
-    bnCalcResult.textContent = fmtWon(total);
-    bnCalcApply.disabled = !(total > 0);
-    return total;
-  }
 
   function calcBonus() {
     if (!bnBase) return;
@@ -3061,24 +3028,19 @@
       var v = Number(bnChips[i].getAttribute('data-bn-rate'));
       bnChips[i].setAttribute('aria-pressed', (pct > 0 && Math.abs(v - pct) < 0.001) ? 'true' : 'false');
     }
-    calcBonusBase();
+    var br = Number(allow.baseRate || 0);
+    if (bonus.baseManual) {
+      bnBaseNote.textContent = '직접 수정한 값 · 기본시급을 바꿔도 유지돼요';
+      bnBaseAuto.hidden = false;
+    } else if (br > 0) {
+      bnBaseNote.textContent = '기본시급 ' + fmtRateDigits(br) + '원 × 240h 자동 반영 중';
+      bnBaseAuto.hidden = true;
+    } else {
+      bnBaseNote.textContent = '기본시급을 넣으면 × 240h로 자동 계산돼요';
+      bnBaseAuto.hidden = true;
+    }
   }
 
-  bnCalcToggle.addEventListener('click', function () {
-    var open = bnCalcPanel.hidden;
-    bnCalcPanel.hidden = !open;
-    bnCalcToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (open) calcBonusBase();
-  });
-  bnCalcApply.addEventListener('click', function () {
-    var total = calcBonusBase();
-    if (!(total > 0)) return;
-    bonus.base = String(Math.min(total, 999999999999));
-    bnBase.value = Number(bonus.base).toLocaleString('ko-KR');
-    saveBonus();
-    calcBonus();
-    toast('100% 기준급 ' + fmtWon(total) + '을 적용했어요');
-  });
   for (var bi = 0; bi < bnChips.length; bi++) {
     bnChips[bi].addEventListener('click', function () {
       var v = this.getAttribute('data-bn-rate');
@@ -3103,7 +3065,7 @@
   });
 
   syncBonusInputs();
-  calcBonus();
+  syncBonusBaseFromRate();
   (function initBonus() {
     var open = false;
     try { open = localStorage.getItem(BONUS_OPEN_KEY) === '1'; } catch (e) {}
