@@ -764,6 +764,52 @@
   .al-unit { flex: 0 0 auto; font-size: 10px; font-weight: 600; color: var(--muted); white-space: nowrap; }
   .al-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
   .al-rate-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  /* 통상수당 + 5개 수당 간편 합산 (같은 상단 입력 구역) */
+  .al-allow-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; }
+  .al-sum-toggle {
+    height: 34px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 0 9px;
+    background: var(--brand-soft);
+    color: var(--brand-text);
+    font-size: 10.5px;
+    font-weight: 800;
+    white-space: nowrap;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .al-sum-toggle[aria-expanded="true"] { border-color: var(--brand); }
+  .al-sum-toggle:active { transform: scale(0.98); }
+  .al-sum-panel { display: flex; flex-direction: column; gap: 5px; padding: 8px 7px 7px; border-radius: 10px; background: var(--card-sub); }
+  .al-sum-panel[hidden] { display: none; }
+  .al-sum-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  .al-sum-f { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .al-sum-f > span:first-child { padding-left: 1px; font-size: 10px; font-weight: 700; line-height: 1.2; color: var(--muted); }
+  .al-sum-in { display: block; min-width: 0; border: 1px solid var(--border); border-radius: 7px; background: var(--bg); }
+  .al-sum-in:focus-within { border-color: var(--brand); }
+  .al-sum-in input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 6px 3px;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    outline: none;
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+  .al-sum-in input::-webkit-outer-spin-button,
+  .al-sum-in input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .al-sum-in input::placeholder { font-weight: 600; color: var(--muted); }
+  .al-sum-note { font-size: 9.5px; font-weight: 600; line-height: 1.35; color: var(--muted); }
   .al-hint { margin-top: -3px; font-size: 10px; font-weight: 600; line-height: 1.35; color: var(--muted); }
   .al-results { margin-top: 2px; }
   .al-row { padding: 7px 0; border-bottom: 1px dashed var(--border); }
@@ -1183,7 +1229,25 @@
             <span class="al-inwrap"><input id="alBaseRate" type="text" inputmode="decimal" maxlength="12" autocomplete="off" placeholder="예: 12,000" aria-label="기본시급 (원)"><span class="al-unit">원</span></span>
           </label>
         </div>
-        <p class="al-hint">통상시급 → 특근 계산 · 기본시급 → 아래 성과금 계산</p>
+        <div class="al-allow-row">
+          <label class="al-field">
+            <span class="al-lbl" style="min-height:0">통상수당 (월, 원)</span>
+            <span class="al-inwrap"><input id="bnAllow" type="text" inputmode="numeric" maxlength="15" autocomplete="off" placeholder="예: 0" aria-label="통상수당 (월, 원)"><span class="al-unit">원</span></span>
+          </label>
+          <button type="button" class="al-sum-toggle" id="alSumToggle" aria-expanded="false" aria-controls="alSumPanel">5개 수당 더하기</button>
+        </div>
+        <!-- 5개 수당 간편 합산 (기본 접힘 · 비워 둠 · localStorage 전용, 합계는 위 통상수당에 자동 반영) -->
+        <div class="al-sum-panel" id="alSumPanel" hidden>
+          <div class="al-sum-grid">
+            <label class="al-sum-f"><span>근속</span><span class="al-sum-in"><input id="alSum0" type="text" inputmode="numeric" maxlength="11" autocomplete="off" placeholder="0" aria-label="근속 수당 (월, 원)"></span></label>
+            <label class="al-sum-f"><span>업무</span><span class="al-sum-in"><input id="alSum1" type="text" inputmode="numeric" maxlength="11" autocomplete="off" placeholder="0" aria-label="업무 수당 (월, 원)"></span></label>
+            <label class="al-sum-f"><span>능률</span><span class="al-sum-in"><input id="alSum2" type="text" inputmode="numeric" maxlength="11" autocomplete="off" placeholder="0" aria-label="능률 수당 (월, 원)"></span></label>
+            <label class="al-sum-f"><span>교대</span><span class="al-sum-in"><input id="alSum3" type="text" inputmode="numeric" maxlength="11" autocomplete="off" placeholder="0" aria-label="교대 수당 (월, 원)"></span></label>
+            <label class="al-sum-f"><span>조정</span><span class="al-sum-in"><input id="alSum4" type="text" inputmode="numeric" maxlength="11" autocomplete="off" placeholder="0" aria-label="조정 수당 (월, 원)"></span></label>
+          </div>
+          <p class="al-sum-note">기본급2·~수당2·연장/특근/심야·가족·유류 제외</p>
+        </div>
+        <p class="al-hint">통상시급 → 특근 계산 · 기본시급·통상수당 → 아래 성과금 계산</p>
         <!-- 통상시급을 모르면 계산기 (접힘 · localStorage 전용 · 기본 금액 미리 채움 없음) -->
         <div class="wage" id="wageCalc">
           <button type="button" class="wage-toggle" id="wageToggle" aria-expanded="false" aria-controls="wagePanel">시급을 모르면 계산하기</button>
@@ -1238,10 +1302,6 @@
       </button>
       <div class="allow-panel" id="bonusPanel" hidden>
         <div class="bn-fixed">
-          <label class="al-field">
-            <span class="al-lbl" style="min-height:0">통상수당 (월, 원)</span>
-            <span class="al-inwrap"><input id="bnAllow" type="text" inputmode="numeric" maxlength="15" autocomplete="off" placeholder="예: 0" aria-label="통상수당 (월, 원)"><span class="al-unit">원</span></span>
-          </label>
           <label class="bn-check" for="bnFixedOt">
             <input type="checkbox" id="bnFixedOt" checked>
             <span>고정연장 포함 <em>통상시급 × 30h × 1.5</em></span>
@@ -2971,13 +3031,84 @@
   bindHourInput(alOtDay, 'otDay', 24);
   bindHourInput(alOtExt, 'otExt', 744);
 
+  /* 5개 수당 간편 합산 — 다섯 칸은 비워 두고 사용자가 넣은 값만 localStorage에 저장,
+     합계는 위 '통상수당 (월, 원)' 칸에 자동 반영되고 아래 성과금 100% 기준급까지 즉시 갱신된다 */
+  var ALLOW_SUM_KEY = 'jigok_v2_allow_sum_v1';
+  var ALLOW_SUM_OPEN_KEY = 'jigok_v2_allow_sum_open_v1';
+  var alSumToggle = document.getElementById('alSumToggle');
+  var alSumPanel = document.getElementById('alSumPanel');
+  var alSumInputs = ['alSum0', 'alSum1', 'alSum2', 'alSum3', 'alSum4'].map(function (id) { return document.getElementById(id); });
+  var allowSum = ['', '', '', '', ''];
+  (function loadAllowSum() {
+    try {
+      var raw = localStorage.getItem(ALLOW_SUM_KEY);
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== 'object' || !Array.isArray(o.items)) return;
+      for (var i = 0; i < 5; i++) {
+        var v = o.items[i];
+        if (v != null && /^\d{1,9}$/.test(String(v))) allowSum[i] = String(v);
+      }
+    } catch (e) {}
+  })();
+  function saveAllowSum() {
+    try { localStorage.setItem(ALLOW_SUM_KEY, JSON.stringify({ v: 1, items: allowSum })); } catch (e) {}
+  }
+  function syncAllowSumInputs() {
+    for (var i = 0; i < alSumInputs.length; i++) {
+      alSumInputs[i].value = allowSum[i] ? Number(allowSum[i]).toLocaleString('ko-KR') : '';
+    }
+  }
+  function sumAllowSum() {
+    var t = 0;
+    for (var i = 0; i < allowSum.length; i++) t += Number(allowSum[i] || 0) || 0;
+    return t;
+  }
+  /* 5개 합계 → 통상수당(월) 칸에 자동 반영 + 성과금 100% 기준급 즉시 갱신 */
+  function applyAllowSumToBonus() {
+    var total = Math.min(sumAllowSum(), 999999999999);
+    bnAllow.value = total > 0 ? total.toLocaleString('ko-KR') : '';
+    bonus.allow = total > 0 ? String(total) : '';
+    saveBonus();
+    syncBonusBaseFromRate();
+  }
+  (function bindAllowSum() {
+    for (var i = 0; i < alSumInputs.length; i++) {
+      (function (idx) {
+        var el = alSumInputs[idx];
+        if (!el) return;
+        el.addEventListener('input', function () {
+          var digits = el.value.replace(/[^\d]/g, '').slice(0, 9);
+          var formatted = digits ? Number(digits).toLocaleString('ko-KR') : '';
+          if (el.value !== formatted) el.value = formatted;
+          allowSum[idx] = digits;
+          saveAllowSum();
+          applyAllowSumToBonus();
+        });
+      })(i);
+    }
+  })();
+  alSumToggle.addEventListener('click', function () {
+    var open = alSumPanel.hidden;
+    alSumPanel.hidden = !open;
+    alSumToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    try { localStorage.setItem(ALLOW_SUM_OPEN_KEY, open ? '1' : '0'); } catch (e) {}
+  });
+
   allowToggleBtn.addEventListener('click', function () {
     applyAllowPanel(allowPanel.hidden, true);
   });
 
   syncAllowInputs();
+  syncAllowSumInputs();
   syncWageInputs();
   calcWage();
+  (function initAllowSum() {
+    var open = false;
+    try { open = localStorage.getItem(ALLOW_SUM_OPEN_KEY) === '1'; } catch (e) {}
+    alSumPanel.hidden = !open;
+    alSumToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  })();
   (function initAllow() {
     var open = false;
     try { open = localStorage.getItem(ALLOW_OPEN_KEY) === '1'; } catch (e) {}
