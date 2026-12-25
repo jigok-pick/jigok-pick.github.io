@@ -1292,7 +1292,7 @@
   <footer class="foot">
     <p>지곡픽 v2 미리보기 · 테스트 전용 페이지</p>
     <p>정식 지곡픽은 <a href="../">jigok-pick.github.io</a> 에서 볼 수 있어요.</p>
-    <p>날씨 Open-Meteo · 실시간 검색어 signal.bz</p>
+    <p>날씨 ECMWF (Open-Meteo) · 실시간 검색어 signal.bz</p>
   </footer>
 </main>
 
@@ -1362,13 +1362,16 @@
     applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true);
   });
 
-  /* ───────── 2. 날씨 (Open-Meteo, 충남 서산 지곡) ───────── */
-  var WEATHER_URL = 'https://api.open-meteo.com/v1/forecast'
-    + '?latitude=36.890&longitude=126.447'
+  /* ───────── 2. 날씨 (ECMWF · Open-Meteo, 충남 서산 지곡) ───────── */
+  var WEATHER_QUERY = '?latitude=36.890&longitude=126.447'
     + '&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation_probability,weather_code,wind_speed_10m,wind_direction_10m,is_day'
     + '&hourly=temperature_2m,precipitation_probability,weather_code,is_day'
     + '&daily=temperature_2m_max,temperature_2m_min'
     + '&timezone=Asia%2FSeoul&forecast_days=2&wind_speed_unit=ms';
+  /* ECMWF(ifs025) 모델 우선 — 실패하거나 필수 값이 비면 기본 forecast로 폴백 */
+  var WEATHER_URL = 'https://api.open-meteo.com/v1/forecast' + WEATHER_QUERY + '&models=ecmwf_ifs025';
+  var WEATHER_FALLBACK_URL = 'https://api.open-meteo.com/v1/forecast' + WEATHER_QUERY;
+  var weatherSource = 'ecmwf';
 
   var WMO = {
     0: { t: '맑음', d: '☀️', n: '🌙' },
@@ -1493,7 +1496,14 @@
       + '</div>'
       + '<div class="w-hours-label">시간대별 예보 <span>지금부터 24시간</span></div>'
       + '<div class="w-hours" tabindex="0" role="list" aria-label="시간대별 날씨 예보">' + hours.join('') + '</div>'
-      + '<div class="w-foot">Open-Meteo · ' + (nowLbl ? esc(nowLbl) + ' 기준' : '방금 갱신') + '</div>';
+      + '<div class="w-foot">' + (weatherSource === 'forecast' ? 'Open-Meteo' : 'ECMWF (Open-Meteo)') + ' · ' + (nowLbl ? esc(nowLbl) + ' 기준' : '방금 갱신') + '</div>';
+  }
+
+  function weatherUsable(data) {
+    if (!data || !data.current) return false;
+    var c = data.current;
+    return c.temperature_2m != null && c.weather_code != null
+      && !!(data.hourly && data.hourly.time && data.hourly.time.length);
   }
 
   function loadWeather() {
@@ -1502,15 +1512,35 @@
     var hadWeather = !!weatherBody.querySelector('.w-now');
     if (!hadWeather) weatherBody.innerHTML = '<div class="loading">날씨를 불러오는 중…</div>';
     weatherRefreshBtn.disabled = true;
-    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 10000) : null;
-    fetch(WEATHER_URL, { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
-      .then(function (res) {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.json();
+
+    function fetchWeather(url) {
+      var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 10000) : null;
+      return fetch(url, { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(function (data) { clearTimeout(timer); return data; },
+              function (err) { clearTimeout(timer); throw err; });
+    }
+    function fetchFallback() {
+      weatherSource = 'forecast';
+      return fetchWeather(WEATHER_FALLBACK_URL).then(function (fb) {
+        if (!weatherUsable(fb)) throw new Error('empty weather');
+        return fb;
+      });
+    }
+
+    fetchWeather(WEATHER_URL)
+      .then(function (data) {
+        if (weatherUsable(data)) { weatherSource = 'ecmwf'; return data; }
+        return fetchFallback();
+      }, function () {
+        /* ECMWF 요청 실패(오류·타임아웃) 시 기본 forecast로 폴백 */
+        return fetchFallback();
       })
       .then(function (data) {
-        if (!data || !data.current) throw new Error('empty weather');
         renderWeather(data);
       })
       .catch(function () {
@@ -1521,7 +1551,6 @@
         }
       })
       .then(function () {
-        clearTimeout(timer);
         weatherLoading = false;
         weatherRefreshBtn.disabled = false;
       });
