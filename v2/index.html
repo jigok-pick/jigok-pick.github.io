@@ -1633,17 +1633,24 @@
   var trendIdx = 0;
   var trendTimer = null;
   var trendOpen = false;
+  var trendLoading = false;
+  var trendRefreshTimer = null;
+  var trendLastLoadAt = 0;
   var TREND_ROTATE_MS = 3600;
+  var TRENDS_LIVE_URL = 'https://api.signal.bz/news/realtime';
+  var TRENDS_FALLBACK_URL = './trends.json';
+  var TREND_LIVE_TIMEOUT_MS = 6000;
+  var TREND_REFRESH_MS = 300000;
 
-  function fmtTrendUpdated(iso) {
-    if (!iso) return '';
-    var d = new Date(iso);
+  function fmtTrendUpdated(value, suffix) {
+    if (!value) return '';
+    var d = new Date(value);
     if (isNaN(d.getTime())) return '';
     try {
       var parts = new Intl.DateTimeFormat('ko-KR', {
         timeZone: 'Asia/Seoul', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false
       }).format(d);
-      return parts + ' 기준';
+      return parts + (suffix ? ' ' + suffix : '');
     } catch (e) { return ''; }
   }
 
@@ -1704,31 +1711,106 @@
     trendMeta.textContent = trends.meta;
   }
 
-  function loadTrends() {
-    fetch('./trends.json', { cache: 'no-store' })
+  function trendFetchJson(url, timeoutMs) {
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, timeoutMs) : null;
+    return fetch(url, { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
       })
-      .then(function (data) {
-        var items = (Array.isArray(data && data.items) ? data.items : [])
-          .filter(function (x) { return x && x.keyword; })
-          .map(function (x, i) { return { rank: Number(x.rank) || (i + 1), keyword: String(x.keyword) }; })
-          .slice(0, 10);
-        if (!items.length) throw new Error('empty trends');
-        var label = (data && data.updatedLabel) ? String(data.updatedLabel) : fmtTrendUpdated(data && data.updated);
-        trends = { items: items, meta: (label ? label + ' · ' : '') + '실시간 검색어는 수시로 바뀌어요' };
+      .then(function (data) { clearTimeout(timer); return data; },
+            function (err) { clearTimeout(timer); throw err; });
+  }
+
+  function normalizeTrendItems(list) {
+    return (Array.isArray(list) ? list : [])
+      .filter(function (x) { return x && x.keyword; })
+      .map(function (x, i) { return { rank: Number(x.rank) || (i + 1), keyword: String(x.keyword) }; })
+      .slice(0, 10);
+  }
+
+  /* 실시간 검색어: api.signal.bz를 브라우저가 직접 호출한다 (CORS 허용, 키·비용 없음). 실패 시에만 ./trends.json으로 폴백 */
+  function fetchTrendsLive() {
+    return trendFetchJson(TRENDS_LIVE_URL, TREND_LIVE_TIMEOUT_MS).then(function (data) {
+      var items = normalizeTrendItems(data && data.top10);
+      if (!items.length) throw new Error('empty live trends');
+      var nowMs = Number(data && data.now);
+      var label = (isFinite(nowMs) && nowMs > 0) ? fmtTrendUpdated(nowMs, '실시간') : '';
+      return { items: items, label: label || '방금 갱신', live: true };
+    });
+  }
+
+  function fetchTrendsFallback() {
+    return trendFetchJson(TRENDS_FALLBACK_URL, TREND_LIVE_TIMEOUT_MS).then(function (data) {
+      var items = normalizeTrendItems(data && data.items);
+      if (!items.length) throw new Error('empty trends');
+      var label = (data && data.updatedLabel) ? String(data.updatedLabel) : fmtTrendUpdated(data && data.updated, '기준');
+      return { items: items, label: label ? label + ' (예비)' : '예비 데이터', live: false };
+    });
+  }
+
+  function clearTrendRefresh() {
+    clearTimeout(trendRefreshTimer);
+    trendRefreshTimer = null;
+  }
+
+  function scheduleTrendRefresh(delay) {
+    clearTrendRefresh();
+    if (document.hidden) return;
+    var wait = (typeof delay === 'number') ? delay : TREND_REFRESH_MS;
+    if (wait < 0) wait = 0;
+    trendRefreshTimer = setTimeout(function () {
+      trendRefreshTimer = null;
+      if (document.hidden) return;
+      loadTrends();
+    }, wait);
+  }
+
+  function loadTrends() {
+    if (trendLoading) return;
+    trendLoading = true;
+    trendLastLoadAt = Date.now();
+    fetchTrendsLive()
+      .catch(function () { return fetchTrendsFallback(); })
+      .then(function (result) {
+        ticker.classList.remove('ticker-error');
+        trends = {
+          items: result.items,
+          meta: (result.label ? result.label + ' · ' : '') + '실시간 검색어는 수시로 바뀌어요'
+        };
         renderTrendList();
         trendIdx = 0;
         setTickerNow(0);
         startTrendTimer();
       })
       .catch(function () {
+        /* 이미 보여주던 검색어가 있으면 자동 재조회 실패로 화면을 지우지 않는다 */
+        if (trends) return;
         ticker.classList.add('ticker-error');
         tickerRank.textContent = '';
         tickerKw.textContent = '실시간 검색어를 불러오지 못했어요';
+      })
+      .then(function () {
+        trendLoading = false;
+        scheduleTrendRefresh();
       });
   }
+
+  /* 탭이 숨겨진 동안에는 자동 재조회를 멈추고, 다시 열리면 5분이 지났을 때만 새로 받는다 */
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+      clearTrendRefresh();
+      return;
+    }
+    if (!trendLastLoadAt) return;
+    var remaining = TREND_REFRESH_MS - (Date.now() - trendLastLoadAt);
+    if (remaining <= 0) {
+      if (!trendLoading) loadTrends();
+    } else {
+      scheduleTrendRefresh(remaining);
+    }
+  });
 
   ticker.addEventListener('click', function () {
     if (!trends) return;

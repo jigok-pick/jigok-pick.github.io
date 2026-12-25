@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-25T07:30:00+09:00",
-  "updatedLabel": "12월 25일 07:30 기준",
+  "updated": "2026-12-25T22:51:37+09:00",
+  "updatedLabel": "12월 25일 22:51 기준",
   "source": "signal.bz 실시간 이슈",
   "items": [
-    { "rank": 1, "keyword": "트럼프 반도체 수출통제법 서명" },
-    { "rank": 2, "keyword": "가비, 결혼과 임신 발표" },
-    { "rank": 3, "keyword": "성탄 대축일 미사" },
-    { "rank": 4, "keyword": "맨체스터 유나이티드 초대박" },
-    { "rank": 5, "keyword": "이데일리" },
-    { "rank": 6, "keyword": "윤이상 동백림 사건 재심 무죄" },
-    { "rank": 7, "keyword": "서울대병원 개인정보 유출" },
-    { "rank": 8, "keyword": "2026년 12월 25일 운세" },
-    { "rank": 9, "keyword": "무역 휴전 연장 상승" },
-    { "rank": 10, "keyword": "엘레나 리바키나" }
+    { "rank": 1, "keyword": "송파구 다세대주택 화재로" },
+    { "rank": 2, "keyword": "트럼프 반도체 수출통제법 서명" },
+    { "rank": 3, "keyword": "자스민 파올리니, 최선 다해" },
+    { "rank": 4, "keyword": "이재명 부부 성탄미사 참석" },
+    { "rank": 5, "keyword": "네이버클라우드 해킹" },
+    { "rank": 6, "keyword": "허인서" },
+    { "rank": 7, "keyword": "굿파트너 2" },
+    { "rank": 8, "keyword": "이가 시비옹테크에 톡" },
+    { "rank": 9, "keyword": "손흥민과 히샬리송 이탈" },
+    { "rank": 10, "keyword": "주일미군 분담금 합의" }
   ]
 }
