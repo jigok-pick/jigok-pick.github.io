@@ -833,7 +833,6 @@
   .al-sum-etc { padding: 5px 6px; border-radius: 7px; background: var(--bg); color: var(--muted); font-weight: 400; }
   .al-sum-note:not(.al-sum-etc) { padding-left: 6px; padding-right: 6px; }
   .al-sum-etc b { font-weight: 600; color: var(--text); }
-  .al-sum-etc .al-sum-etc-sub { white-space: nowrap; }
   .al-sum-note ~ .al-sum-note { margin-top: 0; }
   .al-results { margin-top: 2px; }
   .al-row { padding: 7px 0; border-bottom: 1px dashed var(--border); }
@@ -1241,7 +1240,7 @@
             <label class="al-sum-f"><span>고열수당</span><span class="al-sum-in"><input id="alSum6" type="text" inputmode="numeric" maxlength="11" autocomplete="off" placeholder="0" aria-label="고열수당 (월, 원)"></span></label>
             <label class="al-sum-f"><span>기타 통상수당</span><span class="al-sum-in"><input id="alSum7" type="text" inputmode="numeric" maxlength="11" autocomplete="off" placeholder="0" aria-label="기타 통상수당 (월, 원)"></span></label>
           </div>
-          <p class="al-sum-note al-sum-etc"><b>기타 통상수당</b> · 자격·면허, 위험·유해, 특수작업, 환경수당 <span class="al-sum-etc-sub">(해당 없으면 빈칸)</span></p>
+          <p class="al-sum-note al-sum-etc"><b>기타 통상수당:</b> <span style="font-weight:400;color:var(--muted);">자격·면허, 위험, 특수작업 (없으면 빈칸)</span></p>
           <p class="al-sum-note">기본급2·~수당2·연장/특근/심야·가족·유류 제외</p>
         </div>
         <div class="al-grid">
