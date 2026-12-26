@@ -1113,11 +1113,13 @@
   .dl-foot { flex: 0 0 auto; border-top: 1px solid var(--border); background: var(--card); padding: 8px 14px calc(10px + env(safe-area-inset-bottom, 0px)); }
   .dl-disclosure { font-size: 10.5px; color: var(--muted); line-height: 1.45; }
 
-  /* ── 12월 특근계획 겹쳐보기 바 (달력 카드 바로 위 · 인라인 선택) ── */
-  .plan-strip { padding: 12px 14px 11px; }
-  .plan-strip.is-on { border-color: var(--plan-bd); }
-  .plan-strip-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .plan-strip-title { display: inline-flex; align-items: center; gap: 6px; min-width: 0; font-size: 13.5px; font-weight: 800; letter-spacing: -0.2px; white-space: nowrap; }
+  /* ── 12월 특근계획 겹쳐보기 (접이식 아코디언 · 보기 전용) ── */
+  .plan-fold.is-on .plan-fold-toggle { border-color: var(--plan-bd); }
+  .plan-fold-title { display: inline-flex; align-items: center; gap: 6px; min-width: 0; white-space: nowrap; }
+  .plan-fold-r { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; }
+  .plan-fold .plan-fold-r .plan-status { font-size: 10px; padding: 2px 8px; }
+  .plan-fold .allow-caret { width: 22px; height: 22px; font-size: 12px; }
+  .plan-fold .mini-plan { margin-top: 0; }
   .plan-dot { flex: 0 0 auto; width: 7px; height: 7px; border-radius: 50%; background: var(--plan-day); }
   .plan-status {
     flex: 0 0 auto;
@@ -1340,16 +1342,6 @@
   </nav>
 
   <!-- 4. 개인별 교대근무 캘린더 -->
-  <!-- 12월 특근계획 겹쳐보기 바 (달력 카드 바로 위 · 현장 공지 기준 고정 데이터) -->
-  <section class="card plan-strip" id="planStrip" aria-labelledby="planStripTitle">
-    <div class="plan-strip-top">
-      <h2 class="plan-strip-title" id="planStripTitle"><span class="plan-dot" aria-hidden="true"></span><span id="planStripLabel">12월 특근계획 겹쳐보기</span></h2>
-      <span class="plan-status" id="planStatus">OFF</span>
-    </div>
-    <div class="plan-chips" id="planChips" role="group" aria-label="특근계획 라인 선택"></div>
-    <p class="plan-meta is-off" id="planMeta"><span class="plan-meta-txt" id="planMetaTxt">라인을 고르면 달력에 바로 표시돼요</span><span class="plan-today" id="planToday" hidden></span></p>
-  </section>
-
   <section class="card cal" id="calCard" aria-labelledby="calTitle">
     <div class="card-head cal-head">
       <div class="cal-head-l">
@@ -1444,22 +1436,33 @@
       <div class="sum-plan" id="sumPlan" hidden title="특근계획 기준 예정 일수 (달력의 실제 특근 수와 별도)"></div>
     </div>
 
-    <!-- 12월 전체 특근표 (전 7라인 · 행 클릭해 선택) -->
-    <section class="mini-plan" id="planMatrix" aria-labelledby="planTableTitle">
-      <div class="mini-plan-head">
-        <h3 id="planTableTitle">12월 전체 특근표</h3>
-        <span class="mini-plan-sub">전 7라인 · 행 눌러 달력에 표시</span>
+    <!-- 12월 특근계획 (접이식 · 보기 전용 · 현장 공지 기준 고정 데이터) -->
+    <div class="allow plan-fold" id="planFold">
+      <button type="button" class="allow-toggle plan-fold-toggle" id="planFoldToggle" aria-expanded="false" aria-controls="planFoldPanel">
+        <span class="plan-fold-title"><span class="plan-dot" aria-hidden="true"></span><span id="planStripLabel">12월 특근계획</span></span>
+        <span class="plan-fold-r"><span class="plan-status" id="planStatus">전 7라인</span><span class="allow-caret" aria-hidden="true">▾</span></span>
+      </button>
+      <div class="allow-panel plan-fold-panel" id="planFoldPanel" hidden>
+        <div class="plan-chips" id="planChips" role="group" aria-label="특근계획 라인 선택"></div>
+        <p class="plan-meta is-off" id="planMeta"><span class="plan-meta-txt" id="planMetaTxt">라인을 고르면 달력에 바로 표시돼요</span><span class="plan-today" id="planToday" hidden></span></p>
+        <!-- 전 7라인 전체 특근표 (가로 5열 · 행 눌러 달력에 표시) -->
+        <section class="mini-plan" id="planMatrix" aria-labelledby="planTableTitle">
+          <div class="mini-plan-head">
+            <h3 id="planTableTitle">12월 전체 특근표</h3>
+            <span class="mini-plan-sub">전 7라인 · 행 눌러 달력에 표시</span>
+          </div>
+          <table class="plan-table" id="planTable">
+            <colgroup id="planCols"></colgroup>
+            <thead id="planTableHead"></thead>
+            <tbody id="planTableBody"></tbody>
+          </table>
+          <div class="mini-plan-actions" id="planActions" hidden>
+            <button type="button" class="plan-off-btn" id="planOffBtn">표시 끄기</button>
+          </div>
+          <p class="mini-plan-foot">※ 현장 공지 기준 · 확인용 일정</p>
+        </section>
       </div>
-      <table class="plan-table" id="planTable">
-        <colgroup id="planCols"></colgroup>
-        <thead id="planTableHead"></thead>
-        <tbody id="planTableBody"></tbody>
-      </table>
-      <div class="mini-plan-actions" id="planActions" hidden>
-        <button type="button" class="plan-off-btn" id="planOffBtn">표시 끄기</button>
-      </div>
-      <p class="mini-plan-foot">※ 현장 공지 기준 · 확인용 일정</p>
-    </section>
+    </div>
 
     <!-- 접이식 예상 수당 계산기 (기본 접힘 · localStorage 전용) -->
     <div class="allow" id="allowBox">
@@ -2378,7 +2381,10 @@
   var PLAN_ALL_LINES = SPECIAL_PLAN.lines.concat(SPECIAL_PLAN.offLines);
   var planLine = 'off';
 
-  var planStripEl = document.getElementById('planStrip');
+  var PLAN_OPEN_KEY = 'jigok_v2_plan_open_v1';   // 접근 펼침('1')/접힘('0'), 기본 접힘
+  var planFoldEl = document.getElementById('planFold');
+  var planFoldToggle = document.getElementById('planFoldToggle');
+  var planFoldPanel = document.getElementById('planFoldPanel');
   var planStripLabel = document.getElementById('planStripLabel');
   var planStatusEl = document.getElementById('planStatus');
   var planChipsEl = document.getElementById('planChips');
@@ -2443,11 +2449,11 @@
   }
 
   function renderPlanStrip() {
-    planStripLabel.textContent = SPECIAL_PLAN.monthLabel + ' 특근계획 겹쳐보기';
+    planStripLabel.textContent = SPECIAL_PLAN.monthLabel + ' 특근계획';
     var isOff = planLine === 'off';
     var info = planLineInfo(planLine);
-    planStripEl.classList.toggle('is-on', !isOff);
-    planStatusEl.textContent = isOff ? 'OFF' : ('ON · ' + planLine);
+    planFoldEl.classList.toggle('is-on', !isOff);
+    planStatusEl.textContent = isOff ? '전 7라인' : ('ON · ' + planLine);
     planStatusEl.className = 'plan-status' + (isOff ? '' : ' on');
     planChipsEl.innerHTML = ['off'].concat(PLAN_ALL_LINES).map(function (line) {
       var on = line === planLine;
@@ -2564,6 +2570,23 @@
   planOffBtn.addEventListener('click', function () {
     togglePlanLine('off');
   });
+
+  /* 12월 특근계획 접기/펼치기 (기본 접힘 · localStorage 기억) — 접혀 있어도 달력 오버레이는 그대로 */
+  function applyPlanPanel(open, persist) {
+    planFoldPanel.hidden = !open;
+    planFoldToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (persist) {
+      try { localStorage.setItem(PLAN_OPEN_KEY, open ? '1' : '0'); } catch (e) {}
+    }
+  }
+  planFoldToggle.addEventListener('click', function () {
+    applyPlanPanel(planFoldPanel.hidden, true);
+  });
+  (function initPlanPanel() {
+    var open = false;
+    try { open = localStorage.getItem(PLAN_OPEN_KEY) === '1'; } catch (e) {}
+    applyPlanPanel(open, false);
+  })();
 
   renderPlanStrip();
   renderPlanMatrix();
