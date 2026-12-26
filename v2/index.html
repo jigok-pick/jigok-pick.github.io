@@ -1093,6 +1093,12 @@
   .mini-plan-sub { font-size: 10px; font-weight: 600; color: var(--muted); white-space: nowrap; }
   .plan-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
   .plan-table col.pl-col-line { width: 62px; }
+  /* 10월(7열)처럼 날짜 열이 많은 달만 표 안쪽 가로 스크롤 + 라인 열 고정 (4열·5열 달은 기존 그대로) */
+  .plan-table-scroll.is-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .plan-table-scroll.is-scroll .plan-table { min-width: 398px; }
+  .plan-table-scroll.is-scroll .plan-table thead th.pl-line-h { position: sticky; left: 0; z-index: 2; background: var(--card); box-shadow: 1px 0 0 var(--border); }
+  .plan-table-scroll.is-scroll .plan-row th.pl-name { position: sticky; left: 0; z-index: 1; background: var(--card); box-shadow: 1px 0 0 var(--border); }
+  .plan-table-scroll.is-scroll .plan-row.active th.pl-name { background: linear-gradient(var(--plan-hi), var(--plan-hi)), var(--card); }
   .plan-table th, .plan-table td { padding: 0; text-align: center; vertical-align: middle; }
   .plan-table thead th { padding-bottom: 5px; font-weight: 800; line-height: 1.25; color: var(--muted); white-space: nowrap; }
   .plan-table thead th.pl-line-h { padding: 0 0 5px 2px; text-align: left; font-size: 9.5px; }
@@ -1354,11 +1360,13 @@
             <h3 id="planTableTitle">12월 전체 특근표</h3>
             <span class="mini-plan-sub">전 7라인 · 행 눌러 달력에 표시</span>
           </div>
-          <table class="plan-table" id="planTable">
-            <colgroup id="planCols"></colgroup>
-            <thead id="planTableHead"></thead>
-            <tbody id="planTableBody"></tbody>
-          </table>
+          <div class="plan-table-scroll" id="planTableScroll">
+            <table class="plan-table" id="planTable">
+              <colgroup id="planCols"></colgroup>
+              <thead id="planTableHead"></thead>
+              <tbody id="planTableBody"></tbody>
+            </table>
+          </div>
           <div class="mini-plan-actions" id="planActions" hidden>
             <button type="button" class="plan-off-btn" id="planOffBtn">표시 끄기</button>
           </div>
@@ -2079,6 +2087,21 @@
      - lines: 특근 있는 라인(표 위쪽) / offLines: 특근 없는 라인(표 아래쪽 연한 톤)
      - days[].runs 값: 'day' = 주간, 'both' = 주간+야간 (표 배지·달력 겹쳐보기로만 표시 · 보기 전용) */
   var SPECIAL_PLANS = {
+    '2026-10': {
+      monthLabel: '10월',
+      lines: ['후륜5속', '경소형', '전륜6속', 'TMED Ⅱ', '전륜6/8속', 'IVT'],
+      offLines: ['후륜8속'],
+      days: [
+        { date: '2026-10-03', holiday: '개천절', runs: { '전륜6속': 'both', 'IVT': 'both' } },
+        { date: '2026-10-05', holiday: '대체', runs: { '후륜5속': 'day', '경소형': 'both', '전륜6속': 'both', 'TMED Ⅱ': 'both', '전륜6/8속': 'both', 'IVT': 'both' } },
+        { date: '2026-10-09', holiday: '한글날', runs: { '후륜5속': 'day', '경소형': 'both', '전륜6속': 'both', 'TMED Ⅱ': 'both', '전륜6/8속': 'both' } },
+        { date: '2026-10-10', runs: { '경소형': 'both', 'TMED Ⅱ': 'both' } },
+        { date: '2026-10-17', runs: { '전륜6속': 'both', 'TMED Ⅱ': 'both', 'IVT': 'both' } },
+        { date: '2026-10-24', runs: { '전륜6속': 'both', 'IVT': 'both' } },
+        { date: '2026-10-31', runs: { 'TMED Ⅱ': 'both', 'IVT': 'both' } }
+      ],
+      note: '※ 현장 공지 기준 · 확인용 일정'
+    },
     '2026-11': {
       monthLabel: '11월',
       lines: ['후륜5속', '전륜6속', 'TMED Ⅱ', 'IVT'],
@@ -2124,6 +2147,8 @@
   var planColsEl = document.getElementById('planCols');
   var planTableHead = document.getElementById('planTableHead');
   var planTableBody = document.getElementById('planTableBody');
+  var planTableScrollEl = document.getElementById('planTableScroll');
+  var planSubEl = planMatrixEl.querySelector('.mini-plan-sub');
   var planActionsEl = document.getElementById('planActions');
   var planOffBtn = document.getElementById('planOffBtn');
 
@@ -2200,6 +2225,8 @@
       planColsEl.innerHTML = '';
       planTableHead.innerHTML = '';
       planTableBody.innerHTML = '';
+      planTableScrollEl.classList.remove('is-scroll');
+      planTableScrollEl.scrollLeft = 0;
       return;
     }
     planStatusEl.textContent = isOff ? '전 7라인' : ('ON · ' + active);
@@ -2220,6 +2247,11 @@
     var plan = planForView();
     if (!plan) return;   // 미등록 달은 renderPlanStrip에서 빈 안내로 정리
     var active = planActiveLine(plan);
+    /* 날짜가 7열인 달(10월)은 표 안쪽만 가로 스크롤 · 다른 달은 기존 100% 꽉 찬 표 유지 */
+    var manyCols = plan.days.length > 5;
+    planTableScrollEl.classList.toggle('is-scroll', manyCols);
+    if (!manyCols) planTableScrollEl.scrollLeft = 0;
+    planSubEl.textContent = manyCols ? '전 7라인 · 옆으로 밀어 보기' : '전 7라인 · 행 눌러 달력에 표시';
     planTableTitle.textContent = plan.monthLabel + ' 전체 특근표';
     planColsEl.innerHTML = '<col class="pl-col-line">' + plan.days.map(function () { return '<col>'; }).join('');
     var today = planTodayYmd();
