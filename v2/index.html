@@ -422,11 +422,13 @@
   /* 특근(주)·특근(야) 칸 구분 — '특' 옆에 아주 작은 주/야 */
   .cal-ex-k { font-size: 7px; font-weight: 800; line-height: 1; margin-left: 0.5px; vertical-align: 0.5px; letter-spacing: 0; }
 
+  /* 날짜 패널 — 평상시(selDate 없음)엔 통째로 숨기고 날짜를 누를 때만 펼친다 */
   .day-panel { margin-top: 10px; border-top: 1px dashed var(--border); padding-top: 10px; }
-  .dp-empty { font-size: 12.5px; color: var(--muted); text-align: center; padding: 8px 0; }
+  .day-panel[hidden] { display: none; }
   .dp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-  .dp-head b { font-size: 14.5px; font-weight: 800; }
+  .dp-head b { font-size: 14.5px; font-weight: 800; min-width: 0; }
   .dp-hol { color: var(--sun); font-weight: 800; }
+  .dp-head-r { display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; }
   .dp-now {
     font-size: 11.5px;
     font-weight: 700;
@@ -436,6 +438,24 @@
     color: var(--sh-fg, var(--muted));
     white-space: nowrap;
   }
+  .dp-close {
+    flex: 0 0 auto;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .dp-close:hover, .dp-close:focus-visible { color: var(--text); border-color: var(--brand); }
   .dp-shifts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
   .sh-btn {
     padding: 9px 0;
@@ -1138,12 +1158,14 @@
     <div class="cal-grid" id="calGrid" role="group" aria-label="월간 교대근무 달력"></div>
     <p class="cal-legend"><span class="lg lg-ovr"></span>직접 수정한 날 <span class="lg lg-memo"></span>메모 있는 날 <span class="lg lg-anniv" aria-hidden="true">♥</span>기념일</p>
 
-    <div class="day-panel" id="dayPanel">
-      <div class="dp-empty" id="dpEmpty">날짜를 누르면 그날만 근무를 바꾸거나 한 줄 메모를 남길 수 있어요.</div>
+    <div class="day-panel" id="dayPanel" hidden>
       <div id="dpBody" hidden>
         <div class="dp-head">
           <b id="dpDate"></b>
-          <span class="dp-now" id="dpNow">기록 없음</span>
+          <span class="dp-head-r">
+            <span class="dp-now" id="dpNow">기록 없음</span>
+            <button type="button" class="dp-close" id="dpClose" aria-label="날짜 상세 닫기" title="닫기">×</button>
+          </span>
         </div>
         <div class="dp-shifts" role="group" aria-label="근무 배지 선택">
           <button type="button" class="sh-btn sh-day" data-shift="day">주간</button>
@@ -2219,7 +2241,8 @@
 
   var calGrid = document.getElementById('calGrid');
   var calMonthEl = document.getElementById('calMonth');
-  var dpEmpty = document.getElementById('dpEmpty');
+  var dayPanel = document.getElementById('dayPanel');
+  var dpClose = document.getElementById('dpClose');
   var dpBody = document.getElementById('dpBody');
   var dpDate = document.getElementById('dpDate');
   var dpNow = document.getElementById('dpNow');
@@ -2255,7 +2278,7 @@
   var todayDate = new Date();
   var todayKey = ymd(todayDate);
   var calView = new Date(todayDate.getFullYear(), todayDate.getMonth(), 1);
-  var selDate = todayKey;
+  var selDate = null;   // 평상시 숨김 — 달력에서 날짜를 누를 때만 그 날짜가 선택된다
 
   /* ISO 8601 주차 (월요일 시작 · 그 해 첫 목요일이 든 주가 1주차) — 주차 표시용 */
   function isoWeekNumber(dt) {
@@ -2618,12 +2641,13 @@
 
   function renderDayPanel() {
     if (!selDate) {
-      dpEmpty.hidden = false;
+      /* 기본 상태: 날짜 패널 전체를 숨겨 달력 아래에 빈 박스가 남지 않게 한다 */
+      dayPanel.hidden = true;
       dpBody.hidden = true;
       dpExtra.hidden = true;
       return;
     }
-    dpEmpty.hidden = true;
+    dayPanel.hidden = false;
     dpBody.hidden = false;
     var parts = selDate.split('-');
     var yy = Number(parts[0]), mm = Number(parts[1]), dd = Number(parts[2]);
@@ -2783,7 +2807,14 @@
   calGrid.addEventListener('click', function (e) {
     var cell = e.target.closest('button.cal-cell[data-date]');
     if (!cell) return;
-    selDate = cell.getAttribute('data-date');
+    var key = cell.getAttribute('data-date');
+    selDate = (selDate === key) ? null : key;   // 같은 날짜를 한 번 더 누르면 패널을 닫는다
+    renderCalendar();
+  });
+
+  dpClose.addEventListener('click', function () {
+    if (!selDate) return;
+    selDate = null;
     renderCalendar();
   });
 
