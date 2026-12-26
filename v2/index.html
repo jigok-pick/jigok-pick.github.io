@@ -1021,107 +1021,6 @@
   .sh-leave { --sh-bg: var(--sh-leave-bg); --sh-fg: var(--sh-leave-fg); }
   .sh-extra { --sh-bg: var(--sh-extra-bg); --sh-fg: var(--sh-extra-fg); }
 
-  /* ── 핫딜 시트 ── */
-  html.sheet-open, html.sheet-open body { overflow: hidden; }
-  .sheet { position: fixed; inset: 0; z-index: 100; display: flex; align-items: flex-end; justify-content: center; }
-  .sheet[hidden] { display: none; }
-  .sheet-mask { position: absolute; inset: 0; background: rgba(8, 12, 20, 0.5); opacity: 0; transition: opacity 0.22s ease; }
-  .sheet-panel {
-    position: relative;
-    width: 100%;
-    max-width: 680px;
-    max-height: 92vh;
-    max-height: 92dvh;
-    display: flex;
-    flex-direction: column;
-    background: var(--bg);
-    border-radius: 20px 20px 0 0;
-    box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.25);
-    overflow: hidden;
-    transform: translateY(100%);
-    transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  .sheet.open .sheet-mask { opacity: 1; }
-  .sheet.open .sheet-panel { transform: translateY(0); }
-  @media (min-width: 720px) {
-    .sheet { align-items: center; padding: 20px; }
-    .sheet-panel { border-radius: 20px; max-height: 86vh; }
-  }
-  .sheet-head { flex: 0 0 auto; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 14px 14px 8px; }
-  .sheet-title { font-size: 17px; font-weight: 800; letter-spacing: -0.2px; }
-  .sheet-sub { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
-  .icon-btn {
-    flex: 0 0 auto;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    border: 1px solid var(--border);
-    background: var(--card);
-    font-size: 15px;
-    line-height: 1;
-    cursor: pointer;
-    display: grid;
-    place-items: center;
-  }
-  .dl-chips { flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 14px 8px; }
-  .dl-chip {
-    flex: 0 0 auto;
-    touch-action: manipulation;
-    padding: 7px 11px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--muted);
-    font-size: 12px;
-    font-weight: 700;
-    white-space: nowrap;
-    cursor: pointer;
-  }
-  .dl-chip.active { background: var(--text); color: var(--bg); border-color: var(--text); }
-  .dl-scroll { flex: 0 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 0 14px 12px; }
-  .dl-list { display: flex; flex-direction: column; gap: 8px; }
-  .dl-card {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    box-shadow: var(--shadow);
-    color: var(--text);
-    text-decoration: none;
-  }
-  .dl-card:active { transform: scale(0.99); }
-  .dl-thumb { flex: 0 0 auto; width: 64px; height: 64px; border-radius: 10px; overflow: hidden; background: var(--card-sub); display: block; }
-  .dl-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .dl-info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-  .dl-name { font-size: 13px; font-weight: 700; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .dl-tags { display: flex; gap: 4px; flex-wrap: wrap; }
-  .dl-tag { font-size: 10.5px; font-weight: 600; color: var(--muted); background: var(--card-sub); border-radius: 6px; padding: 2px 5px; }
-  .dl-price-row { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
-  .dl-disc { font-size: 14px; font-weight: 800; color: var(--disc); font-variant-numeric: tabular-nums; }
-  .dl-price { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
-  .dl-orig { font-size: 11.5px; color: var(--muted); text-decoration: line-through; font-variant-numeric: tabular-nums; }
-  .dl-arrow { flex: 0 0 auto; color: var(--muted); font-size: 18px; line-height: 1; }
-  .dl-more {
-    width: 100%;
-    margin-top: 10px;
-    padding: 11px;
-    border-radius: 12px;
-    border: 1px dashed var(--border);
-    background: var(--card);
-    color: var(--brand-text);
-    font-size: 13px;
-    font-weight: 800;
-    cursor: pointer;
-  }
-  .dl-msg { text-align: center; color: var(--muted); font-size: 13px; padding: 34px 10px; line-height: 1.6; }
-  .dl-msg b { color: var(--text); }
-  .dl-msg .btn-retry { margin-top: 10px; }
-  .dl-foot { flex: 0 0 auto; border-top: 1px solid var(--border); background: var(--card); padding: 8px 14px calc(10px + env(safe-area-inset-bottom, 0px)); }
-  .dl-disclosure { font-size: 10.5px; color: var(--muted); line-height: 1.45; }
-
   /* ── 월별 특근계획 겹쳐보기 (접이식 아코디언 · 보기 전용) ── */
   .plan-fold.is-on .plan-fold-toggle { border-color: var(--plan-bd); }
   .plan-fold-title { display: inline-flex; align-items: center; gap: 6px; min-width: 0; white-space: nowrap; }
@@ -1341,7 +1240,7 @@
       <span class="quad-ico" aria-hidden="true">🌙</span>
       <span class="quad-t">새벽식당</span>
     </a>
-    <a class="quad" href="#deals" id="quadDeals">
+    <a class="quad" href="../#deals">
       <span class="quad-ico" aria-hidden="true">🏷️</span>
       <span class="quad-t">핫딜</span>
     </a>
@@ -1639,28 +1538,6 @@
     <p>© 2026 지곡픽 (jigok-pick.github.io) · 무단 복제·재배포 금지</p>
   </footer>
 </main>
-
-<!-- 핫딜 시트 -->
-<div class="sheet" id="dealsSheet" hidden role="dialog" aria-modal="true" aria-labelledby="dealsTitle">
-  <div class="sheet-mask" id="dealsMask"></div>
-  <div class="sheet-panel" role="document">
-    <div class="sheet-head">
-      <div>
-        <h2 class="sheet-title" id="dealsTitle">오늘의 핫딜</h2>
-        <p class="sheet-sub" id="dlUpdated"></p>
-      </div>
-      <button type="button" class="icon-btn" id="dlClose" aria-label="핫딜 닫기">✕</button>
-    </div>
-    <div class="dl-chips" id="dlChips" role="tablist" aria-label="핫딜 카테고리"></div>
-    <div class="dl-scroll" id="dlScroll">
-      <div class="dl-list" id="dlList"></div>
-      <button type="button" class="dl-more" id="dlMore" hidden>더 보기</button>
-    </div>
-    <div class="dl-foot">
-      <p class="dl-disclosure" id="dlDisclosure"></p>
-    </div>
-  </div>
-</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -2183,200 +2060,6 @@
     } else {
       startTrendTimer();
     }
-  });
-
-  /* ───────── 4. 핫딜 시트 (../data/deals.json) ───────── */
-  var DEAL_PAGE = 30;
-  var CAT_LABELS = {
-    all: '전체', appliance: '가전·디지털', pantry: '탕비실·비품', living: '생활·주방',
-    food: '식품·간식', beauty: '뷰티·케어', fashion: '패션·잡화', health: '건강·영양', baby: '육아·유아'
-  };
-  var sheet = document.getElementById('dealsSheet');
-  var dlClose = document.getElementById('dlClose');
-  var dlUpdated = document.getElementById('dlUpdated');
-  var dlChips = document.getElementById('dlChips');
-  var dlScroll = document.getElementById('dlScroll');
-  var dlList = document.getElementById('dlList');
-  var dlMore = document.getElementById('dlMore');
-  var dlDisclosure = document.getElementById('dlDisclosure');
-  var deals = null;
-  var dealsFailed = false;
-  var dealsReq = null;
-  var dealsCat = 'all';
-  var dealsShown = DEAL_PAGE;
-  var sheetCloseTimer = null;
-  var dealsPushed = false;
-  var lastFocus = null;
-
-  function normalizeDeals(data) {
-    var raw = (data && Array.isArray(data.items)) ? data.items : [];
-    // 사진이 있는 상품만 보여 준다
-    var items = raw.filter(function (x) {
-      return x && /^https?:\/\//i.test(String(x.image || '')) && /^https?:\/\//i.test(String(x.link || ''));
-    });
-    var rawCats = [];
-    items.forEach(function (x) { if (x.cat && rawCats.indexOf(x.cat) < 0) rawCats.push(x.cat); });
-    var headCats = ['appliance', 'pantry'].filter(function (c) { return rawCats.indexOf(c) >= 0; });
-    var rest = rawCats.filter(function (c) { return headCats.indexOf(c) < 0; });
-    return {
-      items: items,
-      cats: ['all'].concat(headCats, rest),
-      updatedLabel: (data && data.updatedLabel) ? String(data.updatedLabel) : '',
-      disclosure: (data && data.disclosure) ? String(data.disclosure) : '이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'
-    };
-  }
-
-  function filteredDeals() {
-    if (!deals) return [];
-    return dealsCat === 'all' ? deals.items : deals.items.filter(function (x) { return x.cat === dealsCat; });
-  }
-
-  function dealCardHtml(x) {
-    var rate = Number(x.discount) || 0;
-    var price = Number(x.price) || 0;
-    var orig = Number(x.original) || 0;
-    var feats = Array.isArray(x.features) ? x.features.slice(0, 3) : [];
-    var tags = feats.map(function (f) { return '<span class="dl-tag">' + esc(f) + '</span>'; }).join('');
-    return '<a class="dl-card" href="' + esc(x.link) + '" target="_blank" rel="noopener noreferrer sponsored">'
-      + '<span class="dl-thumb"><img src="' + esc(x.image) + '" alt="" width="64" height="64" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>'
-      + '<span class="dl-info">'
-      + '<span class="dl-name">' + esc(x.name) + '</span>'
-      + (tags ? '<span class="dl-tags">' + tags + '</span>' : '')
-      + '<span class="dl-price-row">'
-      + (rate > 0 ? '<span class="dl-disc">' + esc(rate) + '%</span>' : '')
-      + '<span class="dl-price">' + price.toLocaleString('ko-KR') + '원</span>'
-      + (orig > price ? '<span class="dl-orig">' + orig.toLocaleString('ko-KR') + '원</span>' : '')
-      + '</span>'
-      + '</span>'
-      + '<span class="dl-arrow" aria-hidden="true">›</span>'
-      + '</a>';
-  }
-
-  function renderDeals() {
-    if (dealsFailed) {
-      dlChips.innerHTML = '';
-      dlUpdated.textContent = '';
-      dlDisclosure.textContent = '';
-      dlMore.hidden = true;
-      dlList.innerHTML = '<div class="dl-msg"><b>오늘의 핫딜을 불러오지 못했어요.</b><br>잠시 뒤 다시 시도해 주세요.<br><button type="button" class="btn-retry" id="dlRetry">다시 시도</button></div>';
-      return;
-    }
-    if (!deals) {
-      dlChips.innerHTML = '';
-      dlUpdated.textContent = '';
-      dlDisclosure.textContent = '';
-      dlMore.hidden = true;
-      dlList.innerHTML = '<div class="dl-msg">핫딜을 불러오는 중…</div>';
-      return;
-    }
-    /* 데이터가 바뀌어 선택해 둔 카테고리가 사라졌으면 전체로 본다 */
-    if (deals.cats.indexOf(dealsCat) < 0) dealsCat = 'all';
-    dlUpdated.textContent = deals.updatedLabel;
-    dlDisclosure.textContent = deals.disclosure;
-    dlChips.innerHTML = deals.cats.map(function (c) {
-      return '<button type="button" role="tab" aria-selected="' + (c === dealsCat ? 'true' : 'false') + '" class="dl-chip' + (c === dealsCat ? ' active' : '') + '" data-cat="' + esc(c) + '">' + esc(CAT_LABELS[c] || c) + '</button>';
-    }).join('');
-    var items = filteredDeals();
-    var shown = items.slice(0, dealsShown);
-    dlList.innerHTML = shown.length
-      ? shown.map(dealCardHtml).join('')
-      : '<div class="dl-msg">이 카테고리에는 사진이 있는 상품이 없어요.</div>';
-    if (items.length > shown.length) {
-      dlMore.hidden = false;
-      dlMore.textContent = '더 보기 (' + (items.length - shown.length) + '개 남음)';
-    } else {
-      dlMore.hidden = true;
-    }
-  }
-
-  function loadDeals() {
-    if (dealsReq) return;
-    dealsFailed = false;
-    renderDeals();
-    dealsReq = fetch('../data/deals.json', { cache: 'no-store' })
-      .then(function (res) {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.json();
-      })
-      .then(function (data) { deals = normalizeDeals(data); })
-      .catch(function () { dealsFailed = true; })
-      .then(function () {
-        dealsReq = null;
-        renderDeals();
-      });
-  }
-
-  dlChips.addEventListener('click', function (e) {
-    var b = e.target.closest('.dl-chip');
-    if (!b || !deals) return;
-    dealsCat = b.getAttribute('data-cat') || 'all';
-    dealsShown = DEAL_PAGE;
-    renderDeals();
-    dlScroll.scrollTop = 0;
-  });
-  dlMore.addEventListener('click', function () {
-    dealsShown += DEAL_PAGE;
-    renderDeals();
-  });
-  dlList.addEventListener('click', function (e) {
-    if (e.target.closest('#dlRetry')) loadDeals();
-  });
-  // 깨진 상품 사진은 카드째 숨긴다
-  dlList.addEventListener('error', function (e) {
-    var t = e.target;
-    if (t && t.tagName === 'IMG') {
-      var card = t.closest('.dl-card');
-      if (card) card.remove();
-    }
-  }, true);
-
-  function showDeals(open) {
-    clearTimeout(sheetCloseTimer);
-    if (open) {
-      if (!sheet.hidden && sheet.classList.contains('open')) return;
-      lastFocus = document.activeElement;
-      sheet.hidden = false;
-      document.documentElement.classList.add('sheet-open');
-      requestAnimationFrame(function () { sheet.classList.add('open'); });
-      if (!deals && !dealsReq && !dealsFailed) loadDeals();
-      else renderDeals();
-      try { dlClose.focus({ preventScroll: true }); } catch (e) {}
-    } else {
-      if (sheet.hidden) return;
-      sheet.classList.remove('open');
-      document.documentElement.classList.remove('sheet-open');
-      sheetCloseTimer = setTimeout(function () { sheet.hidden = true; }, 240);
-      if (lastFocus && typeof lastFocus.focus === 'function') {
-        try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
-      }
-      lastFocus = null;
-    }
-  }
-
-  function closeDeals() {
-    if (location.hash === '#deals') {
-      if (dealsPushed) {
-        dealsPushed = false;
-        history.back();
-        return;
-      }
-      history.replaceState(null, '', location.pathname + location.search);
-    }
-    showDeals(false);
-  }
-
-  document.getElementById('quadDeals').addEventListener('click', function () {
-    dealsPushed = true;
-  });
-  dlClose.addEventListener('click', closeDeals);
-  document.getElementById('dealsMask').addEventListener('click', closeDeals);
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !sheet.hidden) closeDeals();
-  });
-  window.addEventListener('hashchange', function () {
-    var isDeals = location.hash === '#deals';
-    if (!isDeals) dealsPushed = false;
-    showDeals(isDeals);
   });
 
   /* ───────── 4-B. 특근계획 (달력 겹쳐보기 + 전 7라인 전체 특근표) ───────── */
@@ -4409,7 +4092,6 @@
   renderCalendar();
   loadWeather();
   loadTrends();
-  if (location.hash === '#deals') showDeals(true);
 })();
 </script>
 </body>
