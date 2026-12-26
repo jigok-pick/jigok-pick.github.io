@@ -767,7 +767,7 @@
   .al-unit { flex: 0 0 auto; font-size: 10px; font-weight: 600; color: var(--muted); white-space: nowrap; }
   .al-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
   .al-rate-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  /* 통상수당 + 5개 수당 간편 합산 (같은 상단 입력 구역) */
+  /* 통상수당 + 수당 항목(8개) 간편 합산 (같은 상단 입력 구역) */
   .al-allow-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; }
   .al-sum-toggle {
     height: 34px;
@@ -813,6 +813,9 @@
   .al-sum-in input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
   .al-sum-in input::placeholder { font-weight: 600; color: var(--muted); }
   .al-sum-note { font-size: 9.5px; font-weight: 600; line-height: 1.35; color: var(--muted); }
+  .al-sum-etc { padding: 5px 6px; border-radius: 7px; background: var(--bg); color: var(--text); font-weight: 600; }
+  .al-sum-etc b { font-weight: 800; color: var(--brand-text); }
+  .al-sum-note ~ .al-sum-note { margin-top: 0; }
   .al-hint { margin-top: -3px; font-size: 10px; font-weight: 600; line-height: 1.35; color: var(--muted); }
   .al-results { margin-top: 2px; }
   .al-row { padding: 7px 0; border-bottom: 1px dashed var(--border); }
@@ -1252,9 +1255,9 @@
             <span class="al-lbl" style="min-height:0">통상수당 (월, 원)</span>
             <span class="al-inwrap"><input id="bnAllow" type="text" inputmode="numeric" maxlength="15" autocomplete="off" placeholder="예: 0" aria-label="통상수당 (월, 원)"><span class="al-unit">원</span></span>
           </label>
-          <button type="button" class="al-sum-toggle" id="alSumToggle" aria-expanded="false" aria-controls="alSumPanel">5개 수당 더하기</button>
+          <button type="button" class="al-sum-toggle" id="alSumToggle" aria-expanded="false" aria-controls="alSumPanel">수당 항목 더하기</button>
         </div>
-        <!-- 5개 수당 간편 합산 (기본 접힘 · 비워 둠 · localStorage 전용, 합계는 위 통상수당에 자동 반영) -->
+        <!-- 수당 항목(8개) 간편 합산 (기본 접힘 · 비워 둠 · localStorage 전용, 합계는 위 통상수당에 자동 반영) -->
         <div class="al-sum-panel" id="alSumPanel" hidden>
           <div class="al-sum-grid">
             <label class="al-sum-f"><span>근속수당</span><span class="al-sum-in"><input id="alSum0" type="text" inputmode="numeric" maxlength="11" autocomplete="off" placeholder="0" aria-label="근속수당 (월, 원)"></span></label>
@@ -1262,7 +1265,11 @@
             <label class="al-sum-f"><span>근무능률향상수당</span><span class="al-sum-in"><input id="alSum2" type="text" inputmode="numeric" maxlength="11" autocomplete="off" placeholder="0" aria-label="근무능률향상수당 (월, 원)"></span></label>
             <label class="al-sum-f"><span>연속2교대전환수당</span><span class="al-sum-in"><input id="alSum3" type="text" inputmode="numeric" maxlength="11" autocomplete="off" placeholder="0" aria-label="연속2교대전환수당 (월, 원)"></span></label>
             <label class="al-sum-f"><span>본인수당</span><span class="al-sum-in"><input id="alSum4" type="text" inputmode="numeric" maxlength="11" autocomplete="off" placeholder="0" aria-label="본인수당 (월, 원)"></span></label>
+            <label class="al-sum-f"><span>직책수당</span><span class="al-sum-in"><input id="alSum5" type="text" inputmode="numeric" maxlength="11" autocomplete="off" placeholder="0" aria-label="직책수당 (월, 원)"></span></label>
+            <label class="al-sum-f"><span>고열수당</span><span class="al-sum-in"><input id="alSum6" type="text" inputmode="numeric" maxlength="11" autocomplete="off" placeholder="0" aria-label="고열수당 (월, 원)"></span></label>
+            <label class="al-sum-f"><span>기타 통상수당</span><span class="al-sum-in"><input id="alSum7" type="text" inputmode="numeric" maxlength="11" autocomplete="off" placeholder="0" aria-label="기타 통상수당 (월, 원)"></span></label>
           </div>
+          <p class="al-sum-note al-sum-etc"><b>기타 통상수당</b>은 자격·위험·유해 등 위 항목 외 고정 통상수당 합산 (연장·특근·심야·가족수당·유류권·~수당2 제외)</p>
           <p class="al-sum-note">기본급2·~수당2·연장/특근/심야·가족·유류 제외</p>
         </div>
         <p class="al-hint">통상시급 → 특근 계산 · 기본시급·통상수당 → 아래 성과금 계산</p>
@@ -3319,21 +3326,23 @@
   alIncWd.addEventListener('change', onNightIncChange);
   alIncEx.addEventListener('change', onNightIncChange);
 
-  /* 5개 수당 간편 합산 — 다섯 칸은 비워 두고 사용자가 넣은 값만 localStorage에 저장,
-     합계는 위 '통상수당 (월, 원)' 칸에 자동 반영되고 아래 성과금 100% 기준급까지 즉시 갱신된다 */
+  /* 수당 항목(8개) 간편 합산 — 모든 칸은 비워 두고 사용자가 넣은 값만 localStorage에 저장,
+     합계는 위 '통상수당 (월, 원)' 칸에 자동 반영되고 아래 성과금 100% 기준급까지 즉시 갱신된다.
+     기존 v1 저장값(5개 items)은 앞 5칸 그대로 읽고, 새 3칸(직책·고열·기타 통상)은 빈칸(0원)으로 시작한다 */
   var ALLOW_SUM_KEY = 'jigok_v2_allow_sum_v1';
   var ALLOW_SUM_OPEN_KEY = 'jigok_v2_allow_sum_open_v1';
+  var ALLOW_SUM_MAX = 8;
   var alSumToggle = document.getElementById('alSumToggle');
   var alSumPanel = document.getElementById('alSumPanel');
-  var alSumInputs = ['alSum0', 'alSum1', 'alSum2', 'alSum3', 'alSum4'].map(function (id) { return document.getElementById(id); });
-  var allowSum = ['', '', '', '', ''];
+  var alSumInputs = ['alSum0', 'alSum1', 'alSum2', 'alSum3', 'alSum4', 'alSum5', 'alSum6', 'alSum7'].map(function (id) { return document.getElementById(id); });
+  var allowSum = ['', '', '', '', '', '', '', ''];
   (function loadAllowSum() {
     try {
       var raw = localStorage.getItem(ALLOW_SUM_KEY);
       if (!raw) return;
       var o = JSON.parse(raw);
       if (!o || typeof o !== 'object' || !Array.isArray(o.items)) return;
-      for (var i = 0; i < 5; i++) {
+      for (var i = 0; i < ALLOW_SUM_MAX; i++) {
         var v = o.items[i];
         if (v != null && /^\d{1,9}$/.test(String(v))) allowSum[i] = String(v);
       }
@@ -3352,7 +3361,7 @@
     for (var i = 0; i < allowSum.length; i++) t += Number(allowSum[i] || 0) || 0;
     return t;
   }
-  /* 5개 합계 → 통상수당(월) 칸에 자동 반영 + 성과금 100% 기준급 즉시 갱신 */
+  /* 8개 합계 → 통상수당(월) 칸에 자동 반영 + 성과금 100% 기준급 즉시 갱신 */
   function applyAllowSumToBonus() {
     var total = Math.min(sumAllowSum(), 999999999999);
     bnAllow.value = total > 0 ? total.toLocaleString('ko-KR') : '';
