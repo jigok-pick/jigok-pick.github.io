@@ -656,8 +656,7 @@
   .dpx-auto.is-manual { background: var(--sh-extra-fg); color: var(--card); border-color: transparent; }
 
   .summary { margin-top: 12px; }
-  .sum-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
-  .sum-title { font-size: 13px; font-weight: 800; flex: 0 0 auto; white-space: nowrap; }
+  .sum-head { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-bottom: 6px; }
   .sum-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; }
   .sum-cell {
     display: flex;
@@ -775,7 +774,6 @@
   .month-reset.undo:disabled { opacity: 0.4; cursor: default; }
   .month-reset.undo[hidden] { display: none; }
   @media (max-width: 400px) {
-    .sum-head { gap: 6px; }
     .reset-wrap { gap: 4px; }
     .month-reset { padding: 5px 6px; font-size: 10.5px; letter-spacing: -0.2px; }
   }
@@ -1434,7 +1432,6 @@
 
     <div class="summary">
       <div class="sum-head">
-        <div class="sum-title" id="sumTitle">이번 달 근무 요약</div>
         <div class="reset-wrap" id="resetWrap">
           <button type="button" class="month-reset undo" id="monthUndo" disabled title="방금 전 상태로 되돌려요">되돌리기</button>
           <button type="button" class="month-reset cancel" id="monthResetCancel" hidden>취소</button>
@@ -2801,7 +2798,6 @@
   var memoAnniv = document.getElementById('memoAnniv');
   var memoSaveBtn = document.getElementById('memoSave');
   var dpMemoList = document.getElementById('dpMemoList');
-  var sumTitle = document.getElementById('sumTitle');
   var sumGrid = document.getElementById('sumGrid');
   var teamChips = document.getElementById('teamChips');
   var teamPick = document.getElementById('teamPick');
@@ -3336,8 +3332,6 @@
   function renderSummary() {
     var y = calView.getFullYear(), m = calView.getMonth();
     var counts = monthShiftCounts(y, m);
-    var isThisMonth = (todayDate.getFullYear() === y && todayDate.getMonth() === m);
-    sumTitle.textContent = (isThisMonth ? '이번 달' : (m + 1) + '월') + ' 근무 요약';
     sumGrid.innerHTML = SHIFTS.map(function (s) {
       var n = counts[s.key];
       return '<div class="sum-cell sh-' + s.key + (n === 0 ? ' zero' : '') + '">'
