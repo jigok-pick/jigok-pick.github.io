@@ -2087,6 +2087,117 @@
      - lines: 특근 있는 라인(표 위쪽) / offLines: 특근 없는 라인(표 아래쪽 연한 톤)
      - days[].runs 값: 'day' = 주간, 'both' = 주간+야간 (표 배지·달력 겹쳐보기로만 표시 · 보기 전용) */
   var SPECIAL_PLANS = {
+    '2026-01': {
+      monthLabel: '1월',
+      lines: ['후륜5속', '후륜8속', '경소형', '전륜6속', 'TMED Ⅱ', '전륜6/8속', 'IVT'],
+      offLines: [],
+      days: [
+        { date: '2026-01-10', runs: { '경소형': 'both', '전륜6속': 'both', 'TMED Ⅱ': 'both', 'IVT': 'both' } },
+        { date: '2026-01-17', runs: { '후륜5속': 'day', '후륜8속': 'both', '경소형': 'both', 'TMED Ⅱ': 'both', 'IVT': 'both' } },
+        { date: '2026-01-24', runs: { '후륜5속': 'day', '후륜8속': 'both', '경소형': 'both', '전륜6/8속': 'both', 'IVT': 'both' } },
+        { date: '2026-01-31', runs: { '경소형': 'both', 'TMED Ⅱ': 'both', 'IVT': 'both' } }
+      ],
+      note: '※ 현장 공지 기준 · 확인용 일정'
+    },
+    '2026-02': {
+      monthLabel: '2월',
+      lines: ['후륜5속', '후륜8속', '경소형', '전륜6속', 'TMED Ⅱ', '전륜6/8속', 'IVT'],
+      offLines: [],
+      days: [
+        { date: '2026-02-07', runs: { '후륜5속': 'day', '후륜8속': 'both', '경소형': 'both', 'TMED Ⅱ': 'both', 'IVT': 'both' } },
+        { date: '2026-02-21', runs: { '경소형': 'both', '전륜6/8속': 'both', 'IVT': 'both' } },
+        { date: '2026-02-28', runs: { '후륜5속': 'day', '후륜8속': 'both', '경소형': 'both', '전륜6속': 'both', '전륜6/8속': 'both', 'IVT': 'both' } }
+      ],
+      note: '※ 현장 공지 기준 · 확인용 일정'
+    },
+    '2026-03': {
+      monthLabel: '3월',
+      lines: ['후륜5속', '후륜8속', '경소형', '전륜6속', 'TMED Ⅱ', '전륜6/8속', 'IVT'],
+      offLines: [],
+      days: [
+        { date: '2026-03-02', holiday: '대체', runs: { '후륜5속': 'day', '후륜8속': 'both', '경소형': 'both', '전륜6속': 'both', 'TMED Ⅱ': 'both', '전륜6/8속': 'both', 'IVT': 'both' } },
+        { date: '2026-03-07', runs: { '후륜5속': 'day', '경소형': 'both', 'TMED Ⅱ': 'both' } },
+        { date: '2026-03-14', runs: { '경소형': 'both', 'TMED Ⅱ': 'both', 'IVT': 'both' } },
+        { date: '2026-03-21', runs: { '경소형': 'both', '전륜6속': 'both', 'TMED Ⅱ': 'both', 'IVT': 'both' } },
+        { date: '2026-03-28', runs: { '경소형': 'both', 'TMED Ⅱ': 'both', 'IVT': 'both' } }
+      ],
+      note: '※ 현장 공지 기준 · 확인용 일정'
+    },
+    '2026-04': {
+      monthLabel: '4월',
+      lines: ['후륜5속', '후륜8속', '경소형', '전륜6속', 'TMED Ⅱ', 'IVT'],
+      offLines: ['전륜6/8속'],
+      days: [
+        { date: '2026-04-04', runs: { '후륜5속': 'day', '후륜8속': 'both', '경소형': 'both', 'TMED Ⅱ': 'both', 'IVT': 'both' } },
+        { date: '2026-04-11', runs: { '경소형': 'both', 'TMED Ⅱ': 'both', 'IVT': 'both' } },
+        { date: '2026-04-18', runs: { '경소형': 'both', 'TMED Ⅱ': 'both', 'IVT': 'both' } },
+        { date: '2026-04-25', runs: { '후륜8속': 'both', '경소형': 'both', '전륜6속': 'both', 'TMED Ⅱ': 'both' } }
+      ],
+      note: '※ 현장 공지 기준 · 확인용 일정'
+    },
+    '2026-05': {
+      monthLabel: '5월',
+      lines: ['후륜5속', '후륜8속', '경소형', '전륜6속', 'TMED Ⅱ', '전륜6/8속', 'IVT'],
+      offLines: [],
+      days: [
+        { date: '2026-05-05', holiday: '어린이날', runs: { '후륜5속': 'day', '후륜8속': 'both', '경소형': 'both', '전륜6속': 'both', 'TMED Ⅱ': 'both', '전륜6/8속': 'both', 'IVT': 'both' } },
+        { date: '2026-05-09', runs: { '경소형': 'both', 'TMED Ⅱ': 'both', '전륜6/8속': 'both' } },
+        { date: '2026-05-16', runs: { '경소형': 'both', '전륜6속': 'both', 'TMED Ⅱ': 'both' } },
+        { date: '2026-05-23', runs: { '경소형': 'both', 'TMED Ⅱ': 'both', 'IVT': 'both' } },
+        { date: '2026-05-25', holiday: '대체', runs: { '후륜5속': 'day', '후륜8속': 'both', '경소형': 'both', '전륜6속': 'both', 'TMED Ⅱ': 'both', '전륜6/8속': 'both', 'IVT': 'both' } },
+        { date: '2026-05-30', runs: { '경소형': 'both', 'IVT': 'both' } }
+      ],
+      note: '※ 현장 공지 기준 · 확인용 일정'
+    },
+    '2026-06': {
+      monthLabel: '6월',
+      lines: ['경소형', '전륜6속', 'TMED Ⅱ', '전륜6/8속', 'IVT'],
+      offLines: ['후륜5속', '후륜8속'],
+      days: [
+        { date: '2026-06-03', holiday: '선거', runs: { '경소형': 'both', 'TMED Ⅱ': 'both', 'IVT': 'both' } },
+        { date: '2026-06-13', runs: { '경소형': 'both', 'TMED Ⅱ': 'both', '전륜6/8속': 'both' } },
+        { date: '2026-06-20', runs: { '경소형': 'both', '전륜6속': 'both', 'TMED Ⅱ': 'both', 'IVT': 'both' } },
+        { date: '2026-06-27', runs: { '경소형': 'both', '전륜6속': 'both', 'TMED Ⅱ': 'both', 'IVT': 'both' } }
+      ],
+      note: '※ 현장 공지 기준 · 확인용 일정'
+    },
+    '2026-07': {
+      monthLabel: '7월',
+      lines: ['후륜5속', '후륜8속', '경소형', '전륜6속', 'TMED Ⅱ', '전륜6/8속', 'IVT'],
+      offLines: [],
+      days: [
+        { date: '2026-07-04', runs: { '경소형': 'both', 'TMED Ⅱ': 'both', 'IVT': 'both' } },
+        { date: '2026-07-11', runs: { '경소형': 'both', '전륜6속': 'both', 'TMED Ⅱ': 'both' } },
+        { date: '2026-07-15', runs: { '후륜5속': 'day', '후륜8속': 'both', '경소형': 'both', '전륜6속': 'both', 'TMED Ⅱ': 'both', '전륜6/8속': 'both', 'IVT': 'both' } },
+        { date: '2026-07-17', holiday: '제헌절', runs: { '경소형': 'both', '전륜6속': 'both', 'TMED Ⅱ': 'both', '전륜6/8속': 'both', 'IVT': 'both' } },
+        { date: '2026-07-18', runs: { '경소형': 'both', '전륜6속': 'both', '전륜6/8속': 'both', 'IVT': 'both' } },
+        { date: '2026-07-25', runs: { '후륜5속': 'day', '후륜8속': 'both', 'TMED Ⅱ': 'both', 'IVT': 'both' } }
+      ],
+      note: '※ 현장 공지 기준 · 확인용 일정'
+    },
+    '2026-08': {
+      monthLabel: '8월',
+      lines: ['후륜5속', '후륜8속', '경소형', '전륜6속', 'TMED Ⅱ', '전륜6/8속', 'IVT'],
+      offLines: [],
+      days: [
+        { date: '2026-08-15', holiday: '광복절', runs: { '후륜5속': 'day', '후륜8속': 'both', '전륜6속': 'both', 'TMED Ⅱ': 'both', '전륜6/8속': 'both', 'IVT': 'both' } },
+        { date: '2026-08-17', holiday: '대체', runs: { '후륜5속': 'day', '후륜8속': 'both', '경소형': 'both', '전륜6속': 'both', 'TMED Ⅱ': 'both', '전륜6/8속': 'both', 'IVT': 'both' } },
+        { date: '2026-08-22', runs: { '경소형': 'both', '전륜6속': 'both', '전륜6/8속': 'both', 'IVT': 'both' } },
+        { date: '2026-08-29', runs: { '경소형': 'both', '전륜6속': 'both', 'TMED Ⅱ': 'both', '전륜6/8속': 'both', 'IVT': 'both' } }
+      ],
+      note: '※ 현장 공지 기준 · 확인용 일정'
+    },
+    '2026-09': {
+      monthLabel: '9월',
+      lines: ['후륜5속', '경소형', '전륜6속', 'TMED Ⅱ', '전륜6/8속', 'IVT'],
+      offLines: ['후륜8속'],
+      days: [
+        { date: '2026-09-05', runs: { '경소형': 'both', 'TMED Ⅱ': 'both' } },
+        { date: '2026-09-12', runs: { '후륜5속': 'day', '경소형': 'both', '전륜6속': 'both', 'TMED Ⅱ': 'both', '전륜6/8속': 'both' } },
+        { date: '2026-09-19', runs: { '후륜5속': 'day', '전륜6속': 'both', '전륜6/8속': 'both', 'IVT': 'both' } }
+      ],
+      note: '※ 현장 공지 기준 · 확인용 일정'
+    },
     '2026-10': {
       monthLabel: '10월',
       lines: ['후륜5속', '경소형', '전륜6속', 'TMED Ⅱ', '전륜6/8속', 'IVT'],
