@@ -203,18 +203,15 @@
   .w-now { display: flex; flex-direction: column; gap: 10px; }
   .w-main { display: flex; align-items: center; gap: 12px; }
   .w-emoji { font-size: 44px; line-height: 1; }
+  .w-main-txt { flex: 1 1 auto; min-width: 0; }
   .w-temp { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 5px; font-size: 36px; font-weight: 800; letter-spacing: -1px; line-height: 1.05; font-variant-numeric: tabular-nums; }
   .w-temp-lbl { font-size: 11px; font-weight: 800; letter-spacing: 0; line-height: 1.3; color: var(--brand-text); background: var(--brand-soft); border-radius: 6px; padding: 1px 5px; white-space: nowrap; }
   .w-desc { font-size: 13px; font-weight: 600; color: var(--muted); }
-  .w-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
-  .w-stat { background: var(--card-sub); border-radius: 11px; padding: 7px 6px; text-align: center; min-width: 0; }
-  .w-stat span { display: block; font-size: 10.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
-  .w-stat b { display: block; font-size: 12.5px; font-weight: 800; margin-top: 1px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  @media (min-width: 430px) {
-    .w-stats { grid-template-columns: repeat(4, 1fr); }
-    .w-stat span { font-size: 10px; }
-    .w-stat b { font-size: 12px; }
-  }
+  .w-meta { margin-top: 2px; font-size: 11.5px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+  .w-hl { flex: 0 0 auto; margin-left: auto; display: flex; flex-direction: column; gap: 2px; align-items: flex-end; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .w-hl-row { display: flex; align-items: baseline; justify-content: flex-end; gap: 5px; line-height: 1.25; }
+  .w-hl-row span { font-size: 10.5px; font-weight: 700; color: var(--muted); }
+  .w-hl-row b { font-size: 13px; font-weight: 800; color: var(--text); }
   .w-hours-label { font-size: 12px; font-weight: 800; color: var(--text); margin: 10px 0 4px; }
   .w-hours-label span { font-size: 11px; font-weight: 600; color: var(--muted); margin-left: 4px; }
   .w-hours {
@@ -1557,16 +1554,14 @@
       '<div class="w-now">'
       + '<div class="w-main">'
       + '<span class="w-emoji" aria-hidden="true">' + wi.icon + '</span>'
-      + '<div>'
+      + '<div class="w-main-txt">'
       + '<div class="w-temp"><span class="w-temp-lbl">체감온도</span>' + esc(deg(feels)) + '</div>'
       + '<div class="w-desc">' + esc(wi.label) + ' · 기온 ' + esc(deg(cur.temperature_2m)) + '</div>'
+      + '<div class="w-meta">' + esc(wind) + ' · 습도 ' + (cur.relative_humidity_2m != null ? esc(cur.relative_humidity_2m) + '%' : '–') + '</div>'
       + '</div>'
-      + '</div>'
-      + '<div class="w-stats">'
-      + '<div class="w-stat"><span>최고 / 최저</span><b>' + esc(deg(tmax)) + ' / ' + esc(deg(tmin)) + '</b></div>'
-      + '<div class="w-stat"><span>강수확률</span><b>' + (precip != null ? esc(precip) + '%' : '–') + '</b></div>'
-      + '<div class="w-stat"><span>바람</span><b>' + esc(wind) + '</b></div>'
-      + '<div class="w-stat"><span>습도</span><b>' + (cur.relative_humidity_2m != null ? esc(cur.relative_humidity_2m) + '%' : '–') + '</b></div>'
+      + '<div class="w-hl" aria-label="오늘 최고 최저">'
+      + '<div class="w-hl-row"><span>최고</span><b>' + esc(deg(tmax)) + '</b></div>'
+      + '<div class="w-hl-row"><span>최저</span><b>' + esc(deg(tmin)) + '</b></div>'
       + '</div>'
       + '</div>'
       + '<div class="w-hours-label">시간대별 예보 <span>지금부터 24시간</span></div>'
