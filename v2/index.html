@@ -327,32 +327,30 @@
   .t-kw { font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
   .trend-meta { font-size: 11px; color: var(--muted); margin-top: 6px; }
 
-  /* ── 4칸 메뉴 ── */
-  .grid4 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  /* ── 4칸 메뉴 (1줄 4열 슬림) ── */
+  .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
   .quad {
     position: relative;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 1px;
-    min-height: 92px;
-    padding: 14px 14px 12px;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 11px 4px 10px;
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 16px;
+    border-radius: 14px;
     box-shadow: var(--shadow);
     color: var(--text);
     text-decoration: none;
-    text-align: left;
+    text-align: center;
     cursor: pointer;
     transition: transform 0.12s ease, border-color 0.15s ease;
   }
   .quad:hover { border-color: var(--brand); }
   .quad:active { transform: scale(0.98); }
-  .quad-ico { font-size: 26px; line-height: 1.15; margin-bottom: 4px; }
-  .quad-t { font-size: 16px; font-weight: 800; letter-spacing: -0.2px; }
-  .quad-s { font-size: 11.5px; font-weight: 600; color: var(--muted); }
-  .quad::after { content: '›'; position: absolute; top: 10px; right: 12px; color: var(--muted); font-size: 17px; line-height: 1; }
+  .quad-ico { font-size: 23px; line-height: 1.1; }
+  .quad-t { max-width: 100%; font-size: 12px; font-weight: 800; letter-spacing: -0.3px; white-space: nowrap; }
 
   /* ── 교대근무 캘린더 ── */
   .cal-head { gap: 6px; }
@@ -1088,22 +1086,18 @@
     <a class="quad" href="../#menu">
       <span class="quad-ico" aria-hidden="true">🍚</span>
       <span class="quad-t">식사</span>
-      <span class="quad-s">1·4공장 · 3공장 식단</span>
     </a>
     <a class="quad" href="../#bus">
       <span class="quad-ico" aria-hidden="true">🚌</span>
       <span class="quad-t">버스</span>
-      <span class="quad-s">통근버스 노선·정류장</span>
     </a>
     <a class="quad" href="../#night">
       <span class="quad-ico" aria-hidden="true">🌙</span>
       <span class="quad-t">새벽식당</span>
-      <span class="quad-s">야간·새벽 식당 안내</span>
     </a>
     <a class="quad" href="#deals" id="quadDeals">
       <span class="quad-ico" aria-hidden="true">🏷️</span>
       <span class="quad-t">핫딜</span>
-      <span class="quad-s">오늘의 핫딜 모아보기</span>
     </a>
   </nav>
 
