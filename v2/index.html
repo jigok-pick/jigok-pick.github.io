@@ -1225,11 +1225,11 @@
   .pl-badge.is-day { background: var(--plan-day-soft); color: var(--plan-day-fg); }
   .pl-badge.is-both { background: var(--plan-both-soft); color: var(--plan-both-fg); }
   .pl-none { font-size: 10px; font-weight: 700; color: var(--muted); }
-  .mini-plan-actions { display: flex; align-items: stretch; gap: 6px; margin-top: 10px; }
-  .plan-cost-btn {
-    flex: 0 0 auto;
-    padding: 9px 11px;
-    border-radius: 10px;
+  .mini-plan-actions { display: flex; justify-content: center; margin-top: 10px; }
+  .mini-plan-actions[hidden] { display: none; }
+  .plan-off-btn {
+    padding: 7px 14px;
+    border-radius: 999px;
     border: 1px solid var(--border);
     background: var(--card-sub);
     color: var(--text);
@@ -1240,33 +1240,12 @@
     cursor: pointer;
     touch-action: manipulation;
   }
-  .plan-reg-btn {
-    flex: 1 1 auto;
-    min-width: 0;
-    padding: 9px 8px;
-    border: 0;
-    border-radius: 10px;
-    background: var(--brand);
-    color: var(--on-brand);
-    font-size: 12px;
-    font-weight: 800;
-    line-height: 1.25;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    cursor: pointer;
-    touch-action: manipulation;
-  }
-  .plan-reg-btn:disabled { background: var(--card-sub); color: var(--muted); cursor: default; }
-  .plan-cost-btn:active, .plan-reg-btn:not(:disabled):active { transform: scale(0.98); }
-  .mini-plan-hint { margin: 6px 2px 0; text-align: center; font-size: 10.5px; font-weight: 700; color: var(--muted); line-height: 1.35; }
-  .mini-plan-hint[hidden] { display: none; }
-  .mini-plan-foot { margin: 4px 2px 0; text-align: center; font-size: 10px; color: var(--muted); line-height: 1.4; }
+  .plan-off-btn:active { transform: scale(0.98); }
+  .mini-plan-foot { margin: 6px 2px 0; text-align: center; font-size: 10px; color: var(--muted); line-height: 1.4; }
   @media (max-width: 380px) {
     .plan-table col.pl-col-line { width: 60px; }
     .plan-row th.pl-name { font-size: 10px; }
-    .plan-reg-btn { font-size: 11.5px; padding-left: 6px; padding-right: 6px; }
-    .plan-cost-btn { padding-left: 8px; padding-right: 8px; font-size: 11px; }
+    .plan-off-btn { padding: 6px 12px; font-size: 11px; }
     .plan-meta { font-size: 11px; }
     .plan-chip { padding: 6px 10px; font-size: 11.5px; }
   }
@@ -1469,19 +1448,17 @@
     <section class="mini-plan" id="planMatrix" aria-labelledby="planTableTitle">
       <div class="mini-plan-head">
         <h3 id="planTableTitle">12월 전체 특근표</h3>
-        <span class="mini-plan-sub">전 7라인 · 행 클릭해 선택</span>
+        <span class="mini-plan-sub">전 7라인 · 행 눌러 달력에 표시</span>
       </div>
       <table class="plan-table" id="planTable">
         <colgroup id="planCols"></colgroup>
         <thead id="planTableHead"></thead>
         <tbody id="planTableBody"></tbody>
       </table>
-      <div class="mini-plan-actions">
-        <button type="button" class="plan-cost-btn" id="planCostBtn">예상 특근비 ›</button>
-        <button type="button" class="plan-reg-btn" id="planRegBtn" disabled>내 근무로 등록</button>
+      <div class="mini-plan-actions" id="planActions" hidden>
+        <button type="button" class="plan-off-btn" id="planOffBtn">표시 끄기</button>
       </div>
-      <p class="mini-plan-hint" id="planRegHint">라인을 선택하면 등록할 수 있어요</p>
-      <p class="mini-plan-foot">※ 실제 일정은 현장 공지 기준 · 등록 후 날짜별 수정 가능</p>
+      <p class="mini-plan-foot">※ 현장 공지 기준 · 확인용 일정</p>
     </section>
 
     <!-- 접이식 예상 수당 계산기 (기본 접힘 · localStorage 전용) -->
@@ -2380,7 +2357,7 @@
   /* ───────── 4-B. 특근계획 (달력 겹쳐보기 + 전 7라인 전체 특근표) ───────── */
   /* 다음 달 사진으로 바뀌면 SPECIAL_PLAN만 고치면 돼요.
      - lines: 특근 있는 라인(표 위쪽) / offLines: 특근 없는 라인(표 아래쪽 연한 톤)
-     - days[].runs 값: 'day' = 주간, 'both' = 주간+야간 → 내 근무 등록 시 day는 특근(주), both는 특근(야) */
+     - days[].runs 값: 'day' = 주간, 'both' = 주간+야간 (표 배지·달력 겹쳐보기로만 표시 · 보기 전용) */
   var SPECIAL_PLAN = {
     monthLabel: '12월',
     lines: ['후륜5속', '전륜6속', 'TMED Ⅱ', 'IVT'],
@@ -2412,9 +2389,8 @@
   var planColsEl = document.getElementById('planCols');
   var planTableHead = document.getElementById('planTableHead');
   var planTableBody = document.getElementById('planTableBody');
-  var planCostBtn = document.getElementById('planCostBtn');
-  var planRegBtn = document.getElementById('planRegBtn');
-  var planRegHint = document.getElementById('planRegHint');
+  var planActionsEl = document.getElementById('planActions');
+  var planOffBtn = document.getElementById('planOffBtn');
 
   (function loadPlanLine() {
     try {
@@ -2529,20 +2505,7 @@
         + '</tr>';
     });
     planTableBody.innerHTML = html;
-    var isOff = planLine === 'off';
-    var info = planLineInfo(planLine);
-    var canReg = !isOff && info.total > 0;
-    planRegBtn.disabled = !canReg;
-    planRegBtn.textContent = canReg ? (planLine + ' ' + info.total + '일 → 내 근무로 등록') : '내 근무로 등록';
-    if (isOff) {
-      planRegHint.textContent = '라인을 선택하면 등록할 수 있어요';
-      planRegHint.hidden = false;
-    } else if (info.total === 0) {
-      planRegHint.textContent = '이번 달 특근 없음';
-      planRegHint.hidden = false;
-    } else {
-      planRegHint.hidden = true;
-    }
+    planActionsEl.hidden = (planLine === 'off');
   }
 
   function togglePlanLine(line) {
@@ -2598,45 +2561,8 @@
     focusPlanRow(line);
   });
 
-  /* 선택 라인의 특근 일정을 실제 달력 근무(SHIFT_KEY)로 등록
-     - 'day'  → ek: 'day'  (특근(주))
-     - 'both' → ek: 'night' (특근(야) · 주+야는 야간 특근으로 계산)
-     기존 메모(ITEMS_KEY)·기념일(ANNIV_LIST_KEY)·다른 날짜는 건드리지 않는다. */
-  function registerPlanLine() {
-    if (planLine === 'off' || planIsOffLine(planLine)) return;
-    var info = planLineInfo(planLine);
-    if (!info.total) return;
-    var defBase = EX_BASE_DEFAULT;
-    var elOt = document.getElementById('alOtBase');
-    if (elOt && elOt.value !== '' && isFinite(Number(elOt.value))) defBase = clampH(elOt.value, 24);
-    var listTxt = info.days.map(function (d) {
-      var dp = planDateParts(d.date);
-      return dp.md + '(' + dp.wd + ') ' + planShiftShort(d.kind);
-    }).join(' · ');
-    var msg = planLine + ' ' + info.total + '일을 내 근무로 등록할까요?\n' + listTxt
-      + '\n\n특근(주) ' + info.day + '일 · 특근(야) ' + info.both + '일로 저장돼요 (주+야는 야간 특근으로 계산)';
-    if (!window.confirm(msg)) return;
-    info.days.forEach(function (d) {
-      var prev = shifts[d.date] || {};
-      var rec = { s: 'extra' };
-      if (prev.s === 'extra' && prev.ex != null && isFinite(Number(prev.ex))) rec.ex = clampH(prev.ex, 24);
-      else rec.ex = defBase;
-      if (prev.s === 'extra' && prev.eo != null && isFinite(Number(prev.eo))) rec.eo = clampH(prev.eo, 24);
-      else rec.eo = EX_OT_DEFAULT;
-      rec.ek = d.kind === 'both' ? 'night' : 'day';
-      shifts[d.date] = rec;
-    });
-    saveShifts();
-    renderCalendar();
-    toast(planLine + ' ' + info.total + '일을 특근으로 등록했어요');
-  }
-  planRegBtn.addEventListener('click', registerPlanLine);
-  planCostBtn.addEventListener('click', function () {
-    applyAllowPanel(true, true);
-    var box = document.getElementById('allowBox');
-    if (box && box.scrollIntoView) {
-      try { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { box.scrollIntoView(); }
-    }
+  planOffBtn.addEventListener('click', function () {
+    togglePlanLine('off');
   });
 
   renderPlanStrip();
