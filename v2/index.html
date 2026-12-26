@@ -498,6 +498,55 @@
   .dp-anniv { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer; -webkit-user-select: none; user-select: none; width: fit-content; }
   .dp-anniv input[type="checkbox"] { width: 15px; height: 15px; margin: 0; accent-color: var(--anniv); cursor: pointer; }
   .dp-anniv:has(input:checked) { color: var(--anniv); font-weight: 700; }
+  /* 그 날 등록된 일정·기념일 목록 (하루 여러 개 · 줄마다 × 개별 삭제) */
+  .dp-items { display: flex; flex-direction: column; gap: 5px; margin-top: 8px; }
+  .dp-items[hidden] { display: none; }
+  .dp-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    padding: 6px 6px 6px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .dp-item-t { flex: 1 1 auto; min-width: 0; font-weight: 600; overflow-wrap: anywhere; word-break: break-word; }
+  .dp-item-tag {
+    flex: 0 0 auto;
+    padding: 1px 6px;
+    border-radius: 999px;
+    border: 1px solid var(--anniv);
+    background: var(--card-sub);
+    color: var(--anniv);
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+  .dp-item-x {
+    flex: 0 0 auto;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: var(--card-sub);
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .dp-item-x:hover, .dp-item-x:focus-visible { color: var(--danger); border-color: var(--danger); }
+  .dp-item-x:active { transform: scale(0.94); }
 
   /* 날짜별 특근 시간·예상 금액 한 줄 (특근을 고른 날 바로 표시) */
   .dp-extra {
@@ -1183,9 +1232,10 @@
           <button type="button" class="btn-soft dp-revert" id="dpRevert">↩ 기본(패턴)으로 되돌리기</button>
           <button type="button" class="btn-soft danger dp-clear-one" id="dpClear">이 날 기록 지우기</button>
         </div>
+        <div class="dp-items" id="dpMemoList" hidden></div>
         <div class="dp-memo">
-          <input id="memoInput" type="text" maxlength="60" placeholder="한 줄 메모 (예: 잔업, 2조)" autocomplete="off" enterkeyhint="done" aria-label="한 줄 메모">
-          <button type="button" id="memoSave" class="btn-primary">저장</button>
+          <input id="memoInput" type="text" maxlength="60" placeholder="일정·메모 입력 (예: 치과 2시, 생일)" autocomplete="off" enterkeyhint="done" aria-label="일정·메모 입력">
+          <button type="button" id="memoSave" class="btn-primary">추가</button>
         </div>
         <label class="dp-anniv" for="memoAnniv">
           <input type="checkbox" id="memoAnniv">
@@ -1199,7 +1249,7 @@
         <div class="sum-title" id="sumTitle">이번 달 근무 요약</div>
         <div class="reset-wrap" id="resetWrap">
           <button type="button" class="month-reset cancel" id="monthResetCancel" hidden>취소</button>
-          <button type="button" class="month-reset" id="monthReset" aria-pressed="false" title="이 달에 직접 수정한 근무와 메모·기념일만 지워요 (근무조 선택은 유지)">이 달 수정·메모 초기화</button>
+          <button type="button" class="month-reset" id="monthReset" aria-pressed="false" title="이 달에 직접 수정한 근무와 일정·기념일만 지워요 (근무조 선택은 유지)">이 달 수정·일정 초기화</button>
         </div>
       </div>
       <div class="sum-grid" id="sumGrid"></div>
@@ -2069,8 +2119,11 @@
   });
 
   /* ───────── 5. 교대근무 캘린더 (localStorage 전용) ───────── */
-  var SHIFT_KEY = 'jigok_v2_shifts_v1';   // 날짜별 직접 수정(오버라이드)·한 줄 메모
-  var ANNIV_KEY = 'jigok_v2_anniv_v1';    // 매년 반복 기념일 ('MM-DD' → 문구)
+  var SHIFT_KEY = 'jigok_v2_shifts_v1';   // 날짜별 직접 수정(오버라이드) — (구버전) 한 줄 메모 'm'은 ITEMS_KEY로 이전
+  var ANNIV_KEY = 'jigok_v2_anniv_v1';    // (구버전) 매년 반복 기념일 ('MM-DD' → 문구) — ANNIV_LIST_KEY로 안전 이전
+  var ITEMS_KEY = 'jigok_v2_items_v1';    // 날짜별 일정·메모 ('YYYY-MM-DD' → [{ id, text }] · 하루 여러 개)
+  var ANNIV_LIST_KEY = 'jigok_v2_anniv_list_v1'; // 매년 반복 기념일 ('MM-DD' → [{ id, text }] · 하루 여러 개)
+  var LEGACY_MEMO_KEY = 'jigok_v2_memo_v1'; // (구버전) 날짜별 메모 키 — 있으면 ITEMS_KEY로 이전
   var TEAM_KEY = 'jigok_v2_team_v1';      // 선택한 근무조 ('a' | 'b' | 'c')
   var NIGHT_KEY = 'jigok_v2_team_night_v1'; // A·B조 밤 근무 표기 ('night' | 'midnight')
   var FLIP_KEY = 'jigok_v2_team_flip_v1'; // (구버전) A↔B 뒤집기 — 새 구조로 옮길 때 한 번만 반영
@@ -2223,6 +2276,7 @@
   var memoInput = document.getElementById('memoInput');
   var memoAnniv = document.getElementById('memoAnniv');
   var memoSaveBtn = document.getElementById('memoSave');
+  var dpMemoList = document.getElementById('dpMemoList');
   var sumTitle = document.getElementById('sumTitle');
   var sumGrid = document.getElementById('sumGrid');
   var teamChips = document.getElementById('teamChips');
@@ -2340,6 +2394,7 @@
   }
 
   var shifts = {};
+  var legacyShiftMemos = {};   // (구버전) shifts[날짜].m 한 줄 메모 — 아래에서 ITEMS_KEY로 1회 안전 이전
   (function loadShifts() {
     try {
       var raw = localStorage.getItem(SHIFT_KEY);
@@ -2352,7 +2407,8 @@
         if (!rec || typeof rec !== 'object') return;
         var out = {};
         if (rec.s && SHIFT_LABEL[rec.s]) out.s = rec.s;
-        if (typeof rec.m === 'string' && rec.m.trim()) out.m = rec.m.trim().slice(0, 60);
+        /* 구버전 메모(rec.m)는 근무 레코드에 두지 않고 일정 목록으로 옮긴다 */
+        if (typeof rec.m === 'string' && rec.m.trim()) legacyShiftMemos[k] = rec.m.trim().slice(0, 60);
         /* 특근 날의 일별 시간(기본 ex · 연장 eo) — 숫자일 때만 유지 */
         if (out.s === 'extra') {
           if (rec.ex != null && isFinite(Number(rec.ex))) out.ex = clampH(rec.ex, 24);
@@ -2360,45 +2416,146 @@
           /* 직접 고른 특근 종류(ek: 'day' | 'night' | 'deep') — 없으면 그 주 교대 패턴에서 자동 판별 */
           if (isExtraKind(rec.ek)) out.ek = rec.ek;
         }
-        if (out.s || out.m) shifts[k] = out;
+        if (out.s) shifts[k] = out;
       });
     } catch (e) {}
   })();
 
-  function saveShifts() {
+  function saveShifts(silent) {
     try {
       localStorage.setItem(SHIFT_KEY, JSON.stringify(shifts));
       return true;
     } catch (e) {
-      toast('저장에 실패했어요 (브라우저 저장 공간이 막혀 있을 수 있어요)');
+      if (!silent) toast('저장에 실패했어요 (브라우저 저장 공간이 막혀 있을 수 있어요)');
       return false;
     }
   }
 
-  /* 매년 반복 기념일 — 'MM-DD' 키로 저장해 어느 해든 같은 월·일에 표시한다 */
-  var anniv = {};
-  (function loadAnniv() {
+  /* ── 날짜별 일정·메모 · 매년 반복 기념일 (한 날에 여러 개) ──
+     items     : 'YYYY-MM-DD' → [{ id, text }]   (그 날 하루 일정·메모)
+     annivList : 'MM-DD'      → [{ id, text }]   (해마다 반복되는 기념일) */
+  var items = {};
+  var annivList = {};
+  var itemSeq = 0;
+  function newItemId() {
+    itemSeq += 1;
+    return 'it' + Date.now().toString(36) + '-' + itemSeq.toString(36) + '-' + Math.random().toString(36).slice(2, 6);
+  }
+  function cleanItemText(v) { return typeof v === 'string' ? v.trim().slice(0, 60) : ''; }
+  function normalizeItemList(arr) {
+    if (!Array.isArray(arr)) return [];
+    var out = [], seen = {};
+    arr.forEach(function (it) {
+      var text = cleanItemText((it && typeof it === 'object') ? it.text : it);
+      if (!text) return;
+      var id = (it && typeof it === 'object' && typeof it.id === 'string') ? it.id.slice(0, 40) : '';
+      if (!id || seen[id]) id = newItemId();
+      seen[id] = true;
+      out.push({ id: id, text: text });
+    });
+    return out;
+  }
+  (function loadItems() {
     try {
-      var raw = localStorage.getItem(ANNIV_KEY);
+      var raw = localStorage.getItem(ITEMS_KEY);
       if (!raw) return;
       var obj = JSON.parse(raw);
-      if (!obj || typeof obj !== 'object') return;
+      if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return;
       Object.keys(obj).forEach(function (k) {
-        if (!/^\d{2}-\d{2}$/.test(k)) return;
-        if (typeof obj[k] === 'string' && obj[k].trim()) anniv[k] = obj[k].trim().slice(0, 60);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) return;
+        var list = normalizeItemList(obj[k]);
+        if (list.length) items[k] = list;
       });
     } catch (e) {}
   })();
-  function saveAnniv() {
+  (function loadAnnivList() {
     try {
-      localStorage.setItem(ANNIV_KEY, JSON.stringify(anniv));
+      var raw = localStorage.getItem(ANNIV_LIST_KEY);
+      if (!raw) return;
+      var obj = JSON.parse(raw);
+      if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return;
+      Object.keys(obj).forEach(function (k) {
+        if (!/^\d{2}-\d{2}$/.test(k)) return;
+        var list = normalizeItemList(obj[k]);
+        if (list.length) annivList[k] = list;
+      });
+    } catch (e) {}
+  })();
+  function saveItems(silent) {
+    try {
+      localStorage.setItem(ITEMS_KEY, JSON.stringify(items));
       return true;
     } catch (e) {
-      toast('저장에 실패했어요 (브라우저 저장 공간이 막혀 있을 수 있어요)');
+      if (!silent) toast('저장에 실패했어요 (브라우저 저장 공간이 막혀 있을 수 있어요)');
       return false;
     }
   }
-  function annivOf(key) { return anniv[String(key || '').slice(5)] || ''; }
+  function saveAnnivList(silent) {
+    try {
+      localStorage.setItem(ANNIV_LIST_KEY, JSON.stringify(annivList));
+      return true;
+    } catch (e) {
+      if (!silent) toast('저장에 실패했어요 (브라우저 저장 공간이 막혀 있을 수 있어요)');
+      return false;
+    }
+  }
+
+  /* 구버전 저장값 1회 안전 병합 — 예전에는 한 날짜에 메모 1개(문자열)만 저장했다.
+     · shifts[날짜].m  → items[날짜] 배열
+     · jigok_v2_anniv_v1 ('MM-DD' → 문구) → annivList['MM-DD'] 배열
+     · jigok_v2_memo_v1 (구버전 날짜별 메모 키) → items[날짜] 배열
+     같은 날 같은 문구가 이미 있으면 중복으로 넣지 않는다 (구버전 탭이 다시 써도 안전). */
+  (function migrateMemos() {
+    var itemsChanged = false, annChanged = false;
+    function pushUnique(list, text) {
+      if (!text) return false;
+      if (list.some(function (x) { return x.text === text; })) return false;
+      list.push({ id: newItemId(), text: text });
+      return true;
+    }
+    /* 1) shifts 안의 한 줄 메모 */
+    Object.keys(legacyShiftMemos).forEach(function (k) {
+      if (pushUnique(items[k] || (items[k] = []), cleanItemText(legacyShiftMemos[k]))) itemsChanged = true;
+    });
+    if (Object.keys(legacyShiftMemos).length) saveShifts(true);   // m을 걷어낸 근무 레코드로 다시 저장
+    /* 2) 구버전 날짜별 메모 키 */
+    try {
+      var rawMemo = localStorage.getItem(LEGACY_MEMO_KEY);
+      if (rawMemo) {
+        var lm = JSON.parse(rawMemo);
+        if (lm && typeof lm === 'object') {
+          Object.keys(lm).forEach(function (k) {
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) return;
+            var v = lm[k];
+            var src = Array.isArray(v) ? normalizeItemList(v) : [{ text: cleanItemText(v) }];
+            src.forEach(function (it) { if (pushUnique(items[k] || (items[k] = []), it.text)) itemsChanged = true; });
+          });
+        }
+        localStorage.removeItem(LEGACY_MEMO_KEY);
+      }
+    } catch (e) {}
+    /* 3) 구버전 기념일 키 */
+    try {
+      var rawAn = localStorage.getItem(ANNIV_KEY);
+      if (rawAn) {
+        var ao = JSON.parse(rawAn);
+        if (ao && typeof ao === 'object') {
+          Object.keys(ao).forEach(function (k) {
+            if (!/^\d{2}-\d{2}$/.test(k)) return;
+            var v = ao[k];
+            var src = (typeof v === 'string') ? [{ text: cleanItemText(v) }] : normalizeItemList(v);
+            src.forEach(function (it) { if (pushUnique(annivList[k] || (annivList[k] = []), it.text)) annChanged = true; });
+          });
+        }
+        localStorage.removeItem(ANNIV_KEY);
+      }
+    } catch (e) {}
+    if (itemsChanged) saveItems(true);
+    if (annChanged) saveAnnivList(true);
+  })();
+
+  function itemsOf(key) { return items[key] || []; }
+  function annivItemsOf(key) { return annivList[String(key || '').slice(5)] || []; }
   function monthAnnivPrefix(m) { return pad2(m + 1) + '-'; }
 
   /* 예전 '빠른 채우기'(한 달 전체 덮어쓰기) 기록이 남아 있으면 패턴 표시를 가리므로
@@ -2608,6 +2765,7 @@
       dayPanel.hidden = true;
       dpBody.hidden = true;
       dpExtra.hidden = true;
+      memoDraftDate = null;
       return;
     }
     dayPanel.hidden = false;
@@ -2616,7 +2774,8 @@
     var yy = Number(parts[0]), mm = Number(parts[1]), dd = Number(parts[2]);
     var dt = new Date(yy, mm - 1, dd);
     var rec = shifts[selDate] || {};
-    var ann = annivOf(selDate);
+    var dayItems = itemsOf(selDate);
+    var dayAnns = annivItemsOf(selDate);
     var base = baseShiftFor(dt);
     var ovr = overrideShiftOf(selDate);
     var eff = ovr || base;
@@ -2643,12 +2802,35 @@
     }
     dpRevertBtn.disabled = !ovr;
     dpRevertBtn.title = ovr ? '기본 패턴으로 되돌려요' : '이미 기본 패턴이에요';
-    dpClearBtn.disabled = !(ovr || (rec.m && rec.m.trim()) || ann);
-    if (document.activeElement !== memoInput) {
-      memoInput.value = ann || rec.m || '';
-      memoAnniv.checked = !!ann;
+    dpClearBtn.disabled = !(ovr || dayItems.length || dayAnns.length);
+    /* 다른 날짜로 옮겼을 때만 입력칸을 비운다 — 이 날에 일정을 추가해도 쓰던 글자는 남긴다 */
+    if (memoDraftDate !== selDate) {
+      memoDraftDate = selDate;
+      memoInput.value = '';
+      memoAnniv.checked = false;
     }
+    renderDayItems(dayItems, dayAnns);
     renderDayExtra();
+  }
+
+  /* 그 날의 일정·기념일 목록 — 각 줄 오른쪽 × 로 개별 삭제 */
+  function renderDayItems(dayItems, dayAnns) {
+    var rows = '';
+    dayItems.forEach(function (it) {
+      rows += '<div class="dp-item">'
+        + '<span class="dp-item-t">' + esc(it.text) + '</span>'
+        + '<button type="button" class="dp-item-x" data-kind="item" data-id="' + esc(it.id) + '" aria-label="' + esc(it.text + ' 일정 삭제') + '" title="삭제">×</button>'
+        + '</div>';
+    });
+    dayAnns.forEach(function (it) {
+      rows += '<div class="dp-item">'
+        + '<span class="dp-item-t">' + esc(it.text) + '</span>'
+        + '<span class="dp-item-tag">♥ 매년</span>'
+        + '<button type="button" class="dp-item-x" data-kind="anniv" data-id="' + esc(it.id) + '" aria-label="' + esc(it.text + ' 기념일 삭제') + '" title="삭제">×</button>'
+        + '</div>';
+    });
+    dpMemoList.innerHTML = rows;
+    dpMemoList.hidden = !rows;
   }
 
   function renderCalendar() {
@@ -2671,7 +2853,8 @@
       var effKind = eff === 'extra' ? extraKindOf(key, dt, rec) : '';
       var shLabel = eff ? (eff === 'extra' ? extraKindLabel(effKind) : SHIFT_LABEL[eff]) : '';
       var hol = KR_HOLIDAYS[key] || '';
-      var ann = annivOf(key);
+      var nItem = itemsOf(key).length;
+      var nAnn = annivItemsOf(key).length;
       var cls = ['cal-cell'];
       if (dow === 0) cls.push('sun');
       if (dow === 6) cls.push('sat');
@@ -2680,15 +2863,15 @@
       if (key === todayKey) cls.push('today');
       if (key === selDate) cls.push('selected');
       if (ovr) cls.push('is-ovr');
-      if (rec.m) cls.push('has-memo');
-      if (ann) cls.push('has-anniv');
-      var aria = (m + 1) + '월 ' + d + '일 (' + WEEKDAYS[dow] + ')' + (hol ? ', ' + hol : '') + (shLabel ? ', ' + shLabel : '') + (ovr ? ' (직접 수정)' : '') + (ann ? ', 기념일' : '') + (rec.m ? ', 메모' : '');
+      if (nItem) cls.push('has-memo');
+      if (nAnn) cls.push('has-anniv');
+      var aria = (m + 1) + '월 ' + d + '일 (' + WEEKDAYS[dow] + ')' + (hol ? ', ' + hol : '') + (shLabel ? ', ' + shLabel : '') + (ovr ? ' (직접 수정)' : '') + (nAnn ? ', 기념일 ' + nAnn + '개' : '') + (nItem ? ', 일정 ' + nItem + '개' : '');
       html += '<button type="button" class="' + cls.join(' ') + '" data-date="' + key + '"'
         + (key === todayKey ? ' aria-current="date"' : '') + ' aria-label="' + esc(aria) + '">'
         + '<span class="cal-num">' + d + '</span>'
         + (hol ? '<span class="cal-hol">' + esc(holidayShortName(hol)) + '</span>' : '<span class="cal-hol" aria-hidden="true"></span>')
         + (shLabel ? '<span class="cal-sh sh-' + eff + (ovr ? ' is-ovr' : '') + '" aria-hidden="true">' + SHIFT_SHORT[eff] + (eff === 'extra' ? '<small class="cal-ex-k">' + extraKindShort(effKind) + '</small>' : '') + '</span>' : '<span class="cal-sh-empty" aria-hidden="true"></span>')
-        + (ann ? '<span class="cal-anniv" aria-hidden="true">♥</span>' : '')
+        + (nAnn ? '<span class="cal-anniv" aria-hidden="true">♥</span>' : '')
         + '</button>';
     }
     calGrid.innerHTML = html;
@@ -2794,42 +2977,41 @@
     renderCalendar();
   });
 
-  function saveMemo(showToast) {
+  /* 입력칸에 쓰고 '추가'(또는 Enter) → 그 날 일정 목록에 한 줄 더한다.
+     매년 반복(기념일)을 체크했으면 MM-DD 기념일로 등록한다.
+     추가 후에는 입력칸을 비우고 체크도 해제해 여러 개를 쭉 이어서 넣을 수 있다. */
+  var memoDraftDate = null;   // 입력칸이 어느 날짜의 초안인지
+  function addMemo() {
     if (!selDate) return;
     var key = selDate;
     var mmdd = key.slice(5);
-    var beforeSh = JSON.stringify(shifts[key] || null);
-    var beforeAn = JSON.stringify(anniv);
-    var hadAnn = !!anniv[mmdd];
-    var m = memoInput.value.trim().slice(0, 60);
-    var wantAnn = !!(m && memoAnniv.checked);
-    var prev = shifts[key] || {};
-    var rec = {};
-    if (prev.s && SHIFT_LABEL[prev.s]) rec.s = prev.s;
-    if (rec.s === 'extra') {
-      if (prev.ex != null) rec.ex = prev.ex;
-      if (prev.eo != null) rec.eo = prev.eo;
-      if (isExtraKind(prev.ek)) rec.ek = prev.ek;
+    var text = cleanItemText(memoInput.value);
+    if (!text) {
+      toast('일정·메모 내용을 입력해 주세요');
+      memoInput.focus();
+      return;
     }
-    if (wantAnn) {
-      /* 기념일은 연도 없는 MM-DD 키에 저장 — 이 날 단발 메모로는 중복 저장하지 않는다 */
-      anniv[mmdd] = m;
-    } else {
-      if (m) rec.m = m;
-      if (anniv[mmdd]) delete anniv[mmdd];   /* 체크 해제·빈 값 저장 = 기념일 해제 */
+    var asAnniv = !!memoAnniv.checked;
+    var map = asAnniv ? annivList : items;
+    var listKey = asAnniv ? mmdd : key;
+    var list = map[listKey] || (map[listKey] = []);
+    if (list.some(function (it) { return it.text === text; })) {
+      toast(asAnniv ? '이미 있는 기념일이에요' : '이미 있는 일정이에요');
+      memoInput.focus();
+      return;
     }
-    if (rec.s || rec.m) shifts[key] = rec;
-    else delete shifts[key];
-    var shChanged = beforeSh !== JSON.stringify(shifts[key] || null);
-    var anChanged = beforeAn !== JSON.stringify(anniv);
-    if (shChanged) saveShifts();
-    if (anChanged) saveAnniv();
-    if (shChanged || anChanged) renderCalendar();
-    if (showToast) {
-      if (wantAnn) toast('매년 반복 기념일로 저장했어요');
-      else if (m) toast(hadAnn && anChanged ? '기념일을 해제하고 이 날 메모로만 저장했어요' : '메모를 저장했어요');
-      else toast(hadAnn ? '기념일을 지웠어요' : '메모를 지웠어요');
+    list.push({ id: newItemId(), text: text });
+    var ok = asAnniv ? saveAnnivList() : saveItems();
+    if (!ok) {
+      list.pop();
+      if (!list.length) delete map[listKey];
+      return;
     }
+    memoInput.value = '';
+    memoAnniv.checked = false;
+    renderCalendar();
+    toast(asAnniv ? '매년 반복 기념일로 추가했어요' : '일정을 추가했어요');
+    memoInput.focus();
   }
 
   /* 날짜별 근무 배지 → 그 날만 기본 패턴 위에 덮어쓰기(오버라이드) */
@@ -2845,7 +3027,6 @@
     /* 빨간날(토·일·공휴일)에 주간·야간·심야를 고르면 일반 근무 대신 자동으로 특근(주/야/심)으로 저장 */
     if ((key === 'day' || key === 'night' || key === 'deep') && isRedDay(selDate, dt)) {
       var rc = {};
-      if (prev.m) rc.m = prev.m;
       rc.s = 'extra';
       rc.ek = key;
       if (prev.s === 'extra') {
@@ -2862,7 +3043,6 @@
       return;
     }
     var rec = {};
-    if (prev.m) rec.m = prev.m;
     /* 이미 특근인 날을 다시 누른 경우엔 그날 입력한 특근 시간을 그대로 둔다 */
     if (key === 'extra' && prev.s === 'extra') {
       if (prev.ex != null) rec.ex = prev.ex;
@@ -2871,8 +3051,7 @@
     }
     if (key === base) {
       /* 기본 패턴과 같은 근무를 고르면 오버라이드를 두지 않고 패턴으로 되돌린다 */
-      if (rec.m) shifts[selDate] = rec;
-      else delete shifts[selDate];
+      delete shifts[selDate];
       saveShifts();
       renderCalendar();
       toast('기본 패턴과 같아 되돌렸어요 (' + SHIFT_LABEL[key] + ')');
@@ -2898,68 +3077,88 @@
     if (!selDate) return;
     var rec = shifts[selDate] || {};
     if (!rec.s) return;
-    delete rec.s;
-    delete rec.ex;
-    delete rec.eo;
-    delete rec.ek;
-    if (rec.m) shifts[selDate] = rec;
-    else delete shifts[selDate];
+    delete shifts[selDate];
     saveShifts();
     renderCalendar();
     toast('기본 패턴으로 되돌렸어요');
   });
 
+  /* 이 날 기록 지우기 — 그 날의 근무 수정·일정·기념일을 모두 지운다 */
   dpClearBtn.addEventListener('click', function () {
     if (!selDate) return;
     var mmdd = selDate.slice(5);
     var hadRec = !!shifts[selDate];
-    var hadAnn = !!anniv[mmdd];
-    if (!hadRec && !hadAnn) return;
+    var hadItems = itemsOf(selDate).length > 0;
+    var hadAnns = annivItemsOf(selDate).length > 0;
+    if (!hadRec && !hadItems && !hadAnns) return;
     if (hadRec) { delete shifts[selDate]; saveShifts(); }
-    if (hadAnn) { delete anniv[mmdd]; saveAnniv(); }
-    memoInput.value = '';
-    memoAnniv.checked = false;
+    if (hadItems) { delete items[selDate]; saveItems(); }
+    if (hadAnns) { delete annivList[mmdd]; saveAnnivList(); }
+    var kinds = [];
+    if (hadRec) kinds.push('근무 수정');
+    if (hadItems) kinds.push('일정');
+    if (hadAnns) kinds.push('기념일');
     renderCalendar();
-    toast(hadAnn ? '이 날 수정·메모·기념일을 지웠어요' : '이 날 수정·메모를 지웠어요');
+    toast('이 날 ' + kinds.join('·') + '을 지웠어요');
   });
 
-  memoSaveBtn.addEventListener('click', function () { saveMemo(true); });
+  /* 목록의 × — 그 줄 하나만 삭제 */
+  dpMemoList.addEventListener('click', function (e) {
+    var b = e.target.closest('.dp-item-x');
+    if (!b || !selDate) return;
+    var kind = b.getAttribute('data-kind');
+    var id = b.getAttribute('data-id');
+    var map = kind === 'anniv' ? annivList : items;
+    var listKey = kind === 'anniv' ? selDate.slice(5) : selDate;
+    var list = map[listKey];
+    if (!list) return;
+    var idx = -1;
+    for (var i = 0; i < list.length; i++) { if (list[i].id === id) { idx = i; break; } }
+    if (idx < 0) return;
+    list.splice(idx, 1);
+    if (!list.length) delete map[listKey];
+    if (kind === 'anniv') saveAnnivList(); else saveItems();
+    renderCalendar();
+    toast(kind === 'anniv' ? '기념일을 삭제했어요' : '일정을 삭제했어요');
+  });
+
+  memoSaveBtn.addEventListener('click', function () { addMemo(); });
   memoInput.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') {
+    /* 한글 조합 중 Enter는 글자 확정이라 추가하지 않는다 */
+    if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) {
       e.preventDefault();
-      saveMemo(true);
-      memoInput.blur();
+      addMemo();
     }
   });
-  memoInput.addEventListener('change', function () { saveMemo(false); });
 
-  /* 이 달 수정·메모 초기화 (두 번 눌러 확인 · 근무조 선택은 유지) */
+  /* 이 달 수정·일정 초기화 (두 번 눌러 확인 · 근무조 선택은 유지) */
   var resetArmed = false;
   var resetArmedTimer = null;
   function monthHasRecords(y, m) {
     var prefix = monthPrefix(y, m);
     var ap = monthAnnivPrefix(m);
     return Object.keys(shifts).some(function (k) { return k.indexOf(prefix) === 0; })
-      || Object.keys(anniv).some(function (k) { return k.indexOf(ap) === 0; });
+      || Object.keys(items).some(function (k) { return k.indexOf(prefix) === 0; })
+      || Object.keys(annivList).some(function (k) { return k.indexOf(ap) === 0; });
   }
   function disarmMonthReset() {
     clearTimeout(resetArmedTimer);
     resetArmedTimer = null;
     resetArmed = false;
     monthResetBtn.setAttribute('aria-pressed', 'false');
-    monthResetBtn.textContent = '이 달 수정·메모 초기화';
+    monthResetBtn.textContent = '이 달 수정·일정 초기화';
     monthResetCancelBtn.hidden = true;
   }
   monthResetBtn.addEventListener('click', function () {
     var y = calView.getFullYear(), m = calView.getMonth();
     if (!resetArmed) {
       if (!monthHasRecords(y, m)) {
-        toast((m + 1) + '월에 지울 수정·메모가 없어요');
+        toast((m + 1) + '월에 지울 수정·일정이 없어요');
         return;
       }
       resetArmed = true;
       monthResetBtn.setAttribute('aria-pressed', 'true');
-      monthResetBtn.textContent = (m + 1) + '월 수정·메모·기념일 지울까요?';
+      monthResetBtn.textContent = (m + 1) + '월 수정·일정·기념일 지울까요?';
       monthResetCancelBtn.hidden = false;
       clearTimeout(resetArmedTimer);
       resetArmedTimer = setTimeout(disarmMonthReset, 6000);
@@ -2967,14 +3166,16 @@
     }
     var prefix = monthPrefix(y, m);
     var ap = monthAnnivPrefix(m);
-    var anChanged = false;
+    var itChanged = false, anChanged = false;
     Object.keys(shifts).forEach(function (k) { if (k.indexOf(prefix) === 0) delete shifts[k]; });
-    Object.keys(anniv).forEach(function (k) { if (k.indexOf(ap) === 0) { delete anniv[k]; anChanged = true; } });
+    Object.keys(items).forEach(function (k) { if (k.indexOf(prefix) === 0) { delete items[k]; itChanged = true; } });
+    Object.keys(annivList).forEach(function (k) { if (k.indexOf(ap) === 0) { delete annivList[k]; anChanged = true; } });
     saveShifts();
-    if (anChanged) saveAnniv();
+    if (itChanged) saveItems();
+    if (anChanged) saveAnnivList();
     disarmMonthReset();
     renderCalendar();
-    toast((m + 1) + '월 수정·메모·기념일을 지웠어요 (근무조는 그대로)');
+    toast((m + 1) + '월 수정·일정·기념일을 지웠어요 (근무조는 그대로)');
   });
   monthResetCancelBtn.addEventListener('click', disarmMonthReset);
 
