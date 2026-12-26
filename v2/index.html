@@ -831,6 +831,8 @@
   .al-inwrap input::placeholder { font-weight: 600; color: var(--muted); }
   .al-unit { flex: 0 0 auto; font-size: 10px; font-weight: 600; color: var(--muted); white-space: nowrap; }
   .al-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 8px; }
+  /* 이 달 합계 — 1일 기본 기준 3칸과 같은 3열 대칭 */
+  .al-month-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
   /* 1일 기본 기준 — 작은 회색 캡션 아래 3칸 (특근 · 야간 심야 · 심야조 심야) */
   .al-per { display: flex; flex-direction: column; gap: 5px; }
   .al-per-cap { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 10px; font-weight: 800; line-height: 1.2; color: var(--muted); }
@@ -919,14 +921,14 @@
   .al-note[hidden] { display: none; }
   .al-inwrap:has(input[readonly]) { background: var(--card-sub); border-style: dashed; }
   .al-inwrap:has(input[readonly]) input { color: var(--muted); }
-  /* 이 달 합계(위 2열) — 결과·합계 강조: 브랜드 소프트 배경 + 진한 숫자 (읽기전용 dashed 대신) */
-  .al-grid .al-lbl { color: var(--text); font-weight: 700; }
-  .al-grid .al-inwrap,
-  .al-grid .al-inwrap:has(input[readonly]) { background: var(--brand-soft); border: 1px solid transparent; }
-  .al-grid .al-inwrap:focus-within { border-color: var(--brand); }
-  .al-grid .al-inwrap input,
-  .al-grid .al-inwrap:has(input[readonly]) input { color: var(--brand-text); font-weight: 800; }
-  .al-grid .al-unit { color: var(--brand-text); opacity: 0.78; font-weight: 600; }
+  /* 이 달 합계(위 3열) — 결과·합계 강조: 브랜드 소프트 배경 + 진한 숫자 (읽기전용 dashed 대신) */
+  .al-month-grid .al-lbl { color: var(--text); font-weight: 700; }
+  .al-month-grid .al-inwrap,
+  .al-month-grid .al-inwrap:has(input[readonly]) { background: var(--brand-soft); border: 1px solid transparent; }
+  .al-month-grid .al-inwrap:focus-within { border-color: var(--brand); }
+  .al-month-grid .al-inwrap input,
+  .al-month-grid .al-inwrap:has(input[readonly]) input { color: var(--brand-text); font-weight: 800; }
+  .al-month-grid .al-unit { color: var(--brand-text); opacity: 0.78; font-weight: 600; }
   /* 1일 기본 기준(아래 3열) — 보조 설정 톤으로 낮춤: 은은한 배경 + muted 숫자, 포커스 시에만 또렷하게 */
   .al-per-grid .al-lbl { color: var(--muted); font-weight: 500; font-size: 11px; }
   .al-per-grid .al-inwrap { background: #f8fafc; border: 1px solid var(--border); }
@@ -1327,16 +1329,23 @@
           <p class="al-sum-note">기타 통상수당: 자격·면허, 위험, 특수작업 등 (없으면 빈칸)</p>
           <p class="al-sum-note">기본급2·~수당2·연장/특근/심야·가족·유류 제외</p>
         </div>
-        <!-- 이 달 합계 (자동 합산 · 읽기 전용 dashed) — 왼쪽 특근 기본은 달력 특근일의 일별 기본시간(ex ?? 1일 기준) 합계 -->
-        <div class="al-grid">
-          <label class="al-field">
-            <span class="al-lbl">특근 기본 (이 달 합계)</span>
-            <span class="al-inwrap"><input id="alOtBaseSum" type="text" inputmode="decimal" readonly tabindex="-1" autocomplete="off" aria-label="특근 기본 (이 달 합계, 시간)"><span class="al-unit">시간</span></span>
-          </label>
-          <label class="al-field">
-            <span class="al-lbl">특근연장 (이 달 합계)</span>
-            <span class="al-inwrap"><input id="alOtExt" type="number" inputmode="decimal" min="0" max="744" step="0.01" autocomplete="off"><span class="al-unit">시간</span></span>
-          </label>
+        <!-- 이 달 합계 (자동 합산 · 읽기 전용) — 특근 기본 · 특근연장 · 심야(특근(야)·특근(심) 합계) 3칸, 아래 1일 기본 기준과 3×2 대칭 -->
+        <div class="al-per">
+          <p class="al-per-cap">이 달 합계</p>
+          <div class="al-month-grid">
+            <label class="al-field">
+              <span class="al-lbl">특근 기본</span>
+              <span class="al-inwrap"><input id="alOtBaseSum" type="text" inputmode="decimal" readonly tabindex="-1" autocomplete="off" aria-label="특근 기본 (이 달 합계, 시간)"><span class="al-unit">시간</span></span>
+            </label>
+            <label class="al-field">
+              <span class="al-lbl">특근연장</span>
+              <span class="al-inwrap"><input id="alOtExt" type="number" inputmode="decimal" min="0" max="744" step="0.01" autocomplete="off" aria-label="특근연장 (이 달 합계, 시간)"><span class="al-unit">시간</span></span>
+            </label>
+            <label class="al-field">
+              <span class="al-lbl">심야</span>
+              <span class="al-inwrap"><input id="alNightSum" type="text" inputmode="decimal" readonly tabindex="-1" autocomplete="off" aria-label="특근 야간·심야 합계 (이 달 합계, 시간)"><span class="al-unit">시간</span></span>
+            </label>
+          </div>
         </div>
         <!-- 1일 기본 기준 (편집 가능) — 특근 · 야간 심야 · 심야조 심야 -->
         <div class="al-per">
@@ -3215,8 +3224,9 @@
   var alRate = document.getElementById('alRate');
   var alBaseRate = document.getElementById('alBaseRate');
   var alOtDay = document.getElementById('alOtBase');      // 1일 기본 기준 — 특근 (editable)
-  var alOtBaseSum = document.getElementById('alOtBaseSum'); // 이 달 합계 — 특근 기본 (readonly dashed)
+  var alOtBaseSum = document.getElementById('alOtBaseSum'); // 이 달 합계 — 특근 기본 (readonly)
   var alOtExt = document.getElementById('alOtExt');
+  var alNightSum = document.getElementById('alNightSum'); // 이 달 합계 — 심야(특근 야간·심야 합계, readonly)
   var alNightH = document.getElementById('alNightH');
   var alDeepH = document.getElementById('alDeepH');
   var alAmtOt = document.getElementById('alAmtOt');
@@ -3402,6 +3412,7 @@
       it.row.hidden = it.days === 0;
     }
     alNightBreak.hidden = !hasNb;
+    if (alNightSum) alNightSum.value = plainNum(totalNightH);
     var amtNight = Math.round(rate * totalNightH * 0.5);
     alAmtNight.textContent = fmtWon(amtNight);
     alTotal.textContent = fmtWon(amtOt + amtExt + amtNight);
