@@ -786,19 +786,23 @@
   /* 통상수당 + 수당 항목(8개) 간편 합산 (같은 상단 입력 구역) */
   .al-allow-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; }
   .al-sum-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     height: 34px;
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    padding: 0 9px;
+    border: none;
+    border-radius: 999px;
+    padding: 0 14px;
     background: var(--brand-soft);
     color: var(--brand-text);
-    font-size: 10.5px;
-    font-weight: 800;
+    font-size: 12.5px;
+    font-weight: 700;
     white-space: nowrap;
     cursor: pointer;
     touch-action: manipulation;
   }
-  .al-sum-toggle[aria-expanded="true"] { border-color: var(--brand); }
+  .al-sum-caret { display: inline-block; font-size: 10px; line-height: 1; transition: transform 0.2s ease; }
+  .al-sum-toggle[aria-expanded="true"] .al-sum-caret { transform: rotate(180deg); }
   .al-sum-toggle:active { transform: scale(0.98); }
   .al-sum-panel { display: flex; flex-direction: column; gap: 5px; padding: 8px 7px 7px; border-radius: 10px; background: var(--card-sub); }
   .al-sum-panel[hidden] { display: none; }
@@ -1228,7 +1232,7 @@
             <span class="al-lbl">통상수당 (월, 원)</span>
             <span class="al-inwrap"><input id="bnAllow" type="text" inputmode="numeric" maxlength="15" autocomplete="off" placeholder="예: 0" aria-label="통상수당 (월, 원)"><span class="al-unit">원</span></span>
           </label>
-          <button type="button" class="al-sum-toggle" id="alSumToggle" aria-expanded="false" aria-controls="alSumPanel">수당 항목 더하기</button>
+          <button type="button" class="al-sum-toggle" id="alSumToggle" aria-expanded="false" aria-controls="alSumPanel">항목별 입력<span class="al-sum-caret" aria-hidden="true">▾</span></button>
         </div>
         <!-- 수당 항목(8개) 간편 합산 (기본 접힘 · 비워 둠 · localStorage 전용, 합계는 위 통상수당에 자동 반영) -->
         <div class="al-sum-panel" id="alSumPanel" hidden>
