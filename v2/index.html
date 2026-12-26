@@ -788,6 +788,7 @@
   .al-sum-panel[hidden] { display: none; }
   .al-sum-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; }
   .al-sum-f { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .al-sum-f[hidden] { display: none; }
   .al-sum-f > span:first-child { padding-left: 1px; font-size: 10px; font-weight: 700; line-height: 1.2; color: var(--muted); }
   .al-sum-in { display: block; min-width: 0; border: 1px solid var(--border); border-radius: 7px; background: var(--bg); }
   .al-sum-in:focus-within { border-color: var(--brand); }
@@ -816,7 +817,6 @@
   .al-sum-etc { padding: 5px 6px; border-radius: 7px; background: var(--bg); color: var(--text); font-weight: 600; }
   .al-sum-etc b { font-weight: 800; color: var(--brand-text); }
   .al-sum-note ~ .al-sum-note { margin-top: 0; }
-  .al-hint { margin-top: -3px; font-size: 10px; font-weight: 600; line-height: 1.35; color: var(--muted); }
   .al-results { margin-top: 2px; }
   .al-row { padding: 7px 0; border-bottom: 1px dashed var(--border); }
   .al-row-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
@@ -824,6 +824,7 @@
   .al-name em { font-style: normal; font-size: 10px; font-weight: 800; color: var(--brand-text); background: var(--brand-soft); border-radius: 5px; padding: 1px 4px; margin-left: 2px; white-space: nowrap; }
   .al-val { font-size: 13px; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .al-f { margin-top: 2px; font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .al-f[hidden], .al-nb-f[hidden] { display: none; }
   .al-total { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 8px; padding: 9px 11px; border-radius: 10px; background: var(--brand-soft); color: var(--brand-text); font-size: 13px; font-weight: 800; }
   .al-total b { font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
   .al-foot { font-size: 10.5px; color: var(--muted); line-height: 1.45; }
@@ -908,7 +909,6 @@
   .wage-field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
   .wage-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
   .wage-lbl { font-size: 10.5px; font-weight: 700; color: var(--muted); line-height: 1.3; }
-  .wage-div { font-size: 10.5px; font-weight: 800; color: var(--brand-text); background: var(--brand-soft); border-radius: 5px; padding: 1px 5px; white-space: nowrap; }
   .wage-result { display: flex; align-items: center; gap: 6px; padding-top: 6px; border-top: 1px dashed var(--border); }
   .wage-res-l { font-size: 11px; font-weight: 700; color: var(--muted); white-space: nowrap; }
   .wage-res-v { margin-left: auto; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -925,7 +925,6 @@
     touch-action: manipulation;
   }
   .wage-apply:disabled { opacity: 0.4; cursor: default; }
-  .wage-foot { font-size: 10px; color: var(--muted); line-height: 1.4; }
 
   /* 교대 배지 색 토큰 (custom property로만 지정) */
   .sh-day   { --sh-bg: var(--sh-day-bg);   --sh-fg: var(--sh-day-fg); }
@@ -1272,17 +1271,16 @@
           <p class="al-sum-note al-sum-etc"><b>기타 통상수당</b> 예: 자격·면허수당, 위험·유해수당, 특수작업수당, 환경수당 등 (해당 없으면 빈칸)</p>
           <p class="al-sum-note">기본급2·~수당2·연장/특근/심야·가족·유류 제외</p>
         </div>
-        <p class="al-hint">통상시급 → 특근 계산 · 기본시급·통상수당 → 아래 성과금 계산</p>
         <!-- 통상시급을 모르면 계산기 (접힘 · localStorage 전용 · 기본 금액 미리 채움 없음) -->
         <div class="wage" id="wageCalc">
           <button type="button" class="wage-toggle" id="wageToggle" aria-expanded="false" aria-controls="wagePanel">시급을 모르면 계산하기</button>
           <div class="wage-panel" id="wagePanel" hidden>
             <div class="wage-field">
-              <div class="wage-top"><label class="wage-lbl" for="wageBase">기본급 합계 (월)</label><span class="wage-div">÷ 240</span></div>
+              <div class="wage-top"><label class="wage-lbl" for="wageBase">기본급 합계 (월)</label></div>
               <span class="al-inwrap"><input id="wageBase" type="text" inputmode="numeric" maxlength="15" autocomplete="off" placeholder="예: 0" aria-label="기본급 합계 (월)"><span class="al-unit">원</span></span>
             </div>
             <div class="wage-field">
-              <div class="wage-top"><label class="wage-lbl" for="wageExtra">월 통상수당·상여외 합계 (월)</label><span class="wage-div">÷ 243</span></div>
+              <div class="wage-top"><label class="wage-lbl" for="wageExtra">월 통상수당·상여외 합계 (월)</label></div>
               <span class="al-inwrap"><input id="wageExtra" type="text" inputmode="numeric" maxlength="15" autocomplete="off" placeholder="예: 0" aria-label="월 통상수당·상여외 합계 (월)"><span class="al-unit">원</span></span>
             </div>
             <div class="wage-result">
@@ -1290,7 +1288,6 @@
               <b class="wage-res-v" id="wageResult">0원</b>
               <button type="button" class="wage-apply" id="wageApply" disabled>적용</button>
             </div>
-            <p class="wage-foot">예상 통상시급 = (기본급 ÷ 240) + (통상수당·상여외 ÷ 243)</p>
           </div>
         </div>
         <div class="al-grid">
@@ -1300,7 +1297,7 @@
           </label>
           <label class="al-field">
             <span class="al-lbl">특근연장 (이 달 합계)</span>
-            <span class="al-inwrap"><input id="alOtExt" type="number" inputmode="decimal" min="0" max="744" step="0.5" autocomplete="off"><span class="al-unit">시간</span></span>
+            <span class="al-inwrap"><input id="alOtExt" type="number" inputmode="decimal" min="0" max="744" step="0.01" autocomplete="off"><span class="al-unit">시간</span></span>
           </label>
           <label class="al-field">
             <span class="al-lbl">야간조 1일 심야시간</span>
@@ -1311,25 +1308,24 @@
             <span class="al-inwrap"><input id="alDeepH" type="number" inputmode="decimal" min="0" max="12" step="0.01" autocomplete="off"><span class="al-unit">시간</span></span>
           </label>
         </div>
-        <p class="al-note" id="alNightNote">심야가산(0.5배) = 22:00~06:00 근로시간 · 기본값 야간조 2.25h / 심야조 7.0h (특근(야)·특근(심)도 같은 값) · 규정에 맞게 직접 수정</p>
         <p class="al-note" id="alExtNote" hidden></p>
         <div class="al-results" aria-live="polite">
           <div class="al-row">
-            <div class="al-row-h"><span class="al-name">특근수당 <em>1.5배</em></span><b class="al-val" id="alAmtOt">0원</b></div>
-            <p class="al-f" id="alFOt"></p>
+            <div class="al-row-h"><span class="al-name">특근수당</span><b class="al-val" id="alAmtOt">0원</b></div>
+            <p class="al-f" id="alFOt" hidden></p>
           </div>
           <div class="al-row">
-            <div class="al-row-h"><span class="al-name">특근연장수당 <em>2.0배</em></span><b class="al-val" id="alAmtExt">0원</b></div>
-            <p class="al-f" id="alFExt"></p>
+            <div class="al-row-h"><span class="al-name">특근연장수당</span><b class="al-val" id="alAmtExt">0원</b></div>
+            <p class="al-f" id="alFExt" hidden></p>
           </div>
           <div class="al-row" id="alNightRow">
-            <div class="al-row-h"><span class="al-name">심야가산수당 <em>0.5배</em></span><b class="al-val" id="alAmtNight">0원</b></div>
-            <p class="al-f" id="alFNight"></p>
+            <div class="al-row-h"><span class="al-name">심야가산수당</span><b class="al-val" id="alAmtNight">0원</b></div>
+            <p class="al-f" id="alFNight" hidden></p>
             <div class="al-night-break" id="alNightBreak" aria-label="심야가산 내역">
-              <div class="al-nb-row" id="alNbWdNight"><span class="al-nb-l">평일 야간</span><span class="al-nb-f" id="alNbWdNightF"></span><b class="al-nb-h" id="alNbWdNightH"></b></div>
-              <div class="al-nb-row" id="alNbWdDeep"><span class="al-nb-l">평일 심야</span><span class="al-nb-f" id="alNbWdDeepF"></span><b class="al-nb-h" id="alNbWdDeepH"></b></div>
-              <div class="al-nb-row" id="alNbExNight"><span class="al-nb-l">특근 야간</span><span class="al-nb-f" id="alNbExNightF"></span><b class="al-nb-h" id="alNbExNightH"></b></div>
-              <div class="al-nb-row" id="alNbExDeep"><span class="al-nb-l">특근 심야</span><span class="al-nb-f" id="alNbExDeepF"></span><b class="al-nb-h" id="alNbExDeepH"></b></div>
+              <div class="al-nb-row" id="alNbWdNight"><span class="al-nb-l">평일 야간</span><span class="al-nb-f" id="alNbWdNightF" hidden></span><b class="al-nb-h" id="alNbWdNightH"></b></div>
+              <div class="al-nb-row" id="alNbWdDeep"><span class="al-nb-l">평일 심야</span><span class="al-nb-f" id="alNbWdDeepF" hidden></span><b class="al-nb-h" id="alNbWdDeepH"></b></div>
+              <div class="al-nb-row" id="alNbExNight"><span class="al-nb-l">특근 야간</span><span class="al-nb-f" id="alNbExNightF" hidden></span><b class="al-nb-h" id="alNbExNightH"></b></div>
+              <div class="al-nb-row" id="alNbExDeep"><span class="al-nb-l">특근 심야</span><span class="al-nb-f" id="alNbExDeepF" hidden></span><b class="al-nb-h" id="alNbExDeepH"></b></div>
             </div>
             <div class="al-nb-opts" role="group" aria-label="심야가산 포함 항목">
               <label class="al-nb-opt"><input type="checkbox" id="alIncWd" checked><span>평일 야간·심야 포함</span></label>
@@ -1338,7 +1334,7 @@
           </div>
           <div class="al-total"><span>예상 수당 합계<small>(특근 · 특근연장 · 심야)</small></span><b id="alTotal">0원</b></div>
         </div>
-        <p class="al-foot">※ 특근수당(1.5배) · 특근연장수당(2.0배) · 심야가산수당(0.5배) · 내 폰에만 저장</p>
+        <p class="al-foot">※ 내 폰에만 저장</p>
       </div>
     </div>
 
@@ -1352,7 +1348,7 @@
         <div class="bn-fixed">
           <label class="bn-check" for="bnFixedOt">
             <input type="checkbox" id="bnFixedOt" checked>
-            <span>고정연장 포함 <em>통상시급 × 30h × 1.5</em></span>
+            <span>고정연장 포함</span>
           </label>
         </div>
         <label class="al-field">
@@ -1360,7 +1356,7 @@
           <span class="al-inwrap"><input id="bnBase" type="text" inputmode="numeric" maxlength="15" autocomplete="off" placeholder="예: 0" aria-label="100% 기준급 (월)"><span class="al-unit">원</span></span>
         </label>
         <div class="bn-base-note">
-          <span id="bnBaseNote">기본시급·통상수당을 넣으면 자동으로 합산돼요</span>
+          <span id="bnBaseNote">기본시급·통상수당 자동 반영</span>
           <button type="button" class="wage-toggle" id="bnBaseAuto" hidden>자동 계산으로 되돌리기</button>
         </div>
         <div class="al-grid">
@@ -1384,15 +1380,15 @@
         <div class="al-results" aria-live="polite">
           <div class="al-row">
             <div class="al-row-h"><span class="al-name">지급률 금액</span><b class="al-val" id="bnAmtRate">0원</b></div>
-            <p class="al-f" id="bnFRate"></p>
+            <p class="al-f" id="bnFRate" hidden></p>
           </div>
           <div class="al-row">
             <div class="al-row-h"><span class="al-name">정액 추가금</span><b class="al-val" id="bnAmtExtra">0원</b></div>
-            <p class="al-f" id="bnFExtra"></p>
+            <p class="al-f" id="bnFExtra" hidden></p>
           </div>
           <div class="al-total"><span>합계 (세전)</span><b id="bnTotal">0원</b></div>
         </div>
-        <p class="al-foot">※ 세전 기준 단순 계산 · 내 폰에만 저장 (실제 수령액은 세금·지급 기준에 따라 다름)</p>
+        <p class="al-foot">※ 세전 기준 · 내 폰에만 저장</p>
       </div>
     </div>
   </section>
@@ -2763,6 +2759,7 @@
       + '<br>이번 주(' + wk + '주차) <b>' + SHIFT_LABEL[weekBaseShift(todayDate)] + '</b>'
       + (t.alt ? ' · 다음 주 <b>' + SHIFT_LABEL[weekBaseShift(nextWeekDt)] + '</b>' : '');
     applyTeamPanel(teamPanelOpen, false);
+    syncAllowTeam();
   }
 
   teamChips.addEventListener('click', function (e) {
@@ -3358,8 +3355,21 @@
   }
   function sumAllowSum() {
     var t = 0;
-    for (var i = 0; i < allowSum.length; i++) t += Number(allowSum[i] || 0) || 0;
+    for (var i = 0; i < allowSum.length; i++) {
+      if (i === 3 && teamId === 'c') continue;   /* C조(주간 고정)는 연속2교대전환수당 합산 제외 */
+      t += Number(allowSum[i] || 0) || 0;
+    }
     return t;
+  }
+  /* C조(주간 고정)일 때 연속2교대전환수당(alSum3) 칸을 숨기고 합산에서 뺀다.
+     저장값(allowSum[3])은 지우지 않아 A조·B조로 돌아오면 그대로 복원·재합산된다 */
+  function syncAllowTeam() {
+    if (!alSumInputs || !alSumInputs[3]) return;
+    var f = alSumInputs[3].closest ? alSumInputs[3].closest('.al-sum-f') : null;
+    if (f) f.hidden = (teamId === 'c');
+    var hasAny = false;
+    for (var i = 0; i < allowSum.length; i++) { if (Number(allowSum[i] || 0) > 0) { hasAny = true; break; } }
+    if (hasAny) applyAllowSumToBonus();
   }
   /* 8개 합계 → 통상수당(월) 칸에 자동 반영 + 성과금 100% 기준급 즉시 갱신 */
   function applyAllowSumToBonus() {
@@ -3549,17 +3559,10 @@
       bnChips[i].setAttribute('aria-pressed', (pct > 0 && Math.abs(v - pct) < 0.001) ? 'true' : 'false');
     }
     if (bonus.baseManual) {
-      bnBaseNote.textContent = '직접 수정한 값 · 기본시급을 바꿔도 유지돼요';
+      bnBaseNote.textContent = '직접 입력 중';
       bnBaseAuto.hidden = false;
     } else {
-      var ap = bonusAutoParts();
-      if (ap.sum > 0) {
-        var noteTxt = '기본급 ' + ap.basicPay.toLocaleString('ko-KR') + ' + 통상수당 ' + ap.allowPay.toLocaleString('ko-KR');
-        noteTxt += bonus.fixedOt ? ' + 고정연장 ' + ap.fixedOt.toLocaleString('ko-KR') : ' (고정연장 제외)';
-        bnBaseNote.textContent = noteTxt;
-      } else {
-        bnBaseNote.textContent = '기본시급·통상수당을 넣으면 자동으로 합산돼요';
-      }
+      bnBaseNote.textContent = '기본시급·통상수당 자동 반영';
       bnBaseAuto.hidden = true;
     }
   }
