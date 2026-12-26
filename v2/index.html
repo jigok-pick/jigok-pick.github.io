@@ -2231,6 +2231,13 @@
     if (/^대체공휴일\(/.test(name)) return '대체';
     return KR_HOLIDAY_SHORT[name] || name;
   }
+  function holidayOf(key) { return KR_HOLIDAYS[key] || ''; }
+  /* 빨간날 = 토요일 · 일요일 · 한국 공휴일 (이 날의 주간·야간·심야는 자동으로 특근(주/야/심) 처리) */
+  function isRedDay(key, dt) {
+    dt = dt || parseYmd(key);
+    var dow = dt.getDay();
+    return dow === 0 || dow === 6 || !!holidayOf(key);
+  }
 
   /* 근무조 규칙 배열 — A조·B조는 주차 패리티로 주간↔밤 근무 교대, C조는 주간 고정.
      - alt: true  → 평일은 기준 주 패리티(짝수/홀수)에 따라 even / odd 근무, 토·일 휴무
@@ -2460,6 +2467,20 @@
       keys.forEach(function (k) { if (shifts[k].s) withS += 1; });
       if (withS < dim) return;
       keys.forEach(function (k) { delete shifts[k].s; if (!shifts[k].m) delete shifts[k]; });
+      changed = true;
+    });
+    if (changed) saveShifts();
+  })();
+
+  /* 빨간날(토·일·공휴일)에 예전에 일반 주·야·심으로 저장된 기록도 특근(주/야/심)으로 취급해 호환 */
+  (function normalizeRedDayShifts() {
+    var changed = false;
+    Object.keys(shifts).forEach(function (k) {
+      var rec = shifts[k];
+      if (!rec || (rec.s !== 'day' && rec.s !== 'night' && rec.s !== 'deep')) return;
+      if (!isRedDay(k)) return;
+      rec.ek = rec.s;
+      rec.s = 'extra';
       changed = true;
     });
     if (changed) saveShifts();
@@ -2862,6 +2883,25 @@
     var dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
     var base = baseShiftFor(dt);
     var prev = shifts[selDate] || {};
+    /* 빨간날(토·일·공휴일)에 주간·야간·심야를 고르면 일반 근무 대신 자동으로 특근(주/야/심)으로 저장 */
+    if ((key === 'day' || key === 'night' || key === 'deep') && isRedDay(selDate, dt)) {
+      var rc = {};
+      if (prev.m) rc.m = prev.m;
+      rc.s = 'extra';
+      rc.ek = key;
+      if (prev.s === 'extra') {
+        if (prev.ex != null) rc.ex = prev.ex;
+        if (prev.eo != null) rc.eo = prev.eo;
+      } else {
+        rc.ex = clampH(alOtDay && alOtDay.value !== '' ? alOtDay.value : EX_BASE_DEFAULT, 24);
+        rc.eo = EX_OT_DEFAULT;
+      }
+      shifts[selDate] = rc;
+      saveShifts();
+      renderCalendar();
+      toast('빨간날 · ' + extraKindLabel(key) + ' 자동 적용 · 기본 ' + plainNum(rc.ex) + 'h · 연장 ' + fmtHours(rc.eo) + 'h');
+      return;
+    }
     var rec = {};
     if (prev.m) rec.m = prev.m;
     /* 이미 특근인 날을 다시 누른 경우엔 그날 입력한 특근 시간을 그대로 둔다 */
