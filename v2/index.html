@@ -1372,16 +1372,13 @@
       </div>
     </div>
 
-    <!-- 접이식 예상 수당 계산기 (기본 접힘 · localStorage 전용) -->
-    <div class="allow" id="allowBox">
-      <button type="button" class="allow-toggle" id="allowToggle" aria-expanded="false" aria-controls="allowPanel">
-        <span>특근수당 계산</span>
-        <span class="allow-caret" aria-hidden="true">▾</span>
+    <!-- 접이식 급여 기본 설정 (기본 접힘 · localStorage 전용 · 특근수당·성과금 공통 입력) -->
+    <div class="allow plan-fold" id="payFold">
+      <button type="button" class="allow-toggle plan-fold-toggle" id="payToggle" aria-expanded="false" aria-controls="payPanel">
+        <span class="plan-fold-title"><span>급여 기본 설정</span></span>
+        <span class="plan-fold-r"><span class="plan-status is-unreg" id="payStatus">미입력</span><span class="allow-caret" aria-hidden="true">▾</span></span>
       </button>
-      <div class="allow-panel" id="allowPanel" hidden>
-        <div class="al-counts">
-          <div class="al-count"><span class="al-count-l">이 달 특근</span><b id="alExtraDays">0</b><span class="al-count-u">일</span></div>
-        </div>
+      <div class="allow-panel plan-fold-panel" id="payPanel" hidden>
         <div class="al-rate-grid">
           <label class="al-field">
             <span class="al-lbl">기본시급 (원)</span>
@@ -1413,6 +1410,20 @@
           </div>
           <p class="al-sum-note">기타 통상수당: 자격·면허, 위험, 특수작업 등 (없으면 빈칸)</p>
           <p class="al-sum-note">기본급2·~수당2·연장/특근/심야·가족·유류 제외</p>
+        </div>
+        <p class="al-foot">※ 특근수당·성과금 계산에 공통으로 쓰여요 · 내 폰에만 저장</p>
+      </div>
+    </div>
+
+    <!-- 접이식 예상 수당 계산기 (기본 접힘 · localStorage 전용) -->
+    <div class="allow" id="allowBox">
+      <button type="button" class="allow-toggle" id="allowToggle" aria-expanded="false" aria-controls="allowPanel">
+        <span>특근수당 계산</span>
+        <span class="allow-caret" aria-hidden="true">▾</span>
+      </button>
+      <div class="allow-panel" id="allowPanel" hidden>
+        <div class="al-counts">
+          <div class="al-count"><span class="al-count-l">이 달 특근</span><b id="alExtraDays">0</b><span class="al-count-u">일</span></div>
         </div>
         <!-- 이 달 합계 (자동 합산 · 읽기 전용) — 특근 기본 · 특근연장 · 심야(특근(야)·특근(심) 합계) 3칸, 아래 1일 기본 기준과 3×2 대칭 -->
         <div class="al-per">
@@ -3672,6 +3683,7 @@
     saveAllow();
     calcAllowance();
     syncBonusBaseFromRate();
+    syncPayStatus();
   });
   /* 기본시급 — 통상시급과 같은 소수점 입력 규칙, 바꾸면 아래 성과금 100% 기준급((기본시급 × 240h) + 통상수당 + 고정연장) 자동 반영 */
   alBaseRate.addEventListener('input', function () {
@@ -3681,6 +3693,7 @@
     allow.baseRate = raw.replace(/\.$/, '');
     saveAllow();
     syncBonusBaseFromRate();
+    syncPayStatus();
   });
   function bindHourInput(el, key, max) {
     el.addEventListener('input', function () {
@@ -3757,6 +3770,7 @@
     bonus.allow = total > 0 ? String(total) : '';
     saveBonus();
     syncBonusBaseFromRate();
+    syncPayStatus();
   }
   (function bindAllowSum() {
     for (var i = 0; i < alSumInputs.length; i++) {
@@ -3797,6 +3811,42 @@
     var open = false;
     try { open = localStorage.getItem(ALLOW_OPEN_KEY) === '1'; } catch (e) {}
     applyAllowPanel(open, false);
+  })();
+
+  /* ── 급여 기본 설정 (기본시급·통상시급·통상수당·항목별 입력을 묶은 접이식 카드 · 기본 접힘) ── */
+  var PAY_OPEN_KEY = 'jigok_v2_pay_open_v1';   // 펼침('1')/접힘('0'), 기본 접힘
+  var payFoldEl = document.getElementById('payFold');
+  var payToggleBtn = document.getElementById('payToggle');
+  var payPanel = document.getElementById('payPanel');
+  var payStatusEl = document.getElementById('payStatus');
+  /* 배지에는 금액을 표시하지 않는다 — 입력값이 하나라도 있으면 '설정됨', 없으면 '미입력' */
+  function syncPayStatus() {
+    if (!payStatusEl) return;
+    var hasBase = parseRateStr(alBaseRate ? alBaseRate.value : '') > 0;
+    var hasRate = parseRateStr(alRate ? alRate.value : '') > 0;
+    var hasAllow = Number(String(bnAllow ? bnAllow.value : '').replace(/[^\d]/g, '') || 0) > 0;
+    var set = hasBase || hasRate || hasAllow;
+    payStatusEl.textContent = set ? '설정됨' : '미입력';
+    payStatusEl.className = 'plan-status' + (set ? ' on' : ' is-unreg');
+    if (payFoldEl) {
+      payFoldEl.classList.toggle('is-on', set);
+      payFoldEl.classList.toggle('is-unreg', !set);
+    }
+  }
+  function applyPayPanel(open, persist) {
+    payPanel.hidden = !open;
+    payToggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (persist) {
+      try { localStorage.setItem(PAY_OPEN_KEY, open ? '1' : '0'); } catch (e) {}
+    }
+  }
+  payToggleBtn.addEventListener('click', function () {
+    applyPayPanel(payPanel.hidden, true);
+  });
+  (function initPayPanel() {
+    var open = false;
+    try { open = localStorage.getItem(PAY_OPEN_KEY) === '1'; } catch (e) {}
+    applyPayPanel(open, false);
   })();
 
   /* ───────── 7. 성과금 계산기 (접이식 · localStorage 전용, 외부 전송 없음) ───────── */
@@ -3897,6 +3947,7 @@
     bonus.allow = digits;
     saveBonus();
     syncBonusBaseFromRate();
+    syncPayStatus();
   });
   bnRate.addEventListener('input', function () {
     bonus.rate = bnRate.value.trim();
@@ -3967,6 +4018,7 @@
     try { open = localStorage.getItem(BONUS_OPEN_KEY) === '1'; } catch (e) {}
     applyBonusPanel(open, false);
   })();
+  syncPayStatus();
 
   /* ───────── 8. 백업 저장 · 불러오기 (localStorage의 jigok_v2_* 키 전체) ───────── */
   var BACKUP_PREFIX = 'jigok_v2_';
