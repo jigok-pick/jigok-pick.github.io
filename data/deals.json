@@ -156,21 +156,6 @@
   },
   {
    "cat": "food",
-   "emoji": "🍪",
-   "name": "롯데웰푸드 빈츠, 102g, 3개",
-   "features": [
-    "102g × 3개",
-    "빈츠",
-    "상품평 63,954"
-   ],
-   "price": 6400,
-   "original": 7200,
-   "discount": 11,
-   "link": "https://link.coupang.com/a/jxORv6INc4",
-   "image": "https://thumbnail4.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/70251861115184-a55c29be-8c10-48f5-b001-24452b37ed95.png"
-  },
-  {
-   "cat": "food",
    "emoji": "🥣",
    "name": "포스트 오곡 코코볼 시리얼, 1kg, 1개",
    "features": [
@@ -798,21 +783,6 @@
    "discount": 42,
    "link": "https://link.coupang.com/a/jsQunrmrg4",
    "image": "https://thumbnail9.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/29205403223638-23799796-6ae9-4df8-90df-e3ef9b56c8aa.jpg"
-  },
-  {
-   "cat": "food",
-   "emoji": "🫖",
-   "name": "하늘보리, 1L, 24개",
-   "features": [
-    "1L × 24개",
-    "보리차",
-    "상품평 327,094"
-   ],
-   "price": 23800,
-   "original": 36000,
-   "discount": 33,
-   "link": "https://link.coupang.com/a/jsQwQtOOrs",
-   "image": "https://thumbnail6.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/41790182510072-9e0cdf5c-e68f-4b9f-b16d-0277e7d102b9.jpg"
   },
   {
    "cat": "food",
@@ -1708,20 +1678,6 @@
    "image": "https://thumbnail8.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/ff03/4ce03cf29bcf95b136807036118bb7a61284bfdc1f20621f3d664058b3a8.jpg"
   },
   {
-   "cat": "pantry",
-   "emoji": "🍫",
-   "name": "롯데웰푸드 칙촉, 168g, 2개",
-   "features": [
-    "로켓배송",
-    "상품평 76,596"
-   ],
-   "price": 5770,
-   "original": 9600,
-   "discount": 39,
-   "link": "https://link.coupang.com/a/jnNCqW9oL6",
-   "image": "https://thumbnail14.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/437347772191477-8f14561a-9c77-4ec4-8ef1-dd5784f642eb.jpg"
-  },
-  {
    "cat": "food",
    "emoji": "🥜",
    "name": "투데이넛 너트한줌 요거트 견과세트, 600g, 1세트",
@@ -2136,21 +2092,6 @@
    "discount": 0,
    "link": "https://link.coupang.com/a/jxPDDdPKM0",
    "image": "https://thumbnail6.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/106412983124220-ffb85191-fe20-4da9-93a8-18175f63fd02.jpg"
-  },
-  {
-   "cat": "food",
-   "emoji": "🍫",
-   "name": "크라운 콘초 초코가나슈, 66g, 10개",
-   "features": [
-    "66g × 10개",
-    "콘초 초코가나슈",
-    "상품평 9,305"
-   ],
-   "price": 8910,
-   "original": 14200,
-   "discount": 37,
-   "link": "https://link.coupang.com/a/jxPF7p9UjY",
-   "image": "https://t5a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/580262885489048-18d056fe-e934-4b54-a7d7-1a503d5ebca9.jpg"
   },
   {
    "cat": "beauty",
@@ -2574,36 +2515,6 @@
   },
   {
    "cat": "food",
-   "emoji": "🍿",
-   "name": "포카칩 오리온 황치즈, 60g, 2개",
-   "features": [
-    "60g × 2개",
-    "포카칩 황치즈",
-    "상품평 4,771"
-   ],
-   "price": 3110,
-   "original": 0,
-   "discount": 0,
-   "link": "https://link.coupang.com/a/jA9FAt5WCq",
-   "image": "https://t4c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/361d/2b171f92205d4876d4e51ae44e2e1e11f0198c0364e5a0887721a16e1164.png"
-  },
-  {
-   "cat": "food",
-   "emoji": "🥣",
-   "name": "포스트 오곡 코코볼 시리얼, 570g, 2개",
-   "features": [
-    "570g × 2개",
-    "오곡 코코볼 시리얼",
-    "상품평 107,942"
-   ],
-   "price": 7580,
-   "original": 0,
-   "discount": 0,
-   "link": "https://link.coupang.com/a/jA9H2Zenls",
-   "image": "https://thumbnail4.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/93355759243634-fd0c304a-ab78-4c3b-ad4f-3385928e2066.png"
-  },
-  {
-   "cat": "food",
    "emoji": "🥛",
    "name": "풀무원 하루 요거트 설탕 무첨가 플레인 16개입, 1.28kg, 4개",
    "features": [
@@ -2631,21 +2542,6 @@
    "discount": 0,
    "link": "https://link.coupang.com/a/jA9L8qKJUW",
    "image": "https://thumbnail3.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/340346923646849-3475a296-6e3d-4f18-8009-a40a06f0770d.png"
-  },
-  {
-   "cat": "food",
-   "emoji": "🍿",
-   "name": "오리온 포카칩 어니언맛, 66g, 4개",
-   "features": [
-    "66g × 4개",
-    "포카칩 어니언맛",
-    "상품평 39,889"
-   ],
-   "price": 5160,
-   "original": 6000,
-   "discount": 14,
-   "link": "https://link.coupang.com/a/jA9N53I1pk",
-   "image": "https://t2c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/496612992731730-fa46e697-3b27-4b3e-8c15-33f10b320b50.jpg"
   },
   {
    "cat": "food",
@@ -2950,21 +2846,6 @@
   {
    "cat": "food",
    "emoji": "🍜",
-   "name": "오뚜기 진라면 매운맛 120g, 5개",
-   "features": [
-    "120g × 5개",
-    "진라면 매운맛",
-    "상품평 595,747"
-   ],
-   "price": 3950,
-   "original": 0,
-   "discount": 0,
-   "link": "https://link.coupang.com/a/jEsyY6dDvU",
-   "image": "https://thumbnail12.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/146334482453870-551cb6db-4905-4c66-aa8e-474a69450a95.jpg"
-  },
-  {
-   "cat": "food",
-   "emoji": "🍜",
    "name": "오뚜기 열라면 120g, 10개",
    "features": [
     "120g × 10개",
@@ -3051,21 +2932,6 @@
    "discount": 0,
    "link": "https://link.coupang.com/a/jEsN56FcJ2",
    "image": "https://t5c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/04b99b3e-0152-4929-82d5-b9a54e26976a4216887978712712972.png"
-  },
-  {
-   "cat": "food",
-   "emoji": "🍿",
-   "name": "포카칩 오리온 황치즈, 60g, 3개",
-   "features": [
-    "60g × 3개",
-    "포카칩 황치즈",
-    "상품평 4,771"
-   ],
-   "price": 4660,
-   "original": 0,
-   "discount": 0,
-   "link": "https://link.coupang.com/a/jEsQJ8Pb7A",
-   "image": "https://thumbnail2.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/5916328943368-a24cb6cd-2050-4483-a0ae-291ff757c8e4.jpg"
   },
   {
    "cat": "food",
@@ -3368,21 +3234,6 @@
    "discount": 0,
    "link": "https://link.coupang.com/a/jEtF2WsLca",
    "image": "https://thumbnail14.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/145652919081239-622b7895-fd17-45ad-b71d-4cf2882e723e.jpg"
-  },
-  {
-   "cat": "food",
-   "emoji": "🍿",
-   "name": "오리온 포카칩 어니언맛, 66g, 5개",
-   "features": [
-    "66g × 5개",
-    "포카칩 어니언맛",
-    "상품평 39,889"
-   ],
-   "price": 6450,
-   "original": 8250,
-   "discount": 21,
-   "link": "https://link.coupang.com/a/jEtIFYaZXw",
-   "image": "https://thumbnail12.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/7979557210513-573e637b-cdcb-41c0-9878-1551750e164c.jpg"
   },
   {
    "cat": "living",
@@ -3851,21 +3702,6 @@
   },
   {
    "cat": "food",
-   "emoji": "☕",
-   "name": "카누 밸런스 디카페인 네스프레소 호환 캡슐 커피, 5.7g, 10개입, 2개",
-   "features": [
-    "5.7g × 10개입 × 2개",
-    "밸런스 디카페인",
-    "상품평 5,928"
-   ],
-   "price": 11380,
-   "original": 13580,
-   "discount": 16,
-   "link": "https://link.coupang.com/a/jF7X4eXe3M",
-   "image": "https://thumbnail9.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/493377799065289-5ef70359-0a55-4dc6-a082-2b31c60f308c.jpg"
-  },
-  {
-   "cat": "food",
    "emoji": "🍜",
    "name": "오뚜기 진라면 매운맛 용기 110 g, 6개",
    "features": [
@@ -4166,21 +4002,6 @@
   },
   {
    "cat": "food",
-   "emoji": "🍿",
-   "name": "치토스 US 오리진 치즈맛, 1개, 144g",
-   "features": [
-    "144g",
-    "US 오리진 치즈맛",
-    "상품평 590"
-   ],
-   "price": 2720,
-   "original": 3400,
-   "discount": 20,
-   "link": "https://link.coupang.com/a/jHMv3ATJue",
-   "image": "https://thumbnail2.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/412197708488665-e4cb5369-174e-44a3-9211-0e6406e1bb65.png"
-  },
-  {
-   "cat": "food",
    "emoji": "🥣",
    "name": "포스트 콘푸라이트 시리얼, 1.1kg, 1개",
    "features": [
@@ -4331,21 +4152,6 @@
   },
   {
    "cat": "food",
-   "emoji": "🥔",
-   "name": "오리온 무뚝뚝 감자칩 통후추소금맛, 106g, 4개",
-   "features": [
-    "106g × 4개",
-    "무뚝뚝 감자칩 통후추소금맛",
-    "상품평 33,640"
-   ],
-   "price": 10180,
-   "original": 0,
-   "discount": 0,
-   "link": "https://link.coupang.com/a/jJq2rbPrBk",
-   "image": "https://t4a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/187954619248532-615e5f1b-759b-4e86-ae92-d5f2bb40e762.jpg"
-  },
-  {
-   "cat": "food",
    "emoji": "🍫",
    "name": "빼빼로 아몬드, 132g, 1개",
    "features": [
@@ -4418,21 +4224,6 @@
    "discount": 0,
    "link": "https://link.coupang.com/a/jJrcTwdJds",
    "image": "https://thumbnail14.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/103523709115381-8350735a-2ea0-4b17-aa45-562be7e6763c.png"
-  },
-  {
-   "cat": "food",
-   "emoji": "🍙",
-   "name": "비비고 더 고소한 참기름김, 54g, 4개",
-   "features": [
-    "54g × 4개",
-    "비비고 참기름김",
-    "상품평 30,784"
-   ],
-   "price": 14580,
-   "original": 25920,
-   "discount": 43,
-   "link": "https://link.coupang.com/a/jJrf0hnDQy",
-   "image": "https://t4a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/411568919426866-705c449c-1f96-4f2f-b8e6-d2395be72f76.png"
   },
   {
    "cat": "food",
@@ -4613,21 +4404,6 @@
    "discount": 20,
    "link": "https://link.coupang.com/a/jK8l7m6FzM",
    "image": "https://thumbnail9.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/90323039944145-b5640a9b-739c-4531-8a37-d4829b1078a7.jpg"
-  },
-  {
-   "cat": "food",
-   "emoji": "🍎",
-   "name": "데니그리스 유기농 사과식초, 500ml, 2개",
-   "features": [
-    "500ml × 2개",
-    "유기농 사과식초",
-    "상품평 98,287"
-   ],
-   "price": 10000,
-   "original": 12000,
-   "discount": 16,
-   "link": "https://link.coupang.com/a/jK8l7p8pIy",
-   "image": "https://thumbnail5.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/20658933426965-9c6a2737-fde8-4987-873d-f10f62e9e0cd.jpg"
   },
   {
    "cat": "food",
@@ -4838,21 +4614,6 @@
    "discount": 0,
    "link": "https://link.coupang.com/a/jK8l8ZMqsK",
    "image": "https://t3c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/c5b648a1-ae35-4740-a7f8-14c9b1fdd07b7200679079058192048.png"
-  },
-  {
-   "cat": "food",
-   "emoji": "🍫",
-   "name": "롯데웰푸드 칸쵸 초코, 196g, 6개",
-   "features": [
-    "196g × 6개",
-    "칸쵸 초코",
-    "상품평 43,756"
-   ],
-   "price": 19110,
-   "original": 0,
-   "discount": 0,
-   "link": "https://link.coupang.com/a/jK8l8911WK",
-   "image": "https://t5a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/67769474077626-3fc76b83-603e-4e7a-8d54-446d619feb56.png"
   },
   {
    "cat": "appliance",
