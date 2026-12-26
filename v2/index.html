@@ -656,7 +656,7 @@
 
   .summary { margin-top: 12px; }
   .sum-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
-  .sum-title { font-size: 13px; font-weight: 800; }
+  .sum-title { font-size: 13px; font-weight: 800; flex: 0 0 auto; white-space: nowrap; }
   .sum-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; }
   .sum-cell {
     display: flex;
@@ -769,6 +769,15 @@
   .month-reset[aria-pressed="true"] { background: var(--sh-extra-bg); color: var(--sh-extra-fg); border-color: var(--sh-extra-fg); }
   .month-reset.cancel { color: var(--muted); }
   .month-reset.cancel[hidden] { display: none; }
+  .reset-wrap { display: flex; align-items: center; justify-content: flex-end; gap: 5px; min-width: 0; }
+  .month-reset.undo { color: var(--brand-text); }
+  .month-reset.undo:disabled { opacity: 0.4; cursor: default; }
+  .month-reset.undo[hidden] { display: none; }
+  @media (max-width: 400px) {
+    .sum-head { gap: 6px; }
+    .reset-wrap { gap: 4px; }
+    .month-reset { padding: 5px 6px; font-size: 10.5px; letter-spacing: -0.2px; }
+  }
 
   /* ── 예상 수당 계산기 (접이식 · 이번 달 요약 아래) ── */
   .allow { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 10px; }
@@ -1410,6 +1419,7 @@
       <div class="sum-head">
         <div class="sum-title" id="sumTitle">이번 달 근무 요약</div>
         <div class="reset-wrap" id="resetWrap">
+          <button type="button" class="month-reset undo" id="monthUndo" disabled title="방금 전 상태로 되돌려요">되돌리기</button>
           <button type="button" class="month-reset cancel" id="monthResetCancel" hidden>취소</button>
           <button type="button" class="month-reset" id="monthReset" aria-pressed="false" title="이 달에 직접 수정한 근무와 일정·기념일만 지워요 (근무조 선택은 유지)">이 달 수정·일정 초기화</button>
         </div>
@@ -2770,6 +2780,7 @@
   var teamPanel = document.getElementById('teamPanel');
   var monthResetBtn = document.getElementById('monthReset');
   var monthResetCancelBtn = document.getElementById('monthResetCancel');
+  var monthUndoBtn = document.getElementById('monthUndo');
 
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function ymd(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
@@ -2978,6 +2989,83 @@
     }
   }
 
+  /* ── 되돌리기(Undo) — 근무 수정·특근 시간·일정·기념일 변경과 '이 달 수정·일정 초기화' 직전 상태를
+        최대 30단계까지 저장한다 (탭을 닫기 전까지 sessionStorage 유지 · 이 폰에만 저장) ── */
+  var UNDO_KEY = 'jigok_v2_undo_v1';
+  var UNDO_MAX = 30;
+  var undoStack = [];
+  var undoLastKey = '';
+  var undoLastAt = 0;
+  function cloneMap(m) { return JSON.parse(JSON.stringify(m && typeof m === 'object' ? m : {})); }
+  function stableStr(v) {
+    if (v === null || typeof v !== 'object') return JSON.stringify(v);
+    if (Array.isArray(v)) return '[' + v.map(stableStr).join(',') + ']';
+    return '{' + Object.keys(v).sort().map(function (k) { return JSON.stringify(k) + ':' + stableStr(v[k]); }).join(',') + '}';
+  }
+  (function loadUndo() {
+    try {
+      var raw = sessionStorage.getItem(UNDO_KEY);
+      if (!raw) return;
+      var arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return;
+      arr.forEach(function (snap) {
+        if (!snap || typeof snap !== 'object') return;
+        if (!snap.shifts || typeof snap.shifts !== 'object' || Array.isArray(snap.shifts)) return;
+        if (!snap.items || typeof snap.items !== 'object' || Array.isArray(snap.items)) return;
+        if (!snap.anniv || typeof snap.anniv !== 'object' || Array.isArray(snap.anniv)) return;
+        undoStack.push({ shifts: snap.shifts, items: snap.items, anniv: snap.anniv });
+      });
+      if (undoStack.length > UNDO_MAX) undoStack = undoStack.slice(-UNDO_MAX);
+    } catch (e) { undoStack = []; }
+  })();
+  function saveUndo() {
+    try { sessionStorage.setItem(UNDO_KEY, JSON.stringify(undoStack)); } catch (e) {}
+  }
+  function syncUndoBtn() {
+    if (!monthUndoBtn) return;
+    monthUndoBtn.disabled = undoStack.length === 0;
+  }
+  function captureUndoState() {
+    return { shifts: cloneMap(shifts), items: cloneMap(items), anniv: cloneMap(annivList) };
+  }
+  /* 변경 전 현재 상태를 스택에 쌓는다 — 맨 위 스냅샷과 같은 상태면 (되돌린 직후 등) 중복 저장하지 않는다.
+     입력칸 타이핑처럼 짧은 시간에 이어지는 변경은 coalesceKey로 묶어 한 단계만 남긴다. */
+  function pushUndo(coalesceKey) {
+    var snap = captureUndoState();
+    var top = undoStack.length ? undoStack[undoStack.length - 1] : null;
+    if (top && stableStr(top) === stableStr(snap)) return;
+    var now = Date.now();
+    if (coalesceKey && coalesceKey === undoLastKey && now - undoLastAt < 1500) {
+      undoLastAt = now;
+      syncUndoBtn();
+      return;
+    }
+    undoStack.push(snap);
+    if (undoStack.length > UNDO_MAX) undoStack.shift();
+    saveUndo();
+    undoLastKey = coalesceKey || '';
+    undoLastAt = now;
+    syncUndoBtn();
+  }
+  function performUndo() {
+    if (!undoStack.length) return;
+    var snap = undoStack.pop();
+    saveUndo();
+    shifts = cloneMap(snap.shifts);
+    items = cloneMap(snap.items);
+    annivList = cloneMap(snap.anniv);
+    saveShifts(true);
+    saveItems(true);
+    saveAnnivList(true);
+    undoLastKey = '';
+    disarmMonthReset();
+    renderCalendar();
+    syncUndoBtn();
+    toast('되돌렸어요');
+  }
+  if (monthUndoBtn) monthUndoBtn.addEventListener('click', performUndo);
+  syncUndoBtn();
+
   /* 구버전 저장값 1회 안전 병합 — 예전에는 한 날짜에 메모 1개(문자열)만 저장했다.
      · shifts[날짜].m  → items[날짜] 배열
      · jigok_v2_anniv_v1 ('MM-DD' → 문구) → annivList['MM-DD'] 배열
@@ -3171,6 +3259,9 @@
       var rec = shifts[selDate];
       if (!rec || rec.s !== 'extra') return;
       var raw = el.value.trim();
+      var nv = raw === '' ? null : clampH(raw, 24);
+      var ov = rec[field] != null ? rec[field] : null;
+      if (ov !== nv) pushUndo('dayex:' + selDate + ':' + field);
       if (raw === '') delete rec[field];
       else rec[field] = clampH(raw, 24);
       saveShifts();
@@ -3199,6 +3290,7 @@
     if (rec.ek === want) return;   /* 이미 직접 고른 값 */
     var dt = parseYmd(selDate);
     var autoK = autoExtraKind(dt);
+    pushUndo();
     if (want === autoK) delete rec.ek;
     else rec.ek = want;
     saveShifts();
@@ -3448,12 +3540,14 @@
     var asAnniv = !!memoAnniv.checked;
     var map = asAnniv ? annivList : items;
     var listKey = asAnniv ? mmdd : key;
-    var list = map[listKey] || (map[listKey] = []);
+    var list = map[listKey] || [];
     if (list.some(function (it) { return it.text === text; })) {
       toast(asAnniv ? '이미 있는 기념일이에요' : '이미 있는 일정이에요');
       memoInput.focus();
       return;
     }
+    pushUndo();
+    if (!map[listKey]) map[listKey] = list;
     list.push({ id: newItemId(), text: text });
     var ok = asAnniv ? saveAnnivList() : saveItems();
     if (!ok) {
@@ -3490,6 +3584,7 @@
         rc.ex = clampH(alOtDay && alOtDay.value !== '' ? alOtDay.value : EX_BASE_DEFAULT, 24);
         rc.eo = EX_OT_DEFAULT;
       }
+      pushUndo();
       shifts[selDate] = rc;
       saveShifts();
       renderCalendar();
@@ -3505,6 +3600,7 @@
     }
     if (key === base) {
       /* 기본 패턴과 같은 근무를 고르면 오버라이드를 두지 않고 패턴으로 되돌린다 */
+      if (shifts[selDate]) pushUndo();
       delete shifts[selDate];
       saveShifts();
       renderCalendar();
@@ -3517,6 +3613,7 @@
       rec.ex = clampH(alOtDay && alOtDay.value !== '' ? alOtDay.value : EX_BASE_DEFAULT, 24);
       rec.eo = EX_OT_DEFAULT;
     }
+    pushUndo();
     shifts[selDate] = rec;
     saveShifts();
     renderCalendar();
@@ -3531,6 +3628,7 @@
     if (!selDate) return;
     var rec = shifts[selDate] || {};
     if (!rec.s) return;
+    pushUndo();
     delete shifts[selDate];
     saveShifts();
     renderCalendar();
@@ -3545,6 +3643,7 @@
     var hadItems = itemsOf(selDate).length > 0;
     var hadAnns = annivItemsOf(selDate).length > 0;
     if (!hadRec && !hadItems && !hadAnns) return;
+    pushUndo();
     if (hadRec) { delete shifts[selDate]; saveShifts(); }
     if (hadItems) { delete items[selDate]; saveItems(); }
     if (hadAnns) { delete annivList[mmdd]; saveAnnivList(); }
@@ -3569,6 +3668,7 @@
     var idx = -1;
     for (var i = 0; i < list.length; i++) { if (list[i].id === id) { idx = i; break; } }
     if (idx < 0) return;
+    pushUndo();
     list.splice(idx, 1);
     if (!list.length) delete map[listKey];
     if (kind === 'anniv') saveAnnivList(); else saveItems();
@@ -3602,6 +3702,7 @@
     monthResetBtn.setAttribute('aria-pressed', 'false');
     monthResetBtn.textContent = '이 달 수정·일정 초기화';
     monthResetCancelBtn.hidden = true;
+    if (monthUndoBtn) monthUndoBtn.hidden = false;
   }
   monthResetBtn.addEventListener('click', function () {
     var y = calView.getFullYear(), m = calView.getMonth();
@@ -3611,6 +3712,7 @@
         return;
       }
       resetArmed = true;
+      if (monthUndoBtn) monthUndoBtn.hidden = true;
       monthResetBtn.setAttribute('aria-pressed', 'true');
       monthResetBtn.textContent = (m + 1) + '월 수정·일정·기념일 지울까요?';
       monthResetCancelBtn.hidden = false;
@@ -3621,6 +3723,7 @@
     var prefix = monthPrefix(y, m);
     var ap = monthAnnivPrefix(m);
     var itChanged = false, anChanged = false;
+    pushUndo();   // 초기화 직전 상태를 통째로 백업 — '되돌리기' 1번으로 전부 복원
     Object.keys(shifts).forEach(function (k) { if (k.indexOf(prefix) === 0) delete shifts[k]; });
     Object.keys(items).forEach(function (k) { if (k.indexOf(prefix) === 0) { delete items[k]; itChanged = true; } });
     Object.keys(annivList).forEach(function (k) { if (k.indexOf(ap) === 0) { delete annivList[k]; anChanged = true; } });
