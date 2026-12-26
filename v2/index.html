@@ -1149,7 +1149,7 @@
     cursor: pointer;
     touch-action: manipulation;
   }
-  .plan-chip.is-offline { border-style: dashed; background: var(--card-sub); color: var(--muted); font-weight: 700; }
+  .plan-chip.is-offline { border: 1px solid var(--border); background: var(--card-sub); color: var(--muted); font-weight: 700; }
   .plan-chip.active { background: var(--brand); border-color: var(--brand); border-style: solid; color: var(--on-brand); }
   .plan-chip[data-plan-line="off"].active { background: var(--text); border-color: var(--text); color: var(--bg); }
   .plan-chip:active { transform: scale(0.97); }
@@ -1178,24 +1178,6 @@
   }
   .cal-plan-b.is-day { background: var(--plan-day-bg); color: var(--plan-day-on); }
   .cal-plan-b.is-both { background: var(--plan-both-bg); color: var(--plan-both-on); }
-  .sum-plan {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    margin-top: 6px;
-    padding: 5px 10px;
-    border-radius: 10px;
-    border: 1px dashed var(--plan-day);
-    background: var(--plan-hi);
-    color: var(--plan-day-fg);
-    font-size: 11px;
-    font-weight: 700;
-    line-height: 1.3;
-  }
-  .sum-plan[hidden] { display: none; }
-  .sum-plan-v { flex: 0 0 auto; white-space: nowrap; }
-  .sum-plan-v b { font-weight: 800; font-variant-numeric: tabular-nums; }
 
   /* ── 12월 전체 특근표 (전 7라인 매트릭스 · 행 클릭 선택) ── */
   .mini-plan { margin-top: 12px; padding: 12px 10px 10px; border: 1px solid var(--border); border-radius: 14px; background: var(--card); }
@@ -1433,7 +1415,6 @@
         </div>
       </div>
       <div class="sum-grid" id="sumGrid"></div>
-      <div class="sum-plan" id="sumPlan" hidden title="특근계획 기준 예정 일수 (달력의 실제 특근 수와 별도)"></div>
     </div>
 
     <!-- 12월 특근계획 (접이식 · 보기 전용 · 현장 공지 기준 고정 데이터) -->
@@ -3213,19 +3194,6 @@
         + '<b class="sum-v">' + n + '<span class="sr-only">일</span></b>'
         + '</div>';
     }).join('');
-    /* 특근계획 예정 특근 보조 칩 — 실제 달력의 특근 수와 합산하지 않고 따로 보여 준다 */
-    var sumPlan = document.getElementById('sumPlan');
-    if (sumPlan) {
-      var pInfo = ((y + '-' + pad2(m + 1)) === PLAN_YM) ? planLineInfo(planLine) : { total: 0 };
-      if (pInfo.total > 0) {
-        sumPlan.hidden = false;
-        sumPlan.innerHTML = '<span class="sum-plan-l">특근계획 · ' + esc(planLine) + '</span>'
-          + '<span class="sum-plan-v">예정 특근 <b>' + pInfo.total + '</b></span>';
-      } else {
-        sumPlan.hidden = true;
-        sumPlan.innerHTML = '';
-      }
-    }
     calcAllowance();
   }
 
