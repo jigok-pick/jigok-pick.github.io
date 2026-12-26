@@ -1560,7 +1560,7 @@
       + '</div>'
       + '<div class="w-hours-label">시간대별 예보 <span>지금부터 24시간</span></div>'
       + '<div class="w-hours" tabindex="0" role="list" aria-label="시간대별 날씨 예보">' + hours.join('') + '</div>'
-      + '<div class="w-foot">' + (weatherSource === 'forecast' ? 'Open-Meteo' : 'ECMWF (Open-Meteo)') + ' · ' + (nowLbl ? esc(nowLbl) + ' 기준' : '방금 갱신') + '</div>';
+      + '<div class="w-foot">ECMWF · ' + (nowLbl ? esc(nowLbl) + ' 기준' : '방금 갱신') + '</div>';
   }
 
   function weatherUsable(data) {
