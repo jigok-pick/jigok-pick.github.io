@@ -1443,7 +1443,7 @@
         </section>
         <!-- 미등록 달 안내 (예: 2027-01) -->
         <div class="mini-plan plan-empty" id="planEmpty" hidden>
-          <p class="plan-empty-txt" id="planEmptyTxt">아직 1월 특근계획이 없어요.</p>
+          <p class="plan-empty-txt" id="planEmptyTxt">1월 특근계획 업데이트 전이에요.</p>
           <p class="mini-plan-foot">※ 현장 공지 기준 · 확인용 일정</p>
         </div>
       </div>
@@ -2458,13 +2458,13 @@
     planFoldEl.classList.toggle('is-unreg', !plan);
     if (!plan) {
       /* 미등록 달 — 칩·표 숨기고 빈 안내만 */
-      planStatusEl.textContent = '미등록';
+      planStatusEl.textContent = '업데이트 전';
       planStatusEl.className = 'plan-status is-unreg';
       planChipsEl.hidden = true;
       planMatrixEl.hidden = true;
       planEmptyEl.hidden = false;
       planActionsEl.hidden = true;
-      planEmptyTxt.textContent = '아직 ' + monthNum + '월 특근계획이 없어요.';
+      planEmptyTxt.textContent = monthNum + '월 특근계획 업데이트 전이에요.';
       planChipsEl.innerHTML = '';
       planColsEl.innerHTML = '';
       planTableHead.innerHTML = '';
