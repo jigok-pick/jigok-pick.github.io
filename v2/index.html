@@ -1101,6 +1101,86 @@
   .dl-foot { flex: 0 0 auto; border-top: 1px solid var(--border); background: var(--card); padding: 8px 14px calc(10px + env(safe-area-inset-bottom, 0px)); }
   .dl-disclosure { font-size: 10.5px; color: var(--muted); line-height: 1.45; }
 
+  /* ── 특근계획 버튼 (특근수당 계산 바로 위) ── */
+  .plan-entry { margin-top: 12px; }
+  .plan-entry + .allow { margin-top: 10px; }
+  .plan-entry-l { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+  .plan-entry-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 10.5px;
+    font-weight: 800;
+    line-height: 1.4;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+  .plan-entry .allow-caret { font-size: 16px; }
+
+  /* ── 특근계획 전용 모달 ── */
+  .plan-panel { max-height: 88vh; max-height: 88dvh; }
+  .plan-head { align-items: center; padding: 14px 14px 10px; }
+  .plan-close { font-size: 19px; }
+  .plan-chips { flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 10px; }
+  .plan-chip {
+    flex: 0 0 auto;
+    touch-action: manipulation;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .plan-chip.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .plan-scroll { flex: 0 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 0 14px calc(16px + env(safe-area-inset-bottom, 0px)); }
+  .plan-list { display: flex; flex-direction: column; gap: 8px; }
+  .plan-day {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px 10px;
+    padding: 11px 12px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    box-shadow: var(--shadow);
+  }
+  .plan-day.is-today { border-color: var(--brand); }
+  .plan-day-l { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding-top: 1px; }
+  .plan-date { font-size: 14px; font-weight: 800; letter-spacing: -0.2px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .plan-date small { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .plan-tags { display: inline-flex; flex-wrap: wrap; gap: 3px; }
+  .plan-tag { display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 6px; font-size: 9.5px; font-weight: 800; line-height: 1.55; white-space: nowrap; }
+  .plan-tag-today { background: var(--brand-soft); color: var(--brand-text); }
+  .plan-tag-recent { background: var(--card-sub); color: var(--muted); }
+  .plan-tag-holiday { background: var(--sh-extra-bg); color: var(--sh-extra-fg); }
+  .plan-runs { flex: 1 1 0; min-width: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px; }
+  .plan-run {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 5px 4px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 800;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .plan-run.is-day { background: var(--sh-day-bg); color: var(--sh-day-fg); }
+  .plan-run.is-both { background: var(--sh-night-bg); color: var(--sh-night-fg); }
+  .plan-run-sh { display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 800; line-height: 1.3; background: rgba(255, 255, 255, 0.68); }
+  html[data-theme="dark"] .plan-run-sh { background: rgba(13, 17, 23, 0.5); }
+  .plan-foot { margin-top: 12px; text-align: center; color: var(--muted); font-size: 10.5px; line-height: 1.7; }
+  .plan-empty { text-align: center; color: var(--muted); font-size: 12.5px; padding: 22px 8px; }
+
   /* ── 푸터 · 토스트 ── */
   .foot { text-align: center; color: var(--muted); font-size: 11.5px; padding: 6px 0 2px; line-height: 1.75; }
   .foot a { color: var(--brand-text); font-weight: 700; text-decoration: none; }
@@ -1283,6 +1363,12 @@
       </div>
       <div class="sum-grid" id="sumGrid"></div>
     </div>
+
+    <!-- 특근계획 버튼 (전용 모달 열림 · 읽기 전용, 현장 공지 기준) -->
+    <button type="button" class="allow-toggle plan-entry" id="planOpen" aria-haspopup="dialog" aria-controls="planModal">
+      <span class="plan-entry-l"><span>특근계획</span><span class="plan-entry-badge" id="planBadge">12월</span></span>
+      <span class="allow-caret" aria-hidden="true">›</span>
+    </button>
 
     <!-- 접이식 예상 수당 계산기 (기본 접힘 · localStorage 전용) -->
     <div class="allow" id="allowBox">
@@ -1467,6 +1553,22 @@
     </div>
     <div class="dl-foot">
       <p class="dl-disclosure" id="dlDisclosure"></p>
+    </div>
+  </div>
+</div>
+
+<!-- 특근계획 모달 -->
+<div class="sheet" id="planModal" hidden role="dialog" aria-modal="true" aria-labelledby="planTitle">
+  <div class="sheet-mask" id="planMask"></div>
+  <div class="sheet-panel plan-panel" role="document">
+    <div class="sheet-head plan-head">
+      <h2 class="sheet-title" id="planTitle">12월 특근계획</h2>
+      <button type="button" class="icon-btn plan-close" id="planClose" aria-label="특근계획 닫기">×</button>
+    </div>
+    <div class="plan-chips" id="planChips" role="tablist" aria-label="라인 선택"></div>
+    <div class="plan-scroll">
+      <div class="plan-list" id="planList"></div>
+      <div class="plan-foot" id="planFoot"></div>
     </div>
   </div>
 </div>
@@ -2176,6 +2278,134 @@
     if (!isDeals) dealsPushed = false;
     showDeals(isDeals);
   });
+
+  /* ───────── 4-B. 특근계획 모달 (현장 공지 기준 · 고정 데이터) ───────── */
+  /* 다음 달 사진으로 바뀌면 SPECIAL_PLAN만 고치면 돼요.
+     - lines: 특근 있는 라인(필터 순서) / offLines: 특근 없는 라인(하단 안내)
+     - days[].runs 값: 'day' = 주간, 'both' = 주간+야간 */
+  var SPECIAL_PLAN = {
+    monthLabel: '12월',
+    lines: ['후륜5속', '전륜6속', 'TMED Ⅱ', 'IVT'],
+    offLines: ['후륜8속', '경소형', '전륜6/8속'],
+    days: [
+      { date: '2026-12-05', runs: { '전륜6속': 'day', 'TMED Ⅱ': 'day' } },
+      { date: '2026-12-12', runs: { '후륜5속': 'day', 'TMED Ⅱ': 'day', 'IVT': 'day' } },
+      { date: '2026-12-19', runs: { '후륜5속': 'day', '전륜6속': 'both', 'TMED Ⅱ': 'both', 'IVT': 'both' } },
+      { date: '2026-12-25', holiday: '성탄절', runs: { '전륜6속': 'both', 'TMED Ⅱ': 'both' } },
+      { date: '2026-12-26', runs: { '전륜6속': 'both', 'TMED Ⅱ': 'both' } }
+    ],
+    note: '※ 실제 일정은 현장 공지 기준'
+  };
+
+  var PLAN_WEEK = ['일', '월', '화', '수', '목', '금', '토'];
+  var planModal = document.getElementById('planModal');
+  var planOpen = document.getElementById('planOpen');
+  var planClose = document.getElementById('planClose');
+  var planMask = document.getElementById('planMask');
+  var planChips = document.getElementById('planChips');
+  var planList = document.getElementById('planList');
+  var planFoot = document.getElementById('planFoot');
+  var planTitle = document.getElementById('planTitle');
+  var planBadge = document.getElementById('planBadge');
+  var planLine = 'all';
+  var planCloseTimer = null;
+  var planLastFocus = null;
+
+  function planDateParts(iso) {
+    var p = String(iso).split('-');
+    var y = Number(p[0]), m = Number(p[1]), d = Number(p[2]);
+    var dt = new Date(y, m - 1, d);
+    return { md: m + '/' + d, wd: PLAN_WEEK[dt.getDay()] || '' };
+  }
+  function planTodayYmd() {
+    var n = new Date();
+    function z(v) { return (v < 10 ? '0' : '') + v; }
+    return n.getFullYear() + '-' + z(n.getMonth() + 1) + '-' + z(n.getDate());
+  }
+  function planShiftShort(kind) { return kind === 'both' ? '주+야' : '주간'; }
+  function planShiftFull(kind) { return kind === 'both' ? '주간+야간' : '주간'; }
+
+  function renderPlan() {
+    planTitle.textContent = SPECIAL_PLAN.monthLabel + ' 특근계획';
+    if (planBadge) planBadge.textContent = SPECIAL_PLAN.monthLabel;
+    var chipItems = ['all'].concat(SPECIAL_PLAN.lines);
+    planChips.innerHTML = chipItems.map(function (line) {
+      var on = line === planLine;
+      return '<button type="button" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" class="plan-chip' + (on ? ' active' : '') + '" data-line="' + esc(line) + '">' + esc(line === 'all' ? '전체' : line) + '</button>';
+    }).join('');
+
+    var today = planTodayYmd();
+    var days = SPECIAL_PLAN.days;
+    var hasToday = false;
+    var latestPast = null;
+    for (var i = 0; i < days.length; i++) {
+      if (days[i].date === today) hasToday = true;
+      if (days[i].date <= today && (!latestPast || days[i].date > latestPast)) latestPast = days[i].date;
+    }
+    var rows = [];
+    for (var j = 0; j < days.length; j++) {
+      var day = days[j];
+      var lines = planLine === 'all' ? Object.keys(day.runs) : (day.runs[planLine] ? [planLine] : []);
+      if (!lines.length) continue;
+      var dp = planDateParts(day.date);
+      var tags = '';
+      if (day.date === today) tags += '<span class="plan-tag plan-tag-today">오늘</span>';
+      else if (!hasToday && day.date === latestPast) tags += '<span class="plan-tag plan-tag-recent">최근</span>';
+      if (day.holiday) tags += '<span class="plan-tag plan-tag-holiday">' + esc(day.holiday) + '</span>';
+      rows.push('<div class="plan-day' + (day.date === today ? ' is-today' : '') + '" data-date="' + esc(day.date) + '">'
+        + '<div class="plan-day-l">'
+        + '<span class="plan-date">' + esc(dp.md) + ' <small>(' + esc(dp.wd) + ')</small></span>'
+        + (tags ? '<span class="plan-tags">' + tags + '</span>' : '')
+        + '</div>'
+        + '<div class="plan-runs">' + lines.map(function (line) {
+            var kind = day.runs[line];
+            return '<span class="plan-run ' + (kind === 'both' ? 'is-both' : 'is-day') + '" aria-label="' + esc(line + ' ' + planShiftFull(kind)) + '"><span class="plan-run-line">' + esc(line) + '</span><span class="plan-run-sh">' + esc(planShiftShort(kind)) + '</span></span>';
+          }).join('') + '</div>'
+        + '</div>');
+    }
+    planList.innerHTML = rows.length
+      ? rows.join('')
+      : '<div class="plan-empty">이 라인은 이번 달 특근이 없어요.</div>';
+    planFoot.innerHTML = '<p>' + esc(SPECIAL_PLAN.offLines.join(' · ')) + ': 특근 없음</p><p>' + esc(SPECIAL_PLAN.note) + '</p>';
+  }
+
+  function showPlan(open) {
+    clearTimeout(planCloseTimer);
+    if (open) {
+      if (!planModal.hidden && planModal.classList.contains('open')) return;
+      planLastFocus = document.activeElement;
+      renderPlan();
+      planModal.hidden = false;
+      document.documentElement.classList.add('sheet-open');
+      requestAnimationFrame(function () { planModal.classList.add('open'); });
+      try { planClose.focus({ preventScroll: true }); } catch (e) {}
+    } else {
+      if (planModal.hidden) return;
+      planModal.classList.remove('open');
+      if (!sheet.classList.contains('open')) document.documentElement.classList.remove('sheet-open');
+      planCloseTimer = setTimeout(function () { planModal.hidden = true; }, 240);
+      if (planLastFocus && typeof planLastFocus.focus === 'function') {
+        try { planLastFocus.focus({ preventScroll: true }); } catch (e) {}
+      }
+      planLastFocus = null;
+    }
+  }
+
+  planChips.addEventListener('click', function (e) {
+    var b = e.target.closest('.plan-chip');
+    if (!b) return;
+    var line = b.getAttribute('data-line') || 'all';
+    if (line === planLine) return;
+    planLine = line;
+    renderPlan();
+  });
+  planOpen.addEventListener('click', function () { showPlan(true); });
+  planClose.addEventListener('click', function () { showPlan(false); });
+  planMask.addEventListener('click', function () { showPlan(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !planModal.hidden) showPlan(false);
+  });
+  renderPlan();
 
   /* ───────── 5. 교대근무 캘린더 (localStorage 전용) ───────── */
   var SHIFT_KEY = 'jigok_v2_shifts_v1';   // 날짜별 직접 수정(오버라이드) — (구버전) 한 줄 메모 'm'은 ITEMS_KEY로 이전
