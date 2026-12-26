@@ -831,6 +831,7 @@
   .al-total small { display: block; margin-top: 1px; font-size: 10px; font-weight: 700; line-height: 1.25; opacity: 0.82; }
   /* 심야가산 내역 — 평일/특근 × 야간/심야 일수 × 1일 시간 */
   .al-night-break { margin-top: 5px; display: grid; gap: 2px; padding: 6px 8px; border-radius: 8px; background: var(--card-sub); }
+  .al-night-break[hidden], .al-nb-row[hidden] { display: none; }
   .al-nb-row { display: flex; align-items: baseline; gap: 6px; font-size: 10.5px; font-weight: 700; line-height: 1.35; font-variant-numeric: tabular-nums; }
   .al-nb-row.is-off { opacity: 0.42; }
   .al-nb-l { flex: 0 0 auto; min-width: 44px; color: var(--text); }
@@ -1321,15 +1322,9 @@
           <div class="al-row" id="alNightRow">
             <div class="al-row-h"><span class="al-name">심야가산수당</span><b class="al-val" id="alAmtNight">0원</b></div>
             <p class="al-f" id="alFNight" hidden></p>
-            <div class="al-night-break" id="alNightBreak" aria-label="심야가산 내역">
-              <div class="al-nb-row" id="alNbWdNight"><span class="al-nb-l">평일 야간</span><span class="al-nb-f" id="alNbWdNightF" hidden></span><b class="al-nb-h" id="alNbWdNightH"></b></div>
-              <div class="al-nb-row" id="alNbWdDeep"><span class="al-nb-l">평일 심야</span><span class="al-nb-f" id="alNbWdDeepF" hidden></span><b class="al-nb-h" id="alNbWdDeepH"></b></div>
-              <div class="al-nb-row" id="alNbExNight"><span class="al-nb-l">특근 야간</span><span class="al-nb-f" id="alNbExNightF" hidden></span><b class="al-nb-h" id="alNbExNightH"></b></div>
-              <div class="al-nb-row" id="alNbExDeep"><span class="al-nb-l">특근 심야</span><span class="al-nb-f" id="alNbExDeepF" hidden></span><b class="al-nb-h" id="alNbExDeepH"></b></div>
-            </div>
-            <div class="al-nb-opts" role="group" aria-label="심야가산 포함 항목">
-              <label class="al-nb-opt"><input type="checkbox" id="alIncWd" checked><span>평일 야간·심야 포함</span></label>
-              <label class="al-nb-opt"><input type="checkbox" id="alIncEx" checked><span>특근 야간·심야 포함</span></label>
+            <div class="al-night-break" id="alNightBreak" aria-label="심야가산 내역" hidden>
+              <div class="al-nb-row" id="alNbExNight"><span class="al-nb-l">특근 야간</span><b class="al-nb-h" id="alNbExNightH"></b></div>
+              <div class="al-nb-row" id="alNbExDeep"><span class="al-nb-l">특근 심야</span><b class="al-nb-h" id="alNbExDeepH"></b></div>
             </div>
           </div>
           <div class="al-total"><span>예상 수당 합계<small>(특근 · 특근연장 · 심야)</small></span><b id="alTotal">0원</b></div>
@@ -2546,13 +2541,12 @@
     if (rate > 0) {
       var wonOt = rate * info.base * 1.5;
       var wonExt = rate * info.ext * 2.0;
-      var nightOn = info.nightH > 0 && (alIncEx ? alIncEx.checked : true);
+      var nightOn = info.nightH > 0;
       var wonNight = nightOn ? rate * info.nightH * 0.5 : 0;
       dpExSum.textContent = extraKindLabel(info.kind) + ' 예상 ' + fmtWon(wonOt + wonExt + wonNight);
       dpExSum.classList.remove('is-empty');
       var detail = '특근 ' + fmtWon(wonOt) + ' + 특근연장 ' + fmtWon(wonExt);
-      if (wonNight > 0) detail += ' + 심야가산 ' + fmtWon(wonNight) + ' (' + fmtHours(info.nightH) + 'h × 0.5)';
-      else if (info.kind !== 'day') detail += ' · 심야가산 제외';
+      if (wonNight > 0) detail += ' + 심야가산 ' + fmtWon(wonNight);
       dpExDetail.textContent = detail;
       dpExDetail.hidden = false;
     } else {
@@ -3008,19 +3002,10 @@
   var alFExt = document.getElementById('alFExt');
   var alFNight = document.getElementById('alFNight');
   var alExtNote = document.getElementById('alExtNote');
-  var alIncWd = document.getElementById('alIncWd');
-  var alIncEx = document.getElementById('alIncEx');
-  var alNbWdNight = document.getElementById('alNbWdNight');
-  var alNbWdNightF = document.getElementById('alNbWdNightF');
-  var alNbWdNightH = document.getElementById('alNbWdNightH');
-  var alNbWdDeep = document.getElementById('alNbWdDeep');
-  var alNbWdDeepF = document.getElementById('alNbWdDeepF');
-  var alNbWdDeepH = document.getElementById('alNbWdDeepH');
+  var alNightBreak = document.getElementById('alNightBreak');
   var alNbExNight = document.getElementById('alNbExNight');
-  var alNbExNightF = document.getElementById('alNbExNightF');
   var alNbExNightH = document.getElementById('alNbExNightH');
   var alNbExDeep = document.getElementById('alNbExDeep');
-  var alNbExDeepF = document.getElementById('alNbExDeepF');
   var alNbExDeepH = document.getElementById('alNbExDeepH');
   var wageToggle = document.getElementById('wageToggle');
   var wagePanel = document.getElementById('wagePanel');
@@ -3175,8 +3160,6 @@
     alOtExt.value = allow.otExt;
     alNightH.value = fmtNightPer(allow.nightH);
     alDeepH.value = fmtNightPer(allow.deepH);
-    alIncWd.checked = allow.incWd;
-    alIncEx.checked = allow.incEx;
   }
 
   /* 이 달 '특근' 날짜의 일별 시간 합계 — 달력 일별 입력이 있으면 이 값이 단일 소스가 된다
@@ -3235,27 +3218,24 @@
     alAmtOt.textContent = fmtWon(amtOt);
     alAmtExt.textContent = fmtWon(amtExt);
 
-    /* 심야가산 0.5배 — 평일 야간(야) · 평일 심야(심) · 특근 야간(특야) · 특근 심야(특심) */
+    /* 심야가산 0.5배 — 달력에 찍힌 특근(야)·특근(심) 일수만 자동 계산 (평일 야간·심야는 제외) */
     var nightH = clampH(alNightH.value, 12);
     var deepH = clampH(alDeepH.value, 12);
-    var incWd = !!alIncWd.checked;
-    var incEx = !!alIncEx.checked;
     var nbItems = [
-      { row: alNbWdNight, f: alNbWdNightF, h: alNbWdNightH, days: counts.night || 0, per: nightH, inc: incWd },
-      { row: alNbWdDeep,  f: alNbWdDeepF,  h: alNbWdDeepH,  days: counts.deep || 0,  per: deepH,  inc: incWd },
-      { row: alNbExNight, f: alNbExNightF, h: alNbExNightH, days: ex.nightDays,    per: nightH, inc: incEx },
-      { row: alNbExDeep,  f: alNbExDeepF,  h: alNbExDeepH,  days: ex.deepDays,     per: deepH,  inc: incEx }
+      { row: alNbExNight, h: alNbExNightH, days: ex.nightDays, per: nightH },
+      { row: alNbExDeep,  h: alNbExDeepH,  days: ex.deepDays,  per: deepH }
     ];
     var totalNightH = 0;
+    var hasNb = false;
     for (var i = 0; i < nbItems.length; i++) {
       var it = nbItems[i];
       var hrs = it.days * it.per;
-      if (it.inc) totalNightH += hrs;
-      it.f.textContent = it.days + '일 × ' + fmtNightPer(it.per) + 'h';
-      it.h.textContent = !it.inc ? '제외' : fmtHours(hrs) + 'h';
-      it.row.classList.toggle('is-off', !it.inc);
-      it.row.classList.toggle('is-zero', it.days === 0);
+      totalNightH += hrs;
+      if (it.days > 0) hasNb = true;
+      it.h.textContent = fmtHours(hrs) + 'h';
+      it.row.hidden = it.days === 0;
     }
+    alNightBreak.hidden = !hasNb;
     var amtNight = Math.round(rate * totalNightH * 0.5);
     alAmtNight.textContent = fmtWon(amtNight);
     alTotal.textContent = fmtWon(amtOt + amtExt + amtNight);
@@ -3314,14 +3294,6 @@
   bindHourInput(alOtExt, 'otExt', 744);
   bindHourInput(alNightH, 'nightH', 12);
   bindHourInput(alDeepH, 'deepH', 12);
-  function onNightIncChange() {
-    allow.incWd = !!alIncWd.checked;
-    allow.incEx = !!alIncEx.checked;
-    saveAllow();
-    calcAllowance();
-  }
-  alIncWd.addEventListener('change', onNightIncChange);
-  alIncEx.addEventListener('change', onNightIncChange);
 
   /* 수당 항목(8개) 간편 합산 — 모든 칸은 비워 두고 사용자가 넣은 값만 localStorage에 저장,
      합계는 위 '통상수당 (월, 원)' 칸에 자동 반영되고 아래 성과금 100% 기준급까지 즉시 갱신된다.
