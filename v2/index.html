@@ -459,21 +459,33 @@
   }
   .dp-close:hover, .dp-close:focus-visible { color: var(--text); border-color: var(--brand); }
   .dp-shifts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; }
+  /* 6개 근무 버튼 — 평상시에도 근무별 파스텔 배경 + 진한 글자색 (달력 셀·요약 칩과 같은 색 토큰) */
   .sh-btn {
     padding: 8px 0;
     border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--text);
+    border: 1.5px solid transparent;
+    background: var(--sh-bg, var(--card));
+    color: var(--sh-fg, var(--text));
     font-size: 12.5px;
-    font-weight: 800;
+    font-weight: 700;
     line-height: 1.2;
     white-space: nowrap;
     cursor: pointer;
     touch-action: manipulation;
+    transition: box-shadow 0.15s ease, transform 0.1s ease;
   }
-  .sh-btn.active { background: var(--sh-bg); color: var(--sh-fg); border-color: currentColor; }
-  .sh-btn.sh-clear { color: var(--danger); }
+  /* 심야 버튼은 요약 칩의 짙은 남색 대신 달력 칸의 파스텔 연보라를 쓴다 */
+  .sh-btn.sh-deep { --sh-bg: var(--cal-deep-bg); --sh-fg: var(--cal-deep-fg); }
+  .sh-btn.active {
+    background: var(--sh-bg);
+    color: var(--sh-fg);
+    border-color: var(--sh-fg);
+    font-weight: 800;
+    box-shadow: 0 0 0 1px var(--sh-fg), 0 2px 6px rgba(15, 23, 42, 0.14);
+  }
+  html[data-theme="dark"] .sh-btn.active { box-shadow: 0 0 0 1px var(--sh-fg), 0 2px 8px rgba(0, 0, 0, 0.45); }
+  .sh-btn:active { transform: scale(0.97); }
+  .sh-btn.sh-clear { background: var(--card); color: var(--danger); border-color: var(--border); }
   .dp-memo { display: flex; gap: 6px; margin-top: 8px; }
   .dp-memo input {
     flex: 1 1 auto;
@@ -665,16 +677,21 @@
 
   /* ── 내 근무조 선택 ── */
   .team-pick { margin-bottom: 10px; }
-  .team-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
-  .team-title { font-size: 12.5px; font-weight: 800; letter-spacing: -0.1px; }
-  .team-chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  /* 내 근무조 선택 — 라벨과 [A조 | B조 | C조] 슬림 segmented 칩을 한 줄에 */
+  .team-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .team-title { flex: 0 0 auto; font-size: 12.5px; font-weight: 800; letter-spacing: -0.1px; }
+  .team-chips { flex: 1 1 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; max-width: 168px; margin-left: auto; }
   .team-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 9px 4px;
+    padding: 7px 0;
     background: var(--card);
     color: var(--text);
-    font-size: 12.5px;
+    font-size: 13px;
     font-weight: 800;
     line-height: 1.2;
     white-space: nowrap;
@@ -685,25 +702,6 @@
   }
   .team-chip[aria-checked="true"] { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
   .team-chip:active { transform: scale(0.98); }
-  .team-night { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 11.5px; color: var(--muted); }
-  .team-night[hidden] { display: none; }
-  .team-night-label { font-weight: 700; white-space: nowrap; }
-  .team-night-opts { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--card); }
-  .team-night-btn {
-    border: 0;
-    padding: 4px 10px;
-    background: transparent;
-    color: var(--muted);
-    font-size: 11px;
-    font-weight: 700;
-    line-height: 1.3;
-    white-space: nowrap;
-    cursor: pointer;
-    touch-action: manipulation;
-  }
-  .team-night-btn + .team-night-btn { border-left: 1px solid var(--border); }
-  .team-night-btn[aria-pressed="true"] { background: var(--brand-soft); color: var(--brand-text); font-weight: 800; }
-  .team-night-btn:active { transform: scale(0.98); }
   .team-hint { margin-top: 6px; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
   .team-hint b { color: var(--brand-text); font-weight: 800; }
   .team-head-actions { display: flex; align-items: center; gap: 6px; }
@@ -921,6 +919,22 @@
   .al-note[hidden] { display: none; }
   .al-inwrap:has(input[readonly]) { background: var(--card-sub); border-style: dashed; }
   .al-inwrap:has(input[readonly]) input { color: var(--muted); }
+  /* 이 달 합계(위 2열) — 결과·합계 강조: 브랜드 소프트 배경 + 진한 숫자 (읽기전용 dashed 대신) */
+  .al-grid .al-lbl { color: var(--text); font-weight: 700; }
+  .al-grid .al-inwrap,
+  .al-grid .al-inwrap:has(input[readonly]) { background: var(--brand-soft); border: 1px solid transparent; }
+  .al-grid .al-inwrap:focus-within { border-color: var(--brand); }
+  .al-grid .al-inwrap input,
+  .al-grid .al-inwrap:has(input[readonly]) input { color: var(--brand-text); font-weight: 800; }
+  .al-grid .al-unit { color: var(--brand-text); opacity: 0.78; font-weight: 600; }
+  /* 1일 기본 기준(아래 3열) — 보조 설정 톤으로 낮춤: 은은한 배경 + muted 숫자, 포커스 시에만 또렷하게 */
+  .al-per-grid .al-lbl { color: var(--muted); font-weight: 500; font-size: 11px; }
+  .al-per-grid .al-inwrap { background: #f8fafc; border: 1px solid var(--border); }
+  html[data-theme="dark"] .al-per-grid .al-inwrap { background: rgba(255, 255, 255, 0.03); }
+  .al-per-grid .al-inwrap:focus-within { border-color: var(--brand); }
+  .al-per-grid .al-inwrap input { color: var(--muted); font-weight: 500; }
+  .al-per-grid .al-inwrap input:focus { color: var(--text); }
+  .al-per-grid .al-unit { color: var(--muted); font-weight: 400; }
   /* ── 성과금 계산기 (접이식 · localStorage 전용) ── */
   .bonus { margin-top: 8px; }
   .bonus .allow-panel { margin-top: 8px; }
@@ -1193,17 +1207,10 @@
       <div class="team-panel" id="teamPanel">
         <div class="team-head">
           <span class="team-title" id="teamTitle">내 근무조 선택</span>
+          <div class="team-chips" id="teamChips" role="radiogroup" aria-labelledby="teamTitle"></div>
           <div class="team-head-actions">
             <button type="button" class="team-toggle team-collapse" id="teamCollapse" aria-expanded="true" aria-controls="teamPanel" hidden>접기</button>
           </div>
-        </div>
-        <div class="team-chips" id="teamChips" role="radiogroup" aria-labelledby="teamTitle"></div>
-        <div class="team-night" id="teamNightRow" role="group" aria-label="밤 근무 표기">
-          <span class="team-night-label">밤 근무</span>
-          <span class="team-night-opts">
-            <button type="button" class="team-night-btn" data-night="night" aria-pressed="true">야간</button>
-            <button type="button" class="team-night-btn" data-night="midnight" aria-pressed="false">심야</button>
-          </span>
         </div>
         <p class="team-hint" id="teamHint"></p>
         <p class="cal-note">※ 이 캘린더는 내 폰에만 저장되며 다른 사람에게 보이지 않아요</p>
@@ -1227,7 +1234,7 @@
           <button type="button" class="sh-btn sh-night" data-shift="night">야간</button>
           <button type="button" class="sh-btn sh-deep" data-shift="deep">심야</button>
           <button type="button" class="sh-btn sh-rest" data-shift="rest">휴무</button>
-          <button type="button" class="sh-btn sh-leave" data-shift="leave">연차</button>
+          <button type="button" class="sh-btn sh-leave" data-shift="leave">월차</button>
           <button type="button" class="sh-btn sh-extra" data-shift="extra">특근</button>
         </div>
         <div class="dp-extra" id="dpExtra" hidden>
@@ -2166,23 +2173,23 @@
   var ANNIV_LIST_KEY = 'jigok_v2_anniv_list_v1'; // 매년 반복 기념일 ('MM-DD' → [{ id, text }] · 하루 여러 개)
   var LEGACY_MEMO_KEY = 'jigok_v2_memo_v1'; // (구버전) 날짜별 메모 키 — 있으면 ITEMS_KEY로 이전
   var TEAM_KEY = 'jigok_v2_team_v1';      // 선택한 근무조 ('a' | 'b' | 'c')
-  var NIGHT_KEY = 'jigok_v2_team_night_v1'; // A·B조 밤 근무 표기 ('night' | 'midnight')
+  var NIGHT_KEY = 'jigok_v2_team_night_v1'; // (구버전) A·B조 밤 근무 표기 — UI가 사라져 읽지 않고 지우기만 한다
   var FLIP_KEY = 'jigok_v2_team_flip_v1'; // (구버전) A↔B 뒤집기 — 새 구조로 옮길 때 한 번만 반영
   var TEAM_PANEL_KEY = 'jigok_v2_team_panel_open_v1'; // 근무조 선택 영역 펼침('1')/접힘('0')
-  /* 비번(off)은 제거 — 6개(3×2 대칭): 주간·야간·심야 / 휴무·연차·특근.
+  /* 비번(off)은 제거 — 6개(3×2 대칭): 주간·야간·심야 / 휴무·월차·특근.
      예전 저장값에 s:'off'가 남아 있으면 loadShifts에서 휴무(rest)로 안전 이전한다. */
   var SHIFTS = [
     { key: 'day', label: '주간' },
     { key: 'night', label: '야간' },
     { key: 'deep', label: '심야' },
     { key: 'rest', label: '휴무' },
-    { key: 'leave', label: '연차' },
+    { key: 'leave', label: '월차' },
     { key: 'extra', label: '특근' }
   ];
   var SHIFT_LABEL = {};
   SHIFTS.forEach(function (s) { SHIFT_LABEL[s.key] = s.label; });
   /* 시안 B — 달력 칸에 넣는 1글자 약칭 (선택 날짜 버튼·요약·aria에는 두 글자 이름 유지) */
-  var SHIFT_SHORT = { day: '주', night: '야', deep: '심', off: '휴', rest: '휴', leave: '연', extra: '특' };
+  var SHIFT_SHORT = { day: '주', night: '야', deep: '심', off: '휴', rest: '휴', leave: '월', extra: '특' };
   /* 특근(주)·특근(야) 자동 기본값 — 기본 8h · 특근연장 0.08h(5분) */
   var EX_BASE_DEFAULT = 8;     // 특근 기본 1일 (h)
   var EX_OT_DEFAULT = 0.08;    // 특근연장 기본 1일 (h, 5분)
@@ -2323,7 +2330,6 @@
   var sumGrid = document.getElementById('sumGrid');
   var teamChips = document.getElementById('teamChips');
   var teamHint = document.getElementById('teamHint');
-  var teamNightRow = document.getElementById('teamNightRow');
   var teamPick = document.getElementById('teamPick');
   var teamToggleBtn = document.getElementById('teamToggle');
   var teamCollapseBtn = document.getElementById('teamCollapse');
@@ -2361,21 +2367,18 @@
     return (((weeks % 2) + 2) % 2) === 1;
   }
 
-  /* 선택한 근무조·밤 근무 표기 · 근무조 영역 펼침/접힘 */
+  /* 선택한 근무조 · 근무조 영역 펼침/접힘 (기본 패턴은 항상 주간↔야간 — 날짜별 심야는 직접 심야 버튼으로) */
   var teamId = TEAMS[0].id;   // 'a' | 'b' | 'c'
-  var teamNight = 'night';    // 'night' = 야간, 'midnight' = 심야 (기본 야간)
   var teamSelected = false;   // 이 기기에서 근무조를 실제로 고른 적 있는지
   var teamPanelOpen = true;   // 처음 접속(미선택)은 항상 펼침
   /* 구버전 jigok_v2_team_v1 값(ya-a, ya_b, deep-a, sm_a, fixed 등)도 새 3조 구조로 안전하게 매핑 */
   function mapTeamValue(raw) {
     if (!raw) return null;
     var s = String(raw).trim().toLowerCase().replace(/_/g, '-');
-    if (s === 'a' || s === 'b' || s === 'c') return { team: s, mode: '' };
-    if (s === 'fixed' || s === 'c-fixed' || s === 'c-day') return { team: 'c', mode: '' };
-    if (s === 'ya-a' || s === 'night-a') return { team: 'a', mode: 'night' };
-    if (s === 'ya-b' || s === 'night-b') return { team: 'b', mode: 'night' };
-    if (s === 'deep-a' || s === 'sm-a' || s === 'midnight-a') return { team: 'a', mode: 'midnight' };
-    if (s === 'deep-b' || s === 'sm-b' || s === 'midnight-b') return { team: 'b', mode: 'midnight' };
+    if (s === 'a' || s === 'b' || s === 'c') return s;
+    if (s === 'fixed' || s === 'c-fixed' || s === 'c-day') return 'c';
+    if (s === 'ya-a' || s === 'night-a' || s === 'deep-a' || s === 'sm-a' || s === 'midnight-a') return 'a';
+    if (s === 'ya-b' || s === 'night-b' || s === 'deep-b' || s === 'sm-b' || s === 'midnight-b') return 'b';
     return null;
   }
   (function loadTeam() {
@@ -2383,15 +2386,14 @@
       var raw = localStorage.getItem(TEAM_KEY);
       var mapped = mapTeamValue(raw);
       if (mapped) {
-        teamId = mapped.team;
+        teamId = mapped;
         teamSelected = true;
-        if (mapped.mode) { teamNight = mapped.mode; localStorage.setItem(NIGHT_KEY, teamNight); }
         if (raw !== teamId) localStorage.setItem(TEAM_KEY, teamId);
       } else if (raw) {
         localStorage.removeItem(TEAM_KEY);   // 알 수 없는 옛 값은 지우고 미선택 상태로 둔다
       }
-      var savedNight = localStorage.getItem(NIGHT_KEY);
-      if (savedNight === 'night' || savedNight === 'midnight') teamNight = savedNight;
+      /* 밤 근무 [야간|심야] 선택이 사라져 — 예전에 'deep'·'midnight'로 저장돼 있어도 항상 야간으로 동작하고 옛 키는 지운다 */
+      if (localStorage.getItem(NIGHT_KEY) != null) localStorage.removeItem(NIGHT_KEY);
       /* 구버전 'A↔B 뒤집기'가 켜져 있던 기기는 한 번만 A↔B를 맞바꿔 보던 패턴을 그대로 유지 */
       if (localStorage.getItem(FLIP_KEY) === '1') {
         if (teamSelected && teamId === 'a') { teamId = 'b'; localStorage.setItem(TEAM_KEY, teamId); }
@@ -2416,17 +2418,13 @@
     }
   }
 
-  /* A·B조의 밤 근무 표기 — '야간'(night) 또는 '심야'(deep) */
-  function nightShiftKey() { return teamNight === 'midnight' ? 'deep' : 'night'; }
-
-  /* 그 주의 평일 기준 근무 — 주말이어도 주차 기준으로 계산 */
+  /* 그 주의 평일 기준 근무 — 주말이어도 주차 기준으로 계산 (A·B조 밤은 항상 야간, 심야는 날짜별 버튼으로) */
   function weekBaseShift(dt, team) {
     team = team || TEAM_BY_ID[teamId];
     if (!team) return '';
     if (!team.alt) return team.weekday;
     var odd = weekParityOdd(dt);
-    var base = odd ? team.odd : team.even;
-    return base === 'night' ? nightShiftKey() : base;
+    return odd ? team.odd : team.even;
   }
   /* 그 날의 기본 패턴 (토·일은 휴무) */
   function baseShiftFor(dt) {
@@ -2945,11 +2943,6 @@
       btns[i].setAttribute('aria-checked', btns[i].getAttribute('data-team') === teamId ? 'true' : 'false');
     }
     var t = TEAM_BY_ID[teamId];
-    var nightBtns = teamNightRow.querySelectorAll('.team-night-btn');
-    for (var j = 0; j < nightBtns.length; j++) {
-      nightBtns[j].setAttribute('aria-pressed', nightBtns[j].getAttribute('data-night') === teamNight ? 'true' : 'false');
-    }
-    teamNightRow.hidden = !(t && t.alt);   // C조는 주간 고정이라 밤 근무 선택을 숨긴다
     var wk = isoWeekNumber(todayDate);
     var nextWeekDt = new Date(todayDate.getFullYear(), todayDate.getMonth(), todayDate.getDate() + 7);
     teamHint.innerHTML = esc(teamRuleText(t))
@@ -2972,21 +2965,6 @@
     renderCalendar();
     applyTeamPanel(false, true);
     if (changed) toast(TEAM_BY_ID[teamId].label + ' 선택 · 달력에 바로 적용했어요');
-  });
-
-  teamNightRow.addEventListener('click', function (e) {
-    var b = e.target.closest('.team-night-btn');
-    if (!b) return;
-    var t = TEAM_BY_ID[teamId];
-    if (!t || !t.alt) return;
-    var mode = b.getAttribute('data-night');
-    if (mode !== 'night' && mode !== 'midnight') return;
-    if (mode === teamNight) return;
-    teamNight = mode;
-    try { localStorage.setItem(NIGHT_KEY, teamNight); } catch (e2) {}
-    syncTeamUi();
-    renderCalendar();
-    toast('밤 근무 표기: ' + (teamNight === 'midnight' ? '심야' : '야간') + ' · 달력에 바로 적용했어요');
   });
 
   teamToggleBtn.addEventListener('click', function () {
