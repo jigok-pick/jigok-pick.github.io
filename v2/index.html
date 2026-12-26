@@ -383,7 +383,7 @@
     cursor: pointer;
   }
   .cal-month { min-width: 94px; text-align: center; font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
-  .cal-note { font-size: 11.5px; color: var(--muted); background: var(--card-sub); border-radius: 8px; padding: 6px 8px; margin-bottom: 10px; }
+  .cal-note { font-size: 11.5px; color: var(--muted); background: var(--card-sub); border-radius: 8px; padding: 6px 8px; margin-bottom: 10px; word-break: keep-all; }
   .team-panel .cal-note { margin: 8px 0 0; }
   .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
   .cal-wd { text-align: center; font-size: 11px; font-weight: 700; color: var(--muted); padding-bottom: 3px; }
@@ -1010,7 +1010,7 @@
   .backup-btn:active { transform: scale(0.97); }
   .backup-sep { color: var(--muted); opacity: 0.55; font-size: 11px; }
   .backup-file { display: none; }
-  .backup-note { margin: 6px 0 0; text-align: center; font-size: 10.5px; color: var(--muted); line-height: 1.45; }
+  .backup-note { margin: 6px 0 0; text-align: center; font-size: 10.5px; color: var(--muted); line-height: 1.45; word-break: keep-all; }
 
   /* 교대 배지 색 토큰 (custom property로만 지정) */
   .sh-day   { --sh-bg: var(--sh-day-bg);   --sh-fg: var(--sh-day-fg); }
@@ -1369,7 +1369,7 @@
             <button type="button" class="team-toggle team-collapse" id="teamCollapse" aria-expanded="true" aria-controls="teamPanel" hidden>접기</button>
           </div>
         </div>
-        <p class="cal-note">※ 이 캘린더는 내 폰에만 저장되며 다른 사람에게 보이지 않아요. 브라우저·앱(인앱 포함)마다 따로 저장돼요.</p>
+        <p class="cal-note">※ 이 캘린더는 내 폰에만 저장되며 다른 사람에게 보이지 않아요.<br>브라우저·앱(인앱 포함)마다 따로 저장돼요.</p>
       </div>
     </div>
 
@@ -1629,7 +1629,7 @@
       <button type="button" class="backup-btn" id="backupLoad">불러오기</button>
       <input type="file" class="backup-file" id="backupFile" accept="application/json,.json" hidden aria-label="백업 파일 선택">
     </div>
-    <p class="backup-note">※ 브라우저·앱(카톡·인앱 등)마다 저장 공간이 달라요 · 옮길 땐 백업 저장 → 불러오기</p>
+    <p class="backup-note">※ 브라우저·앱(카톡·인앱 등)마다 저장 공간이 달라요.<br>옮길 땐 백업 저장 → 불러오기</p>
   </section>
 
   <footer class="foot">
