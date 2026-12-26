@@ -3873,6 +3873,11 @@ function renderDealCard(item) {
   </a>`;
 }
 
+// KST(UTC+9) 기준 오늘 날짜의 일수(1970-01-01부터) — 할인 큰 가전 순환 인덱스용
+function dealDayIndexKST() {
+  return Math.floor((Date.now() + 9 * 60 * 60 * 1000) / 86400000);
+}
+
 function renderDeals() {
   const list = document.getElementById('dealsList');
   const teaser = document.getElementById('menuDealsTeaser');
@@ -3890,6 +3895,30 @@ function renderDeals() {
       const hay = (x.name + ' ' + (x.features || []).join(' ')).toLowerCase();
       return hay.includes(q);
     });
+  }
+
+  // '전체' 탭(검색 없음): 상위 10개 안에 고단가 가전(15만 원 이상)이 없으면
+  // 할인 큰 고단가 가전 1개를 날짜별로 돌려 5번 자리(index 4)에 끼워 넣는다.
+  if (dealCat === 'all' && !q) {
+    const hasTop10HighAppliance = items.slice(0, 10).some(x => x.cat === 'appliance' && Number(x.price) >= 150000);
+    if (!hasTop10HighAppliance) {
+      let candidates = items.filter(x => x.cat === 'appliance' && Number(x.price) >= 150000 && Number(x.discount) >= 10);
+      if (!candidates.length) {
+        candidates = items.filter(x => x.cat === 'appliance' && Number(x.price) >= 100000);
+      }
+      candidates.sort((a, b) =>
+        ((Number(b && b.discount) || 0) - (Number(a && a.discount) || 0)) ||
+        (dealReviewCount(b) - dealReviewCount(a)));
+      if (candidates.length) {
+        const picked = candidates[dealDayIndexKST() % candidates.length];
+        const at = items.indexOf(picked);
+        if (at >= 0) {
+          items = items.slice();
+          items.splice(at, 1);
+          items.splice(Math.min(4, items.length), 0, picked);
+        }
+      }
+    }
   }
 
   let html = '';
@@ -4520,7 +4549,7 @@ function initA2HS() {
       } catch (e) { return; }
       window.location.reload();
     });
-    navigator.serviceWorker.register('sw.js?v=20261226-deals2', { updateViaCache: 'none' })
+    navigator.serviceWorker.register('sw.js?v=20261226-deals3', { updateViaCache: 'none' })
       .then(reg => { reg.update().catch(() => {}); })
       .catch(() => {});
   }
