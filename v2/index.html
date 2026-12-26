@@ -1878,7 +1878,7 @@
     }, TREND_ROTATE_MS);
   }
 
-  /* 검색어 탭 → 안드로이드는 네이버앱 직접 스킴(naversearchapp://inappbrowser), 그 외(아이폰·PC)는 네이버 모바일 검색 결과를 새 탭으로 연다 */
+  /* 검색어 탭 → 안드로이드는 intent://(네이버앱 없으면 브라우저로 자동 폴백), 그 외(아이폰·PC)는 네이버 모바일 검색 결과를 새 탭으로 연다 */
   function isAndroidUA() {
     return /Android/i.test((navigator && navigator.userAgent) || '');
   }
@@ -1890,7 +1890,9 @@
   function naverSearchHref(keyword) {
     var url = naverSearchUrl(keyword);
     if (isAndroidUA()) {
-      return 'naversearchapp://inappbrowser?url=' + encodeURIComponent(url) + '&target=replace&version=6';
+      return 'intent://inappbrowser?url=' + encodeURIComponent(url)
+        + '&target=replace&version=6#Intent;scheme=naversearchapp;package=com.nhn.android.search;S.browser_fallback_url='
+        + encodeURIComponent(url) + ';end';
     }
     return url;
   }
