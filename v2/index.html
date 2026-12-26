@@ -792,7 +792,7 @@
     height: 34px;
     border: none;
     border-radius: 999px;
-    padding: 0 14px;
+    padding: 0 8px 0 14px;
     background: var(--brand-soft);
     color: var(--brand-text);
     font-size: 12.5px;
@@ -801,7 +801,8 @@
     cursor: pointer;
     touch-action: manipulation;
   }
-  .al-sum-caret { display: inline-block; font-size: 10px; line-height: 1; transition: transform 0.2s ease; }
+  .al-sum-caret { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 999px; background: rgba(255,255,255,0.75); color: var(--brand-text); font-size: 12px; line-height: 1; transition: transform 0.2s ease; }
+  html[data-theme="dark"] .al-sum-caret { background: rgba(255,255,255,0.14); }
   .al-sum-toggle[aria-expanded="true"] .al-sum-caret { transform: rotate(180deg); }
   .al-sum-toggle:active { transform: scale(0.98); }
   .al-sum-panel { display: flex; flex-direction: column; gap: 5px; padding: 8px 7px 7px; border-radius: 10px; background: var(--card-sub); }
