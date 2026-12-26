@@ -458,7 +458,7 @@
     cursor: pointer;
   }
   .dp-close:hover, .dp-close:focus-visible { color: var(--text); border-color: var(--brand); }
-  .dp-shifts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .dp-shifts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
   .sh-btn {
     padding: 9px 0;
     border-radius: 10px;
@@ -630,10 +630,7 @@
   .summary { margin-top: 12px; }
   .sum-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
   .sum-title { font-size: 13px; font-weight: 800; }
-  .sum-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-  @media (max-width: 359px) {
-    .sum-grid { grid-template-columns: repeat(3, 1fr); }
-  }
+  .sum-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
   .sum-cell {
     display: flex;
     align-items: center;
@@ -1221,7 +1218,6 @@
           <button type="button" class="sh-btn sh-day" data-shift="day">주간</button>
           <button type="button" class="sh-btn sh-night" data-shift="night">야간</button>
           <button type="button" class="sh-btn sh-deep" data-shift="deep">심야</button>
-          <button type="button" class="sh-btn sh-off" data-shift="off">비번</button>
           <button type="button" class="sh-btn sh-rest" data-shift="rest">휴무</button>
           <button type="button" class="sh-btn sh-leave" data-shift="leave">연차</button>
           <button type="button" class="sh-btn sh-extra" data-shift="extra">특근</button>
@@ -2154,11 +2150,12 @@
   var NIGHT_KEY = 'jigok_v2_team_night_v1'; // A·B조 밤 근무 표기 ('night' | 'midnight')
   var FLIP_KEY = 'jigok_v2_team_flip_v1'; // (구버전) A↔B 뒤집기 — 새 구조로 옮길 때 한 번만 반영
   var TEAM_PANEL_KEY = 'jigok_v2_team_panel_open_v1'; // 근무조 선택 영역 펼침('1')/접힘('0')
+  /* 비번(off)은 제거 — 6개(3×2 대칭): 주간·야간·심야 / 휴무·연차·특근.
+     예전 저장값에 s:'off'가 남아 있으면 loadShifts에서 휴무(rest)로 안전 이전한다. */
   var SHIFTS = [
     { key: 'day', label: '주간' },
     { key: 'night', label: '야간' },
     { key: 'deep', label: '심야' },
-    { key: 'off', label: '비번' },
     { key: 'rest', label: '휴무' },
     { key: 'leave', label: '연차' },
     { key: 'extra', label: '특근' }
@@ -2166,7 +2163,7 @@
   var SHIFT_LABEL = {};
   SHIFTS.forEach(function (s) { SHIFT_LABEL[s.key] = s.label; });
   /* 시안 B — 달력 칸에 넣는 1글자 약칭 (선택 날짜 버튼·요약·aria에는 두 글자 이름 유지) */
-  var SHIFT_SHORT = { day: '주', night: '야', deep: '심', off: '비', rest: '휴', leave: '연', extra: '특' };
+  var SHIFT_SHORT = { day: '주', night: '야', deep: '심', off: '휴', rest: '휴', leave: '연', extra: '특' };
   /* 특근(주)·특근(야) 자동 기본값 — 기본 8h · 특근연장 0.08h(5분) */
   var EX_BASE_DEFAULT = 8;     // 특근 기본 1일 (h)
   var EX_OT_DEFAULT = 0.08;    // 특근연장 기본 1일 (h, 5분)
@@ -2427,12 +2424,15 @@
       if (!raw) return;
       var obj = JSON.parse(raw);
       if (!obj || typeof obj !== 'object') return;
+      var migratedOff = false;
       Object.keys(obj).forEach(function (k) {
         if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) return;
         var rec = obj[k];
         if (!rec || typeof rec !== 'object') return;
         var out = {};
-        if (rec.s && SHIFT_LABEL[rec.s]) out.s = rec.s;
+        var sv = rec.s === 'off' ? 'rest' : rec.s;   // 제거된 비번 → 휴무로 안전 표시
+        if (rec.s === 'off') migratedOff = true;
+        if (sv && SHIFT_LABEL[sv]) out.s = sv;
         /* 구버전 메모(rec.m)는 근무 레코드에 두지 않고 일정 목록으로 옮긴다 */
         if (typeof rec.m === 'string' && rec.m.trim()) legacyShiftMemos[k] = rec.m.trim().slice(0, 60);
         /* 특근 날의 일별 시간(기본 ex · 연장 eo) — 숫자일 때만 유지 */
@@ -2444,6 +2444,7 @@
         }
         if (out.s) shifts[k] = out;
       });
+      if (migratedOff) saveShifts(true);   // 저장값도 휴무(rest)로 정리
     } catch (e) {}
   })();
 
@@ -2625,7 +2626,8 @@
   /* 그 날의 최종 표시: 직접 수정(오버라이드)이 있으면 그것, 없으면 기본 패턴 */
   function overrideShiftOf(key) {
     var r = shifts[key];
-    return (r && r.s && SHIFT_LABEL[r.s]) ? r.s : '';
+    var s = r && r.s === 'off' ? 'rest' : (r && r.s);   // 비번 → 휴무
+    return (s && SHIFT_LABEL[s]) ? s : '';
   }
   function effectiveShiftOf(key, dt) {
     return overrideShiftOf(key) || baseShiftFor(dt);
