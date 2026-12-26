@@ -702,8 +702,6 @@
   }
   .team-chip[aria-checked="true"] { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
   .team-chip:active { transform: scale(0.98); }
-  .team-hint { margin-top: 6px; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
-  .team-hint b { color: var(--brand-text); font-weight: 800; }
   .team-head-actions { display: flex; align-items: center; gap: 6px; }
   .team-pick[hidden], .team-toggle[hidden], .team-panel[hidden], .team-collapse[hidden] { display: none; }
   .team-toggle {
@@ -1214,7 +1212,6 @@
             <button type="button" class="team-toggle team-collapse" id="teamCollapse" aria-expanded="true" aria-controls="teamPanel" hidden>접기</button>
           </div>
         </div>
-        <p class="team-hint" id="teamHint"></p>
         <p class="cal-note">※ 이 캘린더는 내 폰에만 저장되며 다른 사람에게 보이지 않아요</p>
       </div>
     </div>
@@ -1521,7 +1518,7 @@
   /* ───────── 2. 날씨 (ECMWF · Open-Meteo, 충남 서산 지곡) ───────── */
   var WEATHER_QUERY = '?latitude=36.890&longitude=126.447'
     + '&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation_probability,weather_code,wind_speed_10m,wind_direction_10m,is_day'
-    + '&hourly=temperature_2m,precipitation_probability,weather_code,is_day'
+    + '&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,is_day'
     + '&daily=temperature_2m_max,temperature_2m_min'
     + '&timezone=Asia%2FSeoul&forecast_days=2&wind_speed_unit=ms';
   /* ECMWF(ifs025) 모델 우선 — 실패하거나 필수 값이 비면 기본 forecast로 폴백 */
@@ -1622,13 +1619,18 @@
       var lbl = (k === idx) ? '지금' : (dateStr === todayStr ? hh + '시' : '내일 ' + hh + '시');
       var hw = wmo((hourly.weather_code || [])[k], (hourly.is_day || [])[k]);
       var p = (hourly.precipitation_probability || [])[k];
+      var mm = Number((hourly.precipitation || [])[k] || 0);
+      if (!(mm > 0)) mm = 0;
+      var rainTxt = '';
+      if (p > 0) rainTxt = '☔ ' + esc(p) + '%';
+      else if (mm > 0) rainTxt = '💧 ' + esc(mm < 0.1 ? '<0.1' : (Math.round(mm * 10) / 10).toFixed(1)) + 'mm';
       var tp = (hourly.temperature_2m || [])[k];
       hours.push(
         '<div class="w-hour' + (k === idx ? ' is-now' : '') + '">'
         + '<span class="wh-t">' + esc(lbl) + '</span>'
         + '<span class="wh-i" aria-hidden="true">' + hw.icon + '</span>'
         + '<span class="wh-temp">' + esc(deg(tp)) + '</span>'
-        + '<span class="wh-rain">' + (p > 0 ? '☔ ' + esc(p) + '%' : '') + '</span>'
+        + '<span class="wh-rain">' + rainTxt + '</span>'
         + '</div>'
       );
     }
@@ -2338,7 +2340,6 @@
   var sumTitle = document.getElementById('sumTitle');
   var sumGrid = document.getElementById('sumGrid');
   var teamChips = document.getElementById('teamChips');
-  var teamHint = document.getElementById('teamHint');
   var teamPick = document.getElementById('teamPick');
   var teamToggleBtn = document.getElementById('teamToggle');
   var teamCollapseBtn = document.getElementById('teamCollapse');
@@ -2940,23 +2941,11 @@
       return '<button type="button" role="radio" class="team-chip" data-team="' + t.id + '" aria-checked="' + (checked ? 'true' : 'false') + '">' + t.label + '</button>';
     }).join('');
   }
-  function teamRuleText(t) {
-    if (!t.alt) return '월~금 ' + SHIFT_LABEL[t.weekday] + ' · 토·일 휴무';
-    var nextWeek = new Date(todayDate.getFullYear(), todayDate.getMonth(), todayDate.getDate() + 7);
-    return '이번 주 ' + SHIFT_LABEL[weekBaseShift(todayDate, t)]
-      + ' · 다음 주 ' + SHIFT_LABEL[weekBaseShift(nextWeek, t)] + ' · 매주 교대 · 토·일 휴무';
-  }
   function syncTeamUi() {
     var btns = teamChips.querySelectorAll('.team-chip');
     for (var i = 0; i < btns.length; i++) {
       btns[i].setAttribute('aria-checked', btns[i].getAttribute('data-team') === teamId ? 'true' : 'false');
     }
-    var t = TEAM_BY_ID[teamId];
-    var wk = isoWeekNumber(todayDate);
-    var nextWeekDt = new Date(todayDate.getFullYear(), todayDate.getMonth(), todayDate.getDate() + 7);
-    teamHint.innerHTML = esc(teamRuleText(t))
-      + '<br>이번 주(' + wk + '주차) <b>' + SHIFT_LABEL[weekBaseShift(todayDate)] + '</b>'
-      + (t.alt ? ' · 다음 주 <b>' + SHIFT_LABEL[weekBaseShift(nextWeekDt)] + '</b>' : '');
     applyTeamPanel(teamPanelOpen, false);
     syncAllowTeam();
   }
