@@ -4512,7 +4512,7 @@ function initA2HS() {
       } catch (e) { return; }
       window.location.reload();
     });
-    navigator.serviceWorker.register('sw.js?v=20261226-deals3', { updateViaCache: 'none' })
+    navigator.serviceWorker.register('sw.js?v=20261227-a', { updateViaCache: 'none' })
       .then(reg => { reg.update().catch(() => {}); })
       .catch(() => {});
   }
