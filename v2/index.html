@@ -258,6 +258,62 @@
   .wh-rain { font-size: 10px; font-weight: 700; color: var(--rain); min-height: 25px; line-height: 1.25; text-align: center; white-space: nowrap; }
   .wh-mm { display: block; font-size: 9px; line-height: 1.15; font-weight: 700; opacity: .82; font-variant-numeric: tabular-nums; }
   .w-foot { font-size: 11px; color: var(--muted); text-align: right; margin-top: 2px; }
+  /* ── 주간 날씨 (7일) — 최고·최저 2줄 꺾은선 ── */
+  .w-week-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 10px 0 4px; }
+  .w-week-row .w-hours-label { margin: 0; }
+  .w-week-pill {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 4px 3px 10px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background: var(--brand-soft);
+    color: var(--brand-text);
+    font-size: 11.5px;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.1px;
+    white-space: nowrap;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .w-week-pill:active { transform: scale(0.97); }
+  .w-week-pill .w-week-caret {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--brand-text);
+    font-size: 10px;
+    line-height: 1;
+    font-weight: 800;
+    transition: transform 0.2s ease, background 0.15s ease, color 0.15s ease;
+  }
+  .w-week-pill[aria-expanded="true"] { border-color: var(--brand); }
+  .w-week-pill[aria-expanded="true"] .w-week-caret {
+    transform: rotate(180deg);
+    background: var(--brand);
+    color: var(--on-brand);
+  }
+  .wk-panel[hidden] { display: none; }
+  .wk-chart { display: block; width: 100%; height: auto; margin-top: 4px; }
+  .wk-chart text { font-family: inherit; }
+  .wk-c-day { font-size: 11.5px; font-weight: 800; fill: var(--text); letter-spacing: -0.1px; }
+  .wk-c-day.is-today { fill: var(--brand-text); }
+  .wk-c-rain { font-size: 9.5px; font-weight: 800; fill: var(--rain); font-variant-numeric: tabular-nums; }
+  .wk-c-hi { font-size: 12px; font-weight: 800; fill: var(--sun); font-variant-numeric: tabular-nums; }
+  .wk-c-lo { font-size: 12px; font-weight: 800; fill: var(--sat); font-variant-numeric: tabular-nums; }
+  .wk-c-line-hi { fill: none; stroke: var(--sun); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+  .wk-c-line-lo { fill: none; stroke: var(--sat); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+  .wk-c-dot-hi { fill: var(--card); stroke: var(--sun); stroke-width: 2.4; }
+  .wk-c-dot-lo { fill: var(--card); stroke: var(--sat); stroke-width: 2.4; }
+  .wk-c-band { fill: var(--brand-soft); }
   .w-error { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 6px 8px; text-align: center; }
   .w-error-emoji { font-size: 30px; }
   .w-error p { font-size: 13px; color: var(--muted); }
@@ -1618,8 +1674,8 @@
   var WEATHER_QUERY = '?latitude=36.890&longitude=126.447'
     + '&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation_probability,weather_code,wind_speed_10m,wind_direction_10m,is_day'
     + '&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,is_day'
-    + '&daily=temperature_2m_max,temperature_2m_min'
-    + '&timezone=Asia%2FSeoul&forecast_days=2&wind_speed_unit=ms';
+    + '&daily=temperature_2m_max,temperature_2m_min,weather_code,precipitation_probability_max'
+    + '&timezone=Asia%2FSeoul&forecast_days=7&wind_speed_unit=ms';
   /* ECMWF(ifs025) 모델 우선 — 실패하거나 필수 값이 비면 기본 forecast로 폴백 */
   var WEATHER_URL = 'https://api.open-meteo.com/v1/forecast' + WEATHER_QUERY + '&models=ecmwf_ifs025';
   var WEATHER_FALLBACK_URL = 'https://api.open-meteo.com/v1/forecast' + WEATHER_QUERY;
@@ -1670,6 +1726,79 @@
   var weatherBody = document.getElementById('weatherBody');
   var weatherRefreshBtn = document.getElementById('weatherRefresh');
   var weatherLoading = false;
+  var weekOpen = false; /* 주간 날씨 패널 — 기본 접힘, 새로고침 후에도 유지 */
+
+  /* 주간 날씨(7일) 최고·최저 꺾은선 SVG — daily 배열 일부가 null/누락이어도 안전 */
+  function buildWeekDaily(daily) {
+    var dTimes = daily.time || [];
+    var dHi = daily.temperature_2m_max || [];
+    var dLo = daily.temperature_2m_min || [];
+    var dCode = daily.weather_code || [];
+    var dPop = daily.precipitation_probability_max || [];
+    var WD1 = ['일', '월', '화', '수', '목', '금', '토'];
+    var out = [];
+    for (var i = 0; i < dTimes.length && out.length < 7; i++) {
+      var ds = String(dTimes[i] == null ? '' : dTimes[i]).slice(0, 10);
+      var hiV = dHi[i], loV = dLo[i];
+      var hiN = (hiV == null || hiV === '') ? NaN : Number(hiV);
+      var loN = (loV == null || loV === '') ? NaN : Number(loV);
+      if (!ds || !isFinite(hiN) || !isFinite(loN)) continue;
+      var dayLbl;
+      if (out.length === 0) {
+        dayLbl = '오늘';
+      } else {
+        var dt = new Date(ds + 'T00:00:00Z');
+        dayLbl = isNaN(dt.getTime()) ? ds.slice(5) : WD1[dt.getUTCDay()];
+      }
+      var pv = (dPop[i] == null || dPop[i] === '') ? NaN : Number(dPop[i]);
+      var popN = (isFinite(pv) && pv > 0) ? Math.round(pv) : 0;
+      var cu = wmo(dCode[i], 1);
+      out.push({ day: dayLbl, icon: cu.icon, label: cu.label, pop: popN, hi: hiN, lo: loN });
+    }
+    return out;
+  }
+
+  function weeklyPanelHtml(list) {
+    var CW = 336, CH = 160, N = list.length, colW = CW / N; /* 7일이면 48px 열 */
+    var hiMax = -Infinity, loMin = Infinity;
+    for (var a = 0; a < N; a++) {
+      if (list[a].hi > hiMax) hiMax = list[a].hi;
+      if (list[a].lo < loMin) loMin = list[a].lo;
+    }
+    var TOP = 80, BOT = 140;
+    var VMAX = hiMax + 1, VMIN = loMin - 1; /* 1° 여유 둔 공통 기온 스케일 */
+    if (!(VMAX > VMIN)) VMAX = VMIN + 2;     /* 최고=최저 등 0 나누기 방어 */
+    function X(i) { return colW * i + colW / 2; }
+    function Y(v) { return TOP + (VMAX - v) / (VMAX - VMIN) * (BOT - TOP); }
+    function fx(v) { return v.toFixed(1); }
+    function num(v) { return Math.round(v * 10) / 10; }
+    var hiPts = [], loPts = [];
+    var days = '', icons = '', rains = '', dots = '', nums = '';
+    for (var i = 0; i < N; i++) {
+      var d = list[i];
+      var cx = fx(X(i));
+      hiPts.push(cx + ',' + fx(Y(d.hi)));
+      loPts.push(cx + ',' + fx(Y(d.lo)));
+      days += '<text x="' + cx + '" y="15" text-anchor="middle" class="wk-c-day' + (i === 0 ? ' is-today' : '') + '">' + esc(d.day) + '</text>';
+      icons += '<text x="' + cx + '" y="37" text-anchor="middle" font-size="16" aria-hidden="true">' + d.icon + '</text>';
+      if (d.pop > 0) rains += '<text x="' + cx + '" y="53" text-anchor="middle" class="wk-c-rain">' + esc('☔ ' + d.pop + '%') + '</text>';
+      var yh = Y(d.hi), yl = Y(d.lo);
+      var r = i === 0 ? 4 : 3.2;
+      dots += '<circle cx="' + cx + '" cy="' + fx(yh) + '" r="' + r + '" class="wk-c-dot-hi"></circle>'
+        + '<circle cx="' + cx + '" cy="' + fx(yl) + '" r="' + r + '" class="wk-c-dot-lo"></circle>';
+      nums += '<text x="' + cx + '" y="' + fx(yh - 9) + '" text-anchor="middle" class="wk-c-hi">' + esc(num(d.hi) + '°') + '</text>'
+        + '<text x="' + cx + '" y="' + fx(yl + 16) + '" text-anchor="middle" class="wk-c-lo">' + esc(num(d.lo) + '°') + '</text>';
+    }
+    var bandW = (Math.round((colW - 2) * 10) / 10);
+    return '<div class="wk-panel" id="weekPanel"' + (weekOpen ? '' : ' hidden') + '>'
+      + '<svg class="wk-chart" viewBox="0 0 ' + CW + ' ' + CH + '" width="' + CW + '" height="' + CH + '" role="img" aria-label="주간 최고 최저 기온 꺾은선 그래프">'
+      + '<rect class="wk-c-band" x="1" y="0" width="' + bandW + '" height="' + CH + '" rx="12"></rect>'
+      + days + icons + rains
+      + '<polyline class="wk-c-line-hi" points="' + hiPts.join(' ') + '"></polyline>'
+      + '<polyline class="wk-c-line-lo" points="' + loPts.join(' ') + '"></polyline>'
+      + dots + nums
+      + '</svg></div>';
+  }
 
   function weatherErrorHtml() {
     return '<div class="w-error">'
@@ -1738,6 +1867,16 @@
     var nowLbl = String(cur.time || '').slice(11, 16);
     /* 체감온도가 없으면 기온으로 대체 */
     var feels = (cur.apparent_temperature != null) ? cur.apparent_temperature : cur.temperature_2m;
+    /* 주간 날씨(7일) — 요일 줄 + 접었다 펴는 꺾은선 패널 */
+    var weekList = buildWeekDaily(daily);
+    var hoursLabelHtml = weekList.length
+      ? '<div class="w-week-row">'
+        + '<div class="w-hours-label">시간대별 예보 <span>지금부터 24시간</span></div>'
+        + '<button type="button" class="w-week-pill" id="weekPill" aria-expanded="' + (weekOpen ? 'true' : 'false') + '" aria-controls="weekPanel">'
+        + '<span>주간 날씨</span><span class="w-week-caret" aria-hidden="true">▾</span></button>'
+        + '</div>'
+      : '<div class="w-hours-label">시간대별 예보 <span>지금부터 24시간</span></div>';
+    var weekPanel = weekList.length ? weeklyPanelHtml(weekList) : '';
     weatherBody.innerHTML =
       '<div class="w-now">'
       + '<div class="w-main">'
@@ -1752,8 +1891,9 @@
       + '<div class="w-hl-row w-lo"><span>최저</span><b>' + esc(deg(tmin)) + '</b></div>'
       + '</div>'
       + '</div>'
-      + '<div class="w-hours-label">시간대별 예보 <span>지금부터 24시간</span></div>'
+      + hoursLabelHtml
       + '<div class="w-hours" tabindex="0" role="list" aria-label="시간대별 날씨 예보">' + hours.join('') + '</div>'
+      + weekPanel
       + '<div class="w-foot">ECMWF · ' + (nowLbl ? esc(nowLbl) + ' 기준' : '방금 갱신') + '</div>';
   }
 
@@ -1816,7 +1956,15 @@
 
   weatherRefreshBtn.addEventListener('click', loadWeather);
   weatherBody.addEventListener('click', function (e) {
-    var b = e.target.closest('#weatherRetryBtn');
+    var pill = e.target.closest ? e.target.closest('#weekPill') : null;
+    if (pill) {
+      weekOpen = !weekOpen;
+      pill.setAttribute('aria-expanded', weekOpen ? 'true' : 'false');
+      var panel = document.getElementById('weekPanel');
+      if (panel) panel.hidden = !weekOpen;
+      return;
+    }
+    var b = e.target.closest ? e.target.closest('#weatherRetryBtn') : null;
     if (b) loadWeather();
   });
 
