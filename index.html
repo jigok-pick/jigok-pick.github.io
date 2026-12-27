@@ -2921,11 +2921,17 @@ window.addEventListener('orientationchange', () => setTimeout(refreshHeaderMetri
 window.addEventListener('load', refreshHeaderMetrics);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(refreshHeaderMetrics);
 
+// 화면을 맨 위로 즉시 이동(덜컹거림 없는 auto). 탭·끼니·분류 전환 시 공통 사용.
+function scrollToViewTop() { window.scrollTo({ top: 0, behavior: 'auto' }); }
 // 상단 메인 탭 전환 (새로고침해도 현재 탭 유지 · 해시 없는 기본 주소로 들어오면 항상 식단)
-function activateView(view, updateHash) {
+// opts.keepScroll: 초기 로드(restoreView)에서 해시·브라우저 스크롤 복원을 건드리지 않는다.
+// opts.forceTop: 같은 탭을 다시 눌렀을 때도 맨 위로 올린다.
+function activateView(view, updateHash, opts) {
   const btn = document.querySelector(`.nav-btn[data-view="${view}"]`);
   const panel = document.getElementById('view-' + view);
   if (!btn || !panel) return;
+  const prevView = document.documentElement.dataset.view;
+  const switched = prevView !== view;
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   btn.classList.add('active');
@@ -2935,6 +2941,10 @@ function activateView(view, updateHash) {
   if (updateHash && history.replaceState) {
     history.replaceState(null, '', '#' + view);
   }
+  // 탭이 실제로 바뀌면 이전 탭에서 내려둔 스크롤 위치를 물려받지 않도록 맨 위로 즉시 이동
+  if (!(opts && opts.keepScroll) && (switched || (opts && opts.forceTop))) {
+    scrollToViewTop();
+  }
   setNavH();
   // 새벽 탭은 열 때 목록·"지금 영업 중" 카운트를 현재 시각으로 다시 그린다.
   // (스크립트 로드 중 #night 로 바로 열린 경우를 대비해 다음 프레임으로 미룬다)
@@ -2943,7 +2953,7 @@ function activateView(view, updateHash) {
   requestAnimationFrame(() => { setTopCover(); });
 }
 document.querySelectorAll('.nav-btn').forEach(btn => {
-  btn.addEventListener('click', () => activateView(btn.dataset.view, true));
+  btn.addEventListener('click', () => activateView(btn.dataset.view, true, { forceTop: true }));
 });
 
 // 탭 좌우 스와이프 전환 (🍱 식단 ↔ 🚌 버스 ↔ 🌙 새벽 ↔ 🛒 핫딜)
@@ -3035,7 +3045,7 @@ document.querySelectorAll('.nav-btn').forEach(btn => {
   if (!hashView) return;
   if (!document.getElementById('view-' + hashView)) return;
   if (!document.querySelector(`.nav-btn[data-view="${hashView}"]`)) return;
-  activateView(hashView, false);
+  activateView(hashView, false, { keepScroll: true });
 })();
 window.addEventListener('hashchange', () => {
   // restoreView와 같은 이유로 앞쪽 탭 이름만 취한다. (#night#night → night)
@@ -3094,12 +3104,12 @@ function renderBus() {
 document.getElementById('catStrip').addEventListener('click', e => {
   const btn = e.target.closest('.pill'); if (!btn) return;
   document.querySelectorAll('#catStrip .pill').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active'); busState.cat = btn.dataset.cat; renderBus();
+  btn.classList.add('active'); busState.cat = btn.dataset.cat; renderBus(); scrollToViewTop();
 });
 document.getElementById('dirStrip').addEventListener('click', e => {
   const btn = e.target.closest('.dir-pill'); if (!btn) return;
   document.querySelectorAll('#dirStrip .dir-pill').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active'); busState.dir = btn.dataset.dir; renderBus();
+  btn.classList.add('active'); busState.dir = btn.dataset.dir; renderBus(); scrollToViewTop();
 });
 document.getElementById('quickFavs').addEventListener('click', e => {
   const chip = e.target.closest('.fav-chip'); if (!chip) return;
@@ -3684,12 +3694,12 @@ dateStrip.addEventListener('click', e => {
   const btn = e.target.closest('.date-chip'); if (!btn) return;
   document.querySelectorAll('.date-chip').forEach(b => b.classList.remove('active'));
   btn.classList.add('active'); menuState.date = btn.dataset.date; renderMenu();
-  centerDateChip(btn, true);
+  centerDateChip(btn, true); scrollToViewTop();
 });
 document.getElementById('mealStrip').addEventListener('click', e => {
   const btn = e.target.closest('.pill'); if (!btn) return;
   document.querySelectorAll('#mealStrip .pill').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active'); menuState.meal = btn.dataset.meal; renderMenu();
+  btn.classList.add('active'); menuState.meal = btn.dataset.meal; renderMenu(); scrollToViewTop();
 });
 
 // OS별 간편식 예약 앱 링크 설정(숨김 막대) — 식단 배지와 같은 주소 규칙을 쓴다
@@ -4007,7 +4017,7 @@ function renderDeals() {
       strip.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       dealCat = btn.dataset.dcat;
-      renderDeals();
+      renderDeals(); scrollToViewTop();
     });
     renderDeals();
   } catch (e) {
@@ -4409,7 +4419,7 @@ function buildNightChips() {
     document.getElementById('nightStatusStrip').addEventListener('click', e => {
       const b = e.target.closest('.pill'); if (!b) return;
       document.querySelectorAll('#nightStatusStrip .pill').forEach(x => x.classList.remove('active'));
-      b.classList.add('active'); nightState.status = b.dataset.ns; renderNight();
+      b.classList.add('active'); nightState.status = b.dataset.ns; renderNight(); scrollToViewTop();
     });
     const nqEl = document.getElementById('nightQ');
     const nqClear = document.getElementById('nightQClear');
@@ -4427,11 +4437,11 @@ function buildNightChips() {
     });
     document.getElementById('nightAreaStrip').addEventListener('click', e => {
       const b = e.target.closest('.pill'); if (!b) return;
-      nightState.area = b.dataset.na; buildNightChips(); renderNight(); markOvf();
+      nightState.area = b.dataset.na; buildNightChips(); renderNight(); markOvf(); scrollToViewTop();
     });
     document.getElementById('nightCatStrip').addEventListener('click', e => {
       const b = e.target.closest('.pill'); if (!b) return;
-      nightState.cat = b.dataset.nc; buildNightChips(); renderNight(); markOvf();
+      nightState.cat = b.dataset.nc; buildNightChips(); renderNight(); markOvf(); scrollToViewTop();
     });
     const markOvf = () => ['nightAreaStrip', 'nightCatStrip', 'nightSortStrip'].forEach(id => {
       const el = document.getElementById(id);
