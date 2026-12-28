@@ -907,13 +907,12 @@
   .al-inwrap input::placeholder { font-weight: 600; color: var(--muted); }
   .al-unit { flex: 0 0 auto; font-size: 10px; font-weight: 600; color: var(--muted); white-space: nowrap; }
   .al-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 8px; }
-  /* 이 달 합계 — 1일 기본 기준 3칸과 같은 3열 대칭 */
+  /* 이 달 합계 — 3칸(특근 기본 · 특근연장 · 심야) */
   .al-month-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-  /* 1일 기본 기준 — 작은 회색 캡션 아래 3칸 (특근 · 야간 심야 · 심야조 심야) */
+  /* 작은 회색 캡션(이 달 합계) + 구분선 */
   .al-per { display: flex; flex-direction: column; gap: 5px; }
   .al-per-cap { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 10px; font-weight: 800; line-height: 1.2; color: var(--muted); }
   .al-per-cap::after { content: ""; flex: 1 1 auto; height: 1px; background: var(--border); }
-  .al-per-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
   .al-rate-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 8px; }
   /* 통상수당 + 수당 항목(8개) 간편 합산 (같은 상단 입력 구역) */
   .al-allow-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; }
@@ -1005,14 +1004,6 @@
   .al-month-grid .al-inwrap input,
   .al-month-grid .al-inwrap:has(input[readonly]) input { color: var(--brand-text); font-weight: 800; }
   .al-month-grid .al-unit { color: var(--brand-text); opacity: 0.78; font-weight: 600; }
-  /* 1일 기본 기준(아래 3열) — 보조 설정 톤으로 낮춤: 은은한 배경 + muted 숫자, 포커스 시에만 또렷하게 */
-  .al-per-grid .al-lbl { color: var(--muted); font-weight: 500; font-size: 11px; }
-  .al-per-grid .al-inwrap { background: #f8fafc; border: 1px solid var(--border); }
-  html[data-theme="dark"] .al-per-grid .al-inwrap { background: rgba(255, 255, 255, 0.03); }
-  .al-per-grid .al-inwrap:focus-within { border-color: var(--brand); }
-  .al-per-grid .al-inwrap input { color: var(--muted); font-weight: 500; }
-  .al-per-grid .al-inwrap input:focus { color: var(--text); }
-  .al-per-grid .al-unit { color: var(--muted); font-weight: 400; }
   /* ── 성과금 계산기 (접이식 · localStorage 전용) ── */
   .bonus { margin-top: 8px; }
   .bonus .allow-panel { margin-top: 8px; }
@@ -1491,7 +1482,7 @@
         <div class="al-counts">
           <div class="al-count"><span class="al-count-l">이 달 특근</span><b id="alExtraDays">0</b><span class="al-count-u">일</span></div>
         </div>
-        <!-- 이 달 합계 (자동 합산 · 읽기 전용) — 특근 기본 · 특근연장 · 심야(특근(야)·특근(심) 합계) 3칸, 아래 1일 기본 기준과 3×2 대칭 -->
+        <!-- 이 달 합계 (자동 합산 · 읽기 전용) — 특근 기본 · 특근연장 · 심야(특근(야)·특근(심) 합계) 3칸 -->
         <div class="al-per">
           <p class="al-per-cap">이 달 합계</p>
           <div class="al-month-grid">
@@ -1506,24 +1497,6 @@
             <label class="al-field">
               <span class="al-lbl">심야</span>
               <span class="al-inwrap"><input id="alNightSum" type="text" inputmode="decimal" readonly tabindex="-1" autocomplete="off" aria-label="특근 야간·심야 합계 (이 달 합계, 시간)"><span class="al-unit">시간</span></span>
-            </label>
-          </div>
-        </div>
-        <!-- 1일 기본 기준 (편집 가능) — 특근 · 야간 심야 · 심야조 심야 -->
-        <div class="al-per">
-          <p class="al-per-cap">1일 기본 기준</p>
-          <div class="al-per-grid">
-            <label class="al-field">
-              <span class="al-lbl">특근</span>
-              <span class="al-inwrap"><input id="alOtBase" type="number" inputmode="decimal" min="0" max="24" step="0.01" autocomplete="off" aria-label="특근 1일 기본시간"><span class="al-unit">시간</span></span>
-            </label>
-            <label class="al-field">
-              <span class="al-lbl">야간 심야</span>
-              <span class="al-inwrap"><input id="alNightH" type="number" inputmode="decimal" min="0" max="12" step="0.01" autocomplete="off" aria-label="야간조 1일 심야시간"><span class="al-unit">시간</span></span>
-            </label>
-            <label class="al-field">
-              <span class="al-lbl">심야조 심야</span>
-              <span class="al-inwrap"><input id="alDeepH" type="number" inputmode="decimal" min="0" max="12" step="0.01" autocomplete="off" aria-label="심야조 1일 심야시간"><span class="al-unit">시간</span></span>
             </label>
           </div>
         </div>
@@ -3222,14 +3195,13 @@
     var dt = parseYmd(selDate);
     if (effectiveShiftOf(selDate, dt) !== 'extra') return null;
     var rec = shifts[selDate] || {};
-    var dflt = clampH(alOtDay ? alOtDay.value : EX_BASE_DEFAULT, 24);
-    var base = (rec.ex != null && isFinite(Number(rec.ex))) ? clampH(rec.ex, 24) : dflt;
+    var base = (rec.ex != null && isFinite(Number(rec.ex))) ? clampH(rec.ex, 24) : EX_BASE_DEFAULT;
     var ext = (rec.eo != null && isFinite(Number(rec.eo))) ? clampH(rec.eo, 24) : EX_OT_DEFAULT;
     var kind = extraKindOf(selDate, dt, rec);
     var isAuto = !isExtraKind(rec.ek);
-    /* 특근(야)는 야간조 1일 심야시간, 특근(심)은 심야조 1일 심야시간, 특근(주)는 0 */
-    var nh = kind === 'deep' ? clampH(alDeepH ? alDeepH.value : ALLOW_DEFAULT_DEEP, 12)
-      : (kind === 'night' ? clampH(alNightH ? alNightH.value : ALLOW_DEFAULT_NIGHT, 12) : 0);
+    /* 특근(야)는 야간조 1일 심야시간(2.25h), 특근(심)은 심야조 1일 심야시간(7h), 특근(주)는 0 */
+    var nh = kind === 'deep' ? ALLOW_DEFAULT_DEEP
+      : (kind === 'night' ? ALLOW_DEFAULT_NIGHT : 0);
     return { base: base, ext: ext, kind: kind, auto: isAuto, nightH: nh };
   }
 
@@ -3287,7 +3259,7 @@
       if (!selDate) return;
       var rec = shifts[selDate] || {};
       if (rec.s !== 'extra') return;
-      if (field === 'ex') el.value = plainNum(rec.ex != null ? clampH(rec.ex, 24) : clampH(alOtDay.value, 24));
+      if (field === 'ex') el.value = plainNum(rec.ex != null ? clampH(rec.ex, 24) : EX_BASE_DEFAULT);
       else el.value = plainNum(rec.eo != null ? clampH(rec.eo, 24) : EX_OT_DEFAULT);
       renderDayExtra();
       calcAllowance();
@@ -3594,7 +3566,7 @@
         if (prev.ex != null) rc.ex = prev.ex;
         if (prev.eo != null) rc.eo = prev.eo;
       } else {
-        rc.ex = clampH(alOtDay && alOtDay.value !== '' ? alOtDay.value : EX_BASE_DEFAULT, 24);
+        rc.ex = EX_BASE_DEFAULT;
         rc.eo = EX_OT_DEFAULT;
       }
       pushUndo();
@@ -3623,7 +3595,7 @@
     rec.s = key;
     /* 새로 고른 특근 — 기본 8h · 연장 0.08h 자동, 주/야/심은 그 주 교대 패턴에서 자동 판별(ek 없음 = 자동) */
     if (key === 'extra' && prev.s !== 'extra') {
-      rec.ex = clampH(alOtDay && alOtDay.value !== '' ? alOtDay.value : EX_BASE_DEFAULT, 24);
+      rec.ex = EX_BASE_DEFAULT;
       rec.eo = EX_OT_DEFAULT;
     }
     pushUndo();
@@ -3759,12 +3731,9 @@
   var alExtraDays = document.getElementById('alExtraDays');
   var alRate = document.getElementById('alRate');
   var alBaseRate = document.getElementById('alBaseRate');
-  var alOtDay = document.getElementById('alOtBase');      // 1일 기본 기준 — 특근 (editable)
   var alOtBaseSum = document.getElementById('alOtBaseSum'); // 이 달 합계 — 특근 기본 (readonly)
   var alOtExt = document.getElementById('alOtExt');
   var alNightSum = document.getElementById('alNightSum'); // 이 달 합계 — 심야(특근 야간·심야 합계, readonly)
-  var alNightH = document.getElementById('alNightH');
-  var alDeepH = document.getElementById('alDeepH');
   var alAmtOt = document.getElementById('alAmtOt');
   var alAmtExt = document.getElementById('alAmtExt');
   var alAmtNight = document.getElementById('alAmtNight');
@@ -3822,12 +3791,6 @@
     if (v > max) v = max;
     return v;
   }
-  /* 1일 심야시간 표기 — 2.25 → '2.25', 7 → '7.0' */
-  function fmtNightPer(h) {
-    var n = Math.round((Number(h) || 0) * 100) / 100;
-    var s = String(n);
-    return s.indexOf('.') >= 0 ? s : s + '.0';
-  }
   function plainNum(n) {
     n = Math.round((Number(n) || 0) * 100) / 100;
     return String(n);
@@ -3867,10 +3830,7 @@
   function syncAllowInputs() {
     alRate.value = allow.rate ? formatRateInput(allow.rate) : '';
     alBaseRate.value = allow.baseRate ? formatRateInput(allow.baseRate) : '';
-    alOtDay.value = allow.otDay;
     alOtExt.value = allow.otExt;
-    alNightH.value = fmtNightPer(allow.nightH);
-    alDeepH.value = fmtNightPer(allow.deepH);
   }
 
   /* 이 달 '특근' 날짜의 일별 시간 합계 — 달력 일별 입력이 있으면 이 값이 단일 소스가 된다
@@ -3900,12 +3860,11 @@
     var y = calView.getFullYear(), m = calView.getMonth();
     var counts = monthShiftCounts(y, m);
     var rate = parseRateStr(alRate.value);
-    var otDay = clampH(alOtDay.value, 24);
-    var ex = monthExtraSummary(y, m, otDay);
+    var ex = monthExtraSummary(y, m, EX_BASE_DEFAULT);
     var extraDays = ex.days;
     alExtraDays.textContent = extraDays;
     alExtraDays.title = extraDays > 0 ? ('특근(주) ' + ex.dayDays + '일 · 특근(야) ' + ex.nightDays + '일 · 특근(심) ' + ex.deepDays + '일') : '';
-    /* 특근 시간: 달력에 특근일이 있으면 일별 기록(기본 미입력 시 위 기본시간 · 연장 미입력 0.08h)을 합산해 쓰고,
+    /* 특근 시간: 달력에 특근일이 있으면 일별 기록(기본 미입력 시 8h · 연장 미입력 0.08h)을 합산해 쓰고,
        없을 때만 패널의 '특근연장 (이 달 합계)' 직접 입력값을 쓴다 — 두 값을 겹쳐 더하지 않는다. */
     var baseTotal = extraDays > 0 ? ex.baseH : 0;
     alOtBaseSum.value = plainNum(baseTotal);
@@ -3931,8 +3890,8 @@
     alAmtExt.textContent = fmtWon(amtExt);
 
     /* 심야가산 0.5배 — 달력에 찍힌 특근(야)·특근(심) 일수만 자동 계산 (평일 야간·심야는 제외) */
-    var nightH = clampH(alNightH.value, 12);
-    var deepH = clampH(alDeepH.value, 12);
+    var nightH = ALLOW_DEFAULT_NIGHT;
+    var deepH = ALLOW_DEFAULT_DEEP;
     var nbItems = [
       { row: alNbExNight, h: alNbExNightH, days: ex.nightDays, per: nightH },
       { row: alNbExDeep,  h: alNbExDeepH,  days: ex.deepDays,  per: deepH }
@@ -4005,10 +3964,7 @@
       calcAllowance();
     });
   }
-  bindHourInput(alOtDay, 'otDay', 24);
   bindHourInput(alOtExt, 'otExt', 744);
-  bindHourInput(alNightH, 'nightH', 12);
-  bindHourInput(alDeepH, 'deepH', 12);
 
   /* 수당 항목(8개) 간편 합산 — 모든 칸은 비워 두고 사용자가 넣은 값만 localStorage에 저장,
      합계는 위 '통상수당 (월, 원)' 칸에 자동 반영되고 아래 성과금 100% 기준급까지 즉시 갱신된다.
