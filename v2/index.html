@@ -490,13 +490,14 @@
   .cal-cell.sh-rest  { background: var(--cal-rest-bg); }
   .cal-cell.sh-leave { background: var(--cal-leave-bg); }
   .cal-cell.sh-extra { background: var(--cal-extra-bg); }
-  /* 월급날 (시안 3 심플) — 따뜻한 골드 카드 + 날짜 옆 💰 미니 아이콘. 칸 안에는 '월급' 글자를 넣지 않는다. */
+  /* 월급날 (시안 3 심플) — 따뜻한 골드 카드 + 날짜 옆 금색 ₩ 코인 인라인 SVG. 칸 안에는 '월급' 글자를 넣지 않는다. */
   .cal-cell.payday {
     background: linear-gradient(180deg, var(--pay-card-1) 0%, var(--pay-card-2) 100%);
     border-color: var(--pay-card-brd);
     box-shadow: var(--pay-glow);
   }
-  .cal-cell.payday .cal-num::after { content: '💰'; font-size: 8px; line-height: 1; margin-left: 1.5px; vertical-align: 0.5px; letter-spacing: 0; }
+  .cal-cell.payday .cal-num { display: inline-flex; align-items: center; gap: 1.5px; }
+  .pay-coin { display: inline-block; flex: 0 0 auto; width: 12px; height: 12px; }
   .cal-cell.payday.selected { border-color: var(--brand); box-shadow: inset 0 0 0 1px var(--brand); }
   .cal-sh { height: 10px; line-height: 10px; padding: 0; border-radius: 0; background: transparent; font-size: 10px; font-weight: 800; letter-spacing: 0; white-space: nowrap; color: var(--sh-fg); }
   .cal-sh.sh-day   { color: var(--cal-day-fg); }
@@ -824,7 +825,7 @@
   .cal-legend .lg-ovr { background: var(--warn-fg); }
   .cal-legend .lg-memo { background: var(--brand); }
   .cal-legend .lg-anniv { width: auto; height: auto; border-radius: 0; background: none; color: var(--anniv); font-size: 9px; line-height: 1; }
-  .cal-legend .lg-pay { width: auto; height: auto; border-radius: 0; background: none; color: var(--pay-ink); font-size: 9.5px; line-height: 1; }
+  .cal-legend .lg-pay { display: inline-flex; align-items: center; justify-content: center; width: 12px; height: 12px; border-radius: 0; background: none; line-height: 1; }
   .dp-tools { display: flex; gap: 6px; margin-top: 6px; }
   .dp-tools .btn-soft { padding: 8px 10px; font-size: 12px; }
   .dp-revert { flex: 1 1 auto; background: var(--brand-soft); color: var(--brand-text); border-color: transparent; }
@@ -1207,6 +1208,13 @@
   }
   .plan-off-btn:active { transform: scale(0.98); }
   .mini-plan-foot { margin: 6px 2px 0; text-align: center; font-size: 10px; color: var(--muted); line-height: 1.4; }
+  /* 추가 연장근로 (예: 2027년 1~3월 2공장) — 주말 특근표가 없는 달에도 이 카드만 단독으로 보인다 */
+  .mini-plan:not([hidden]) + .plan-extra { margin-top: 10px; }
+  .plan-extra-list { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: baseline; padding: 0 2px; }
+  .plan-extra-list dt { font-size: 10px; font-weight: 800; color: var(--muted); line-height: 1.5; white-space: nowrap; }
+  .plan-extra-list dd { font-size: 11.5px; font-weight: 700; color: var(--text); line-height: 1.45; word-break: keep-all; font-variant-numeric: tabular-nums; }
+  .plan-extra-remark { margin: 7px 2px 0; font-size: 10px; color: var(--muted); line-height: 1.4; word-break: keep-all; }
+  .plan-extra-remark[hidden] { display: none; }
   .mini-plan.plan-empty { padding: 16px 10px 12px; }
   .plan-empty-txt { margin: 0; text-align: center; font-size: 12.5px; font-weight: 700; line-height: 1.5; color: var(--muted); }
   @media (max-width: 380px) {
@@ -1347,7 +1355,7 @@
     </div>
 
     <div class="cal-grid" id="calGrid" role="group" aria-label="월간 교대근무 달력"></div>
-    <p class="cal-legend"><span class="lg lg-ovr"></span>직접 수정한 날 <span class="lg lg-memo"></span>메모 있는 날 <span class="lg lg-anniv" aria-hidden="true">♥</span>기념일 <span class="lg lg-pay" aria-hidden="true">💰</span>월급날</p>
+    <p class="cal-legend"><span class="lg lg-ovr"></span>직접 수정한 날 <span class="lg lg-memo"></span>메모 있는 날 <span class="lg lg-anniv" aria-hidden="true">♥</span>기념일 <span class="lg lg-pay" aria-hidden="true"><svg class="pay-coin" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="pcgLeg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs><circle cx="12" cy="12" r="10.5" fill="url(#pcgLeg)" stroke="#d97706" stroke-width="1.5"/><path d="M8.2 19.2 6 4.8H7.9L9 14.8L9.3 17.8H9.4L9.8 14.8L11.2 5.7H13L14.5 14.8L14.8 17.8H14.9L15.2 14.8L16.3 4.8H18.1L16 19.2H13.8L12.5 10.8L12.1 7.1H12L11.6 10.8L10.3 19.2ZM5.3 12.4V11.5L7.2 11.4H18.7V12.4Z" fill="#78350f" stroke="#78350f" stroke-width="0.5" stroke-linejoin="round"/></svg></span>월급날</p>
 
     <div class="day-panel" id="dayPanel" hidden>
       <div id="dpBody" hidden>
@@ -1440,7 +1448,16 @@
           </div>
           <p class="mini-plan-foot">※ 현장 공지 기준 · 확인용 일정</p>
         </section>
-        <!-- 미등록 달 안내 (예: 2027-01) -->
+        <!-- 추가 연장근로 (예: 2027년 1~3월 2공장) — 특근표 없이 이 카드만 있는 달도 있다 -->
+        <section class="mini-plan plan-extra" id="planExtra" hidden aria-labelledby="planExtraTitle">
+          <div class="mini-plan-head">
+            <h3 id="planExtraTitle">추가 연장근로</h3>
+            <span class="mini-plan-sub" id="planExtraSub"></span>
+          </div>
+          <dl class="plan-extra-list" id="planExtraList"></dl>
+          <p class="plan-extra-remark" id="planExtraRemark" hidden></p>
+        </section>
+        <!-- 미등록 달 안내 -->
         <div class="mini-plan plan-empty" id="planEmpty" hidden>
           <p class="plan-empty-txt" id="planEmptyTxt">1월 특근계획 업데이트 전이에요</p>
           <p class="mini-plan-foot">※ 현장 공지 기준 · 확인용 일정</p>
@@ -2382,6 +2399,38 @@
         { date: '2026-12-26', runs: { '전륜6속': 'both', 'TMED Ⅱ': 'both' } }
       ],
       note: '※ 실제 일정은 현장 공지 기준'
+    },
+    /* 2027년 1~3월 — 2공장 추가 연장근로 실시 협의(2026.12.10) 기준.
+       주말 특근표(days)는 현장 공지 전이라 비어 있고, 추가 연장(extra)만 보여요. */
+    '2027-01': {
+      monthLabel: '1월',
+      lines: ['후륜5속', '후륜8속', '경소형', '전륜6속', 'TMED Ⅱ', '전륜6/8속', 'IVT'],
+      offLines: [],
+      days: [],
+      extra: [
+        { target: '2공장 (전륜6속 / HEV)', period: '1/4 ~ 3/31', work: '2직 연장 1.17h', time: '00:15~00:25 휴게 · 00:25~01:25 근로' }
+      ],
+      note: '※ 2공장 추가 연장근로 협의(2026.12.10) 기준'
+    },
+    '2027-02': {
+      monthLabel: '2월',
+      lines: ['후륜5속', '후륜8속', '경소형', '전륜6속', 'TMED Ⅱ', '전륜6/8속', 'IVT'],
+      offLines: [],
+      days: [],
+      extra: [
+        { target: '2공장 (전륜6속 / HEV)', period: '1/4 ~ 3/31', work: '2직 연장 1.17h', time: '00:15~00:25 휴게 · 00:25~01:25 근로' }
+      ],
+      note: '※ 2공장 추가 연장근로 협의(2026.12.10) 기준'
+    },
+    '2027-03': {
+      monthLabel: '3월',
+      lines: ['후륜5속', '후륜8속', '경소형', '전륜6속', 'TMED Ⅱ', '전륜6/8속', 'IVT'],
+      offLines: [],
+      days: [],
+      extra: [
+        { target: '2공장 (전륜6속 / HEV)', period: '1/4 ~ 3/31', work: '2직 연장 1.17h', time: '00:15~00:25 휴게 · 00:25~01:25 근로', remark: '※ 3월 추가 연장근로 변동 발생시 별도 협의' }
+      ],
+      note: '※ 2공장 추가 연장근로 협의(2026.12.10) 기준'
     }
   };
 
@@ -2407,6 +2456,10 @@
   var planSubEl = planMatrixEl.querySelector('.mini-plan-sub');
   var planActionsEl = document.getElementById('planActions');
   var planOffBtn = document.getElementById('planOffBtn');
+  var planExtraEl = document.getElementById('planExtra');
+  var planExtraSubEl = document.getElementById('planExtraSub');
+  var planExtraListEl = document.getElementById('planExtraList');
+  var planExtraRemarkEl = document.getElementById('planExtraRemark');
 
   (function loadPlanLine() {
     try {
@@ -2426,6 +2479,32 @@
     return Object.prototype.hasOwnProperty.call(SPECIAL_PLANS, ym) ? SPECIAL_PLANS[ym] : null;
   }
   function planAllLines(plan) { return plan.lines.concat(plan.offLines); }
+  function planHasTable(plan) { return !!(plan && plan.days && plan.days.length); }
+  function planExtraOf(plan) { return (plan && plan.extra && plan.extra.length) ? plan.extra : null; }
+  /* 추가 연장근로 카드 — 대상(제목 오른쪽) + 기간·근무·시간 + 참고 한 줄 */
+  function renderPlanExtra(plan) {
+    var extra = planExtraOf(plan);
+    planExtraEl.hidden = !extra;
+    if (!extra) {
+      planExtraSubEl.textContent = '';
+      planExtraListEl.innerHTML = '';
+      planExtraRemarkEl.textContent = '';
+      planExtraRemarkEl.hidden = true;
+      return;
+    }
+    planExtraSubEl.textContent = extra.length === 1 ? (extra[0].target || '') : ('대상 ' + extra.length + '건');
+    var rows = '';
+    extra.forEach(function (it) {
+      if (extra.length > 1 && it.target) rows += '<dt>대상</dt><dd>' + esc(it.target) + '</dd>';
+      if (it.period) rows += '<dt>기간</dt><dd>' + esc(it.period) + '</dd>';
+      if (it.work) rows += '<dt>근무</dt><dd>' + esc(it.work) + '</dd>';
+      if (it.time) rows += '<dt>시간</dt><dd>' + esc(it.time) + '</dd>';
+    });
+    planExtraListEl.innerHTML = rows;
+    var remark = extra.map(function (it) { return it.remark || ''; }).filter(Boolean).join(' ');
+    planExtraRemarkEl.textContent = remark;
+    planExtraRemarkEl.hidden = !remark;
+  }
   /* 이 달에 있는 라인일 때만 선택 유효 — 다른 달에만 있는 라인이면 'off' 취급(저장값은 그대로 둔다) */
   function planActiveLine(plan) {
     if (!plan || !planLine || planLine === 'off') return 'off';
@@ -2463,18 +2542,22 @@
   function renderPlanStrip() {
     var plan = planForView();
     var monthNum = calView.getMonth() + 1;
-    planStripLabel.textContent = (plan ? plan.monthLabel : (monthNum + '월')) + ' 특근계획';
+    var hasTable = planHasTable(plan);
+    var extra = planExtraOf(plan);
+    var onlyExtra = !!plan && !hasTable && !!extra;   /* 주말 특근표 없이 추가 연장만 있는 달 */
+    planStripLabel.textContent = (plan ? plan.monthLabel : (monthNum + '월')) + (extra ? ' 특근·가동계획' : ' 특근계획');
     var active = planActiveLine(plan);
     var isOff = active === 'off';
-    planFoldEl.classList.toggle('is-on', !!plan && !isOff);
+    planFoldEl.classList.toggle('is-on', !!plan && (!isOff || onlyExtra));
     planFoldEl.classList.toggle('is-unreg', !plan);
-    if (!plan) {
-      /* 미등록 달 — 칩·표 숨기고 빈 안내만 */
-      planStatusEl.textContent = '업데이트 전';
-      planStatusEl.className = 'plan-status is-unreg';
+    renderPlanExtra(plan);
+    if (!plan || !hasTable) {
+      /* 미등록 달 · 주말 특근표가 아직 없는 달(추가 연장만 있는 달 포함) — 칩·표 숨김 */
+      planStatusEl.textContent = !plan ? '업데이트 전' : (onlyExtra ? '추가 연장' : '전 7라인');
+      planStatusEl.className = 'plan-status' + (onlyExtra ? ' on' : ' is-unreg');
       planChipsEl.hidden = true;
       planMatrixEl.hidden = true;
-      planEmptyEl.hidden = false;
+      planEmptyEl.hidden = onlyExtra;
       planActionsEl.hidden = true;
       planEmptyTxt.textContent = monthNum + '월 특근계획 업데이트 전이에요';
       planChipsEl.innerHTML = '';
@@ -2501,7 +2584,7 @@
 
   function renderPlanMatrix() {
     var plan = planForView();
-    if (!plan) return;   // 미등록 달은 renderPlanStrip에서 빈 안내로 정리
+    if (!plan || !planHasTable(plan)) return;   // 미등록 달·특근표 없는 달은 renderPlanStrip에서 정리
     var active = planActiveLine(plan);
     /* 날짜가 7열인 달(10월)은 표 안쪽만 가로 스크롤 · 다른 달은 기존 100% 꽉 찬 표 유지 */
     var manyCols = plan.days.length > 5;
@@ -3517,6 +3600,17 @@
     dpMemoList.hidden = !rows;
   }
 
+  /* 월급날 금색 ₩ 코인 — 갤럭시·아이폰·PC 어디서 봐도 같은 인라인 SVG.
+     ₩ 글자도 폰트 대신 path로 그려 폰트 차이 없이 100% 똑같이 보인다. */
+  var PAY_COIN_GLYPH = 'M8.2 19.2 6 4.8H7.9L9 14.8L9.3 17.8H9.4L9.8 14.8L11.2 5.7H13L14.5 14.8L14.8 17.8H14.9L15.2 14.8L16.3 4.8H18.1L16 19.2H13.8L12.5 10.8L12.1 7.1H12L11.6 10.8L10.3 19.2ZM5.3 12.4V11.5L7.2 11.4H18.7V12.4Z';
+  function payCoinSvg(gid) {
+    return '<svg class="pay-coin" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+      + '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs>'
+      + '<circle cx="12" cy="12" r="10.5" fill="url(#' + gid + ')" stroke="#d97706" stroke-width="1.5"/>'
+      + '<path d="' + PAY_COIN_GLYPH + '" fill="#78350f" stroke="#78350f" stroke-width="0.5" stroke-linejoin="round"/>'
+      + '</svg>';
+  }
+
   function renderCalendar() {
     var y = calView.getFullYear(), m = calView.getMonth();
     calMonthEl.textContent = y + '년 ' + (m + 1) + '월';
@@ -3560,7 +3654,7 @@
         + (nAnn ? ', 기념일 ' + nAnn + '개' : '') + (nItem ? ', 일정 ' + nItem + '개' : '');
       html += '<button type="button" class="' + cls.join(' ') + '" data-date="' + key + '"'
         + (key === todayKey ? ' aria-current="date"' : '') + ' aria-label="' + esc(aria) + '">'
-        + '<span class="cal-num">' + d + '</span>'
+        + '<span class="cal-num">' + d + (isPay ? payCoinSvg('pcgCal') : '') + '</span>'
         + (hol ? '<span class="cal-hol">' + esc(holidayShortName(hol)) + '</span>'
             : '<span class="cal-hol" aria-hidden="true"></span>')
         + (planHit
