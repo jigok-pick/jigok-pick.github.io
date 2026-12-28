@@ -59,6 +59,7 @@
     --cal-leave-bg: #ecfdf5; --cal-leave-fg: #047857;
     --cal-extra-bg: #fef2f2; --cal-extra-fg: #dc2626;
     --anniv: #e11d48;
+    --pay: #0f766e;
     /* 특근계획 겹쳐보기 · 전체 특근표 */
     --plan-day: #3b82f6;        --plan-day-bg: #2563eb;  --plan-day-soft: #dbeafe;
     --plan-day-fg: #1d4ed8;     --plan-day-on: #ffffff;
@@ -103,6 +104,7 @@
     --cal-leave-bg: rgba(16, 185, 129, 0.15); --cal-leave-fg: #6ee7b7;
     --cal-extra-bg: rgba(239, 68, 68, 0.17);  --cal-extra-fg: #fca5a5;
     --anniv: #fb7185;
+    --pay: #5eead4;
     /* 특근계획 겹쳐보기 · 전체 특근표 (다크) */
     --plan-day: #60a5fa;        --plan-day-bg: #3b82f6;  --plan-day-soft: rgba(59, 130, 246, 0.24);
     --plan-day-fg: #bfdbfe;     --plan-day-on: #ffffff;
@@ -468,6 +470,13 @@
   /* 공휴일(빨간날) — 일요일과 같은 빨간색. 토요일(파랑)보다 우선한다. */
   .cal-cell.hol .cal-num { color: var(--sun); }
   .cal-hol { display: block; height: 9px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 8.5px; font-weight: 800; line-height: 9px; letter-spacing: -0.2px; color: var(--sun); }
+  /* 월급날 — 휴일이 아닌 영업일이라 .cal-hol 자리가 비어 있다. 그 자리에 청록색 '월급' */
+  .cal-hol.cal-pay { color: var(--pay); }
+  /* 휴일 라벨과 월급날이 같은 칸에 오는 날 (예: 2027-08-05 회사 하기휴가 + 월급날) — 4줄로 압축해 겹침 없이 */
+  .cal-pay-row { display: block; height: 9px; line-height: 9px; font-size: 8.5px; font-weight: 800; letter-spacing: -0.2px; color: var(--pay); }
+  .cal-cell.pay-hol { padding: 2px 0 0; gap: 1px; }
+  .cal-cell.pay-hol .cal-num { line-height: 1.05; }
+  .cal-cell.pay-hol .cal-sh { height: 9px; line-height: 9px; }
   /* 오늘: 칸 배경 대신 숫자 아래 얇은 브랜드 밑줄 (선택 테두리·틴트와 구분) */
   .cal-cell.today .cal-num { font-weight: 800; text-decoration: underline; text-decoration-color: var(--brand); text-decoration-thickness: 1.5px; text-underline-offset: 2px; }
   .cal-cell.selected { border-color: var(--brand); box-shadow: inset 0 0 0 1px var(--brand); }
@@ -501,6 +510,8 @@
   .dp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
   .dp-head b { font-size: 14.5px; font-weight: 800; min-width: 0; }
   .dp-hol { color: var(--sun); font-weight: 800; }
+  .dp-pay { color: var(--pay); font-weight: 800; }
+  .dp-pay small { font-size: 11px; font-weight: 700; color: var(--muted); }
   .dp-head-r { display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; }
   .dp-now {
     font-size: 11.5px;
@@ -2704,29 +2715,36 @@
     '2028-10-09': '한글날',
     '2028-12-25': '성탄절'
   };
-  /* 회사 휴일(빨간날) — 2027년 회사 연간 달력 사진 기준.
+  /* 회사 휴일(빨간날) — 2027년 회사 연간 달력 사진 + 단체협약 제60조(유급휴일)·제66조(휴일중복처리) 기준.
      법정 공휴일이 아닌 회사 휴일이라 KR_HOLIDAYS와 분리해 두고 holidayOf()에서 함께 조회한다.
+     - 1/2 신정 2일(1/1, 2), 9/17 추석 연휴 넷째 날(음력 8/17)
+     - 2/10 설날 연휴가 주휴일(일요일)과 겹쳐 제66조에 따라 익일을 유급휴일로 한 날
      2026년은 회사 휴일 자료가 없어 비워 둔다. */
   var COMPANY_HOLIDAYS = {
     /* 2027 */
-    '2027-05-28': '창립기념일',
-    '2027-07-15': '지곡 노동조합 창립기념일',
+    '2027-01-02': '신정 연휴',
+    '2027-02-10': '설날 연휴(주휴 중복)',
+    '2027-05-28': '회사 창립기념일',
+    '2027-07-15': '노동조합 창립기념일',
     '2027-08-02': '서산공장 하기휴가',
     '2027-08-03': '서산공장 하기휴가',
     '2027-08-04': '서산공장 하기휴가',
     '2027-08-05': '서산공장 하기휴가',
-    '2027-08-06': '서산공장 하기휴가'
+    '2027-08-06': '서산공장 하기휴가',
+    '2027-09-17': '추석 연휴'
   };
   /* 달력 칸에 넣는 아주 작은 이름 — 390px 7칸 그리드(칸 폭 ≈45px)에서 넘치지 않게 2~4글자 */
   var KR_HOLIDAY_SHORT = {
     '설날 연휴': '설연휴',
+    '설날 연휴(주휴 중복)': '설연휴',
+    '신정 연휴': '신정연휴',
     '추석 연휴': '추석연휴',
     '부처님오신날': '부처님',
     '전국동시지방선거': '선거일',
     '국회의원선거': '선거일',
     '추석·개천절': '추석',
-    '창립기념일': '창립일',
-    '지곡 노동조합 창립기념일': '지곡노조',
+    '회사 창립기념일': '창립일',
+    '노동조합 창립기념일': '노조창립',
     '서산공장 하기휴가': '하기휴가'
   };
   function holidayShortName(name) {
@@ -2739,6 +2757,43 @@
     dt = dt || parseYmd(key);
     var dow = dt.getDay();
     return dow === 0 || dow === 6 || !!holidayOf(key);
+  }
+
+  /* 월급날 — 단체협약 제52조(임금지급, 기술직 사원 매월 5일):
+     지급일이 관공서 휴일·토요일이면 그 전일(직전 영업일)에 지급하는 것이 원칙이고,
+     단 지급일(5일) 포함 이전 휴무/휴일일수가 연속 3일 이상이면 익일(다음 영업일)에 지급한다.
+     여기서 휴일은 은행 영업일 기준이라 법정 공휴일(KR_HOLIDAYS)과 토·일만 본다 —
+     회사 휴일(COMPANY_HOLIDAYS: 하기휴가·창립기념일·노조창립기념일 등)은 월급 지급일을 미루지 않는다. */
+  function isBankOffDay(dt) {
+    var dow = dt.getDay();
+    return dow === 0 || dow === 6 || !!KR_HOLIDAYS[ymd(dt)];
+  }
+  var PAYDAY_CACHE = {};
+  function paydayInfo(year, month) {
+    var mk = year + '-' + pad2(month);
+    if (PAYDAY_CACHE[mk]) return PAYDAY_CACHE[mk];
+    var base = new Date(year, month - 1, 5);
+    var info = { key: ymd(base), shifted: '' };
+    if (isBankOffDay(base)) {
+      var run = 0, d = new Date(base.getTime());
+      while (isBankOffDay(d)) { run += 1; d.setDate(d.getDate() - 1); }
+      var p = new Date(base.getTime());
+      if (run >= 3) {
+        do { p.setDate(p.getDate() + 1); } while (isBankOffDay(p));
+        info = { key: ymd(p), shifted: 'next' };
+      } else {
+        do { p.setDate(p.getDate() - 1); } while (isBankOffDay(p));
+        info = { key: ymd(p), shifted: 'prev' };
+      }
+    }
+    PAYDAY_CACHE[mk] = info;
+    return info;
+  }
+  function paydayOf(year, month) { return paydayInfo(year, month).key; }
+  function paydayNote(info) {
+    if (info.shifted === 'prev') return '원래 5일 · 휴일 전일';
+    if (info.shifted === 'next') return '원래 5일 · 연속휴일 익일';
+    return '';
   }
 
   /* 근무조 규칙 배열 — A조·B조는 주차 패리티로 주간↔밤 근무 교대, C조는 주간 고정.
@@ -3352,8 +3407,11 @@
     var ovr = overrideShiftOf(selDate);
     var eff = ovr || base;
     var hol = holidayOf(selDate);
+    var pay = paydayInfo(yy, mm);
+    var payNote = pay.key === selDate ? paydayNote(pay) : '';
     dpDate.innerHTML = esc(mm + '월 ' + dd + '일 (' + WEEKDAYS[dt.getDay()] + ')')
-      + (hol ? ' <span class="dp-hol">· ' + esc(hol) + '</span>' : '');
+      + (hol ? ' <span class="dp-hol">· ' + esc(hol) + '</span>' : '')
+      + (pay.key === selDate ? ' <span class="dp-pay">· 월급날' + (payNote ? ' <small>(' + esc(payNote) + ')</small>' : '') + '</span>' : '');
     if (ovr) {
       var ovrLabel = ovr === 'extra' ? extraKindLabel(extraKindOf(selDate, dt, rec)) : SHIFT_LABEL[ovr];
       dpNow.textContent = '직접 수정: ' + ovrLabel + (base ? ' (기본 ' + SHIFT_LABEL[base] + ')' : '');
@@ -3410,6 +3468,7 @@
     calMonthEl.textContent = y + '년 ' + (m + 1) + '월';
     var firstDow = new Date(y, m, 1).getDay();
     var daysInMonth = new Date(y, m + 1, 0).getDate();
+    var payAt = paydayInfo(y, m + 1);
     var html = '';
     for (var w = 0; w < 7; w++) {
       html += '<span class="cal-wd' + (w === 0 ? ' sun' : (w === 6 ? ' sat' : '')) + '">' + WEEKDAYS[w] + '</span>';
@@ -3425,6 +3484,8 @@
       var effKind = eff === 'extra' ? extraKindOf(key, dt, rec) : '';
       var shLabel = eff ? (eff === 'extra' ? extraKindLabel(effKind) : SHIFT_LABEL[eff]) : '';
       var hol = holidayOf(key);
+      var isPay = payAt.key === key;   /* 이 달의 월급날 (paydayInfo) */
+      var payNote = isPay ? paydayNote(payAt) : '';
       var nItem = itemsOf(key).length;
       var nAnn = annivItemsOf(key).length;
       var planHit = planOverlayOn(key);   // 특근계획 겹쳐보기 ('day' | 'both' | '')
@@ -3432,6 +3493,8 @@
       if (dow === 0) cls.push('sun');
       if (dow === 6) cls.push('sat');
       if (hol) cls.push('hol');
+      if (isPay) cls.push('payday');
+      if (isPay && hol) cls.push('pay-hol');
       if (eff) cls.push('sh-' + eff);
       if (key === todayKey) cls.push('today');
       if (key === selDate) cls.push('selected');
@@ -3439,13 +3502,15 @@
       if (nItem) cls.push('has-memo');
       if (nAnn) cls.push('has-anniv');
       if (planHit) { cls.push('plan-hit'); cls.push('plan-' + planHit); }
-      var aria = (m + 1) + '월 ' + d + '일 (' + WEEKDAYS[dow] + ')' + (hol ? ', ' + hol : '') + (shLabel ? ', ' + shLabel : '') + (ovr ? ' (직접 수정)' : '')
+      var aria = (m + 1) + '월 ' + d + '일 (' + WEEKDAYS[dow] + ')' + (hol ? ', ' + hol : '') + (isPay ? ', 월급날' + (payNote ? ' (' + payNote + ')' : '') : '') + (shLabel ? ', ' + shLabel : '') + (ovr ? ' (직접 수정)' : '')
         + (planHit ? ', 특근계획 ' + planLine + ' ' + (planHit === 'both' ? '주간+야간' : '주간') : '')
         + (nAnn ? ', 기념일 ' + nAnn + '개' : '') + (nItem ? ', 일정 ' + nItem + '개' : '');
       html += '<button type="button" class="' + cls.join(' ') + '" data-date="' + key + '"'
         + (key === todayKey ? ' aria-current="date"' : '') + ' aria-label="' + esc(aria) + '">'
         + '<span class="cal-num">' + d + '</span>'
-        + (hol ? '<span class="cal-hol">' + esc(holidayShortName(hol)) + '</span>' : '<span class="cal-hol" aria-hidden="true"></span>')
+        + (hol ? '<span class="cal-hol">' + esc(holidayShortName(hol)) + '</span>'
+            : (isPay ? '<span class="cal-hol cal-pay">월급</span>' : '<span class="cal-hol" aria-hidden="true"></span>'))
+        + (isPay && hol ? '<span class="cal-pay-row">월급</span>' : '')
         + (planHit
             ? '<span class="cal-plan-b is-' + planHit + '" aria-hidden="true">' + (planHit === 'both' ? '주+야' : '주') + '</span>'
             : (shLabel ? '<span class="cal-sh sh-' + eff + (ovr ? ' is-ovr' : '') + '" aria-hidden="true">' + SHIFT_SHORT[eff] + (eff === 'extra' ? '<small class="cal-ex-k">' + extraKindShort(effKind) + '</small>' : '') + '</span>' : '<span class="cal-sh-empty" aria-hidden="true"></span>'))
