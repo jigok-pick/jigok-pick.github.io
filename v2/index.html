@@ -892,6 +892,28 @@
   .al-count-l { font-size: 11px; font-weight: 700; color: var(--muted); white-space: nowrap; }
   .al-count b { margin-left: auto; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
   .al-count-u { font-size: 10.5px; font-weight: 700; color: var(--muted); }
+  /* 2공장 2직 연장(01:25) 체크 토글 — 켜면 특근(야) 1일 기본에 연장 +1h · 심야 +1h 자동 반영 */
+  .al-p2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--card-sub);
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+  }
+  .al-p2[hidden] { display: none; }
+  .al-p2 input[type="checkbox"] { flex: 0 0 auto; width: 16px; height: 16px; margin: 0; accent-color: var(--brand); cursor: pointer; }
+  .al-p2-txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .al-p2-txt b { font-size: 12px; font-weight: 800; line-height: 1.3; color: var(--text); }
+  .al-p2-txt small { font-size: 10px; font-weight: 600; line-height: 1.3; color: var(--muted); word-break: keep-all; }
+  .al-p2:has(input:checked) { border-color: var(--brand); background: var(--brand-soft); }
+  .al-p2:has(input:checked) b { color: var(--brand-text); }
+  .al-p2:has(input:focus-visible) { outline: 2px solid var(--brand); outline-offset: 1px; }
   .al-lbl { font-size: 10.5px; font-weight: 700; line-height: 1.3; color: var(--muted); }
   .al-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
   .al-inwrap {
@@ -1518,6 +1540,14 @@
         <div class="al-counts">
           <div class="al-count"><span class="al-count-l">이 달 특근</span><b id="alExtraDays">0</b><span class="al-count-u">일</span></div>
         </div>
+        <!-- 2공장 2직 연장 (01:25) — 체크하면 특근(야) 1일 기본에 연장 +1h · 심야 +1h 자동 반영 (기본 꺼짐 · 내 폰에만 저장) -->
+        <label class="al-p2" for="alP2Ext">
+          <input type="checkbox" id="alP2Ext" autocomplete="off">
+          <span class="al-p2-txt">
+            <b>2공장 2직 연장 (01:25)</b>
+            <small>특근(야) +연장 1h · +심야 1h (1/4~3/31)</small>
+          </span>
+        </label>
         <!-- 이 달 합계 (자동 합산 · 읽기 전용) — 특근 기본 · 특근연장 · 심야(특근(야)·특근(심) 합계) 3칸 -->
         <div class="al-per">
           <p class="al-per-cap">이 달 합계</p>
@@ -3404,12 +3434,13 @@
     if (effectiveShiftOf(selDate, dt) !== 'extra') return null;
     var rec = shifts[selDate] || {};
     var base = (rec.ex != null && isFinite(Number(rec.ex))) ? clampH(rec.ex, 24) : EX_BASE_DEFAULT;
-    var ext = (rec.eo != null && isFinite(Number(rec.eo))) ? clampH(rec.eo, 24) : EX_OT_DEFAULT;
     var kind = extraKindOf(selDate, dt, rec);
+    /* 연장 기본값 — '2공장 2직 연장(01:25)' 토글 ON 시 특근(야)만 +1h(1.08h).
+       날짜 팝업에서 직접 고친 값(override)이 있으면 그 값을 그대로 존중한다 */
+    var ext = exOtEffective(rec, kind);
     var isAuto = !isExtraKind(rec.ek);
-    /* 특근(야)는 야간조 1일 심야시간(2.25h), 특근(심)은 심야조 1일 심야시간(7h), 특근(주)는 0 */
-    var nh = kind === 'deep' ? ALLOW_DEFAULT_DEEP
-      : (kind === 'night' ? ALLOW_DEFAULT_NIGHT : 0);
+    /* 특근(야)는 야간조 1일 심야시간(2.25h → 토글 ON 시 3.25h), 특근(심)은 7h, 특근(주)는 0 */
+    var nh = exNightDefaultFor(kind);
     return { base: base, ext: ext, kind: kind, auto: isAuto, nightH: nh };
   }
 
@@ -3468,7 +3499,7 @@
       var rec = shifts[selDate] || {};
       if (rec.s !== 'extra') return;
       if (field === 'ex') el.value = plainNum(rec.ex != null ? clampH(rec.ex, 24) : EX_BASE_DEFAULT);
-      else el.value = plainNum(rec.eo != null ? clampH(rec.eo, 24) : EX_OT_DEFAULT);
+      else el.value = plainNum(exOtEffective(rec, extraKindOf(selDate, parseYmd(selDate), rec)));
       renderDayExtra();
       calcAllowance();
     });
@@ -3800,7 +3831,7 @@
       shifts[selDate] = rc;
       saveShifts();
       renderCalendar();
-      toast('빨간날 · ' + extraKindLabel(key) + ' 자동 적용 · 기본 ' + plainNum(rc.ex) + 'h · 연장 ' + fmtHours(rc.eo) + 'h');
+      toast('빨간날 · ' + extraKindLabel(key) + ' 자동 적용 · 기본 ' + plainNum(rc.ex) + 'h · 연장 ' + fmtHours(exOtDefaultFor(key)) + 'h');
       return;
     }
     var rec = {};
@@ -3830,7 +3861,8 @@
     saveShifts();
     renderCalendar();
     if (key === 'extra') {
-      toast(extraKindLabel(extraKindOf(selDate, dt, rec)) + ' 자동 적용 · 기본 ' + plainNum(rec.ex) + 'h · 연장 ' + fmtHours(rec.eo) + 'h');
+      var exKind = extraKindOf(selDate, dt, rec);
+      toast(extraKindLabel(exKind) + ' 자동 적용 · 기본 ' + plainNum(rec.ex) + 'h · 연장 ' + fmtHours(exOtEffective(rec, exKind)) + 'h');
     } else {
       toast(SHIFT_LABEL[key] + '로 수정 · 이 날만 적용했어요');
     }
@@ -3953,8 +3985,36 @@
   var ALLOW_OPEN_KEY = 'jigok_v2_allow_open_v1';  // 펼침('1')/접힘('0'), 기본 접힘
   var ALLOW_DEFAULT_NIGHT = 2.25;   // 야간조 1일 심야가산 시간 (22:00~06:00)
   var ALLOW_DEFAULT_DEEP = 7.0;     // 심야조 1일 심야가산 시간 (22:00~06:00 · 휴게 20분·중식 40분 제외)
+  /* 2공장 2직 연장 (01:25) 체크 토글 — 켜면 특근(야) 1일 기본에 연장 +1.0h(2.0배) · 심야 +1.0h(0.5배) 자동 반영 */
+  var P2_EXT_KEY = 'jigok_v2_p2ext_v1';   // '1' = 켜짐, 그 밖 = 꺼짐 (기본 꺼짐)
+  var P2_EXT_H = 1.0;      // 특근(야) 1일 추가 연장 (h)
+  var P2_NIGHT_H = 1.0;    // 특근(야) 1일 추가 심야가산 (h)
+  var p2ExtOn = false;
+  (function loadP2Ext() {
+    try { p2ExtOn = localStorage.getItem(P2_EXT_KEY) === '1'; } catch (e) {}
+  })();
+  /* 특근(야) 기본 연장 — 토글 ON 시 0.08h + 1.0h = 1.08h (특근(주)·특근(심)은 그대로 0.08h) */
+  function exOtDefaultFor(kind) {
+    return EX_OT_DEFAULT + ((p2ExtOn && kind === 'night') ? P2_EXT_H : 0);
+  }
+  /* 특근(야) 기본 심야가산 — 토글 ON 시 2.25h + 1.0h = 3.25h (특근(심) 7h·특근(주) 0은 그대로) */
+  function exNightDefaultFor(kind) {
+    if (kind === 'deep') return ALLOW_DEFAULT_DEEP;
+    if (kind === 'night') return ALLOW_DEFAULT_NIGHT + (p2ExtOn ? P2_NIGHT_H : 0);
+    return 0;
+  }
+  /* 날짜 팝업에서 연장 시간을 직접 고친 경우(기본 0.08h와 다른 저장값)만 수동 입력(override)으로 본다.
+     기록을 만들 때 저장된 기본값 0.08h는 override로 치지 않아 토글 ON 시 1.08h가 그대로 반영된다 */
+  function exOtIsManual(rec) {
+    if (!rec || rec.eo == null || !isFinite(Number(rec.eo))) return false;
+    return Math.abs(clampH(rec.eo, 24) - EX_OT_DEFAULT) > 1e-9;
+  }
+  function exOtEffective(rec, kind) {
+    return exOtIsManual(rec) ? clampH(rec.eo, 24) : exOtDefaultFor(kind);
+  }
   var allowToggleBtn = document.getElementById('allowToggle');
   var allowPanel = document.getElementById('allowPanel');
+  var alP2Ext = document.getElementById('alP2Ext');
   var alExtraDays = document.getElementById('alExtraDays');
   var alRate = document.getElementById('alRate');
   var alBaseRate = document.getElementById('alBaseRate');
@@ -4076,7 +4136,7 @@
       else if (kd === 'night') nightDays += 1;
       else dayDays += 1;
       baseH += (rec.ex != null && isFinite(Number(rec.ex))) ? clampH(rec.ex, 24) : defaultBase;
-      extH += (rec.eo != null && isFinite(Number(rec.eo))) ? clampH(rec.eo, 24) : EX_OT_DEFAULT;
+      extH += exOtEffective(rec, kd);
     });
     return { days: days, dayDays: dayDays, nightDays: nightDays, deepDays: deepDays, baseH: baseH, extH: extH };
   }
@@ -4101,7 +4161,7 @@
       alOtExt.readOnly = true;
       alOtExt.value = plainNum(extTotal);
       alExtNote.hidden = false;
-      alExtNote.textContent = '달력에 기록된 특근 ' + extraDays + '일의 연장 시간(' + fmtHours(extTotal) + 'h · 1일 기본 0.08h)을 자동 합산했어요';
+      alExtNote.textContent = '달력에 기록된 특근 ' + extraDays + '일의 연장 시간(' + fmtHours(extTotal) + 'h · 1일 기본 ' + (p2ExtOn ? '특근(야) ' + fmtHours(EX_OT_DEFAULT + P2_EXT_H) + 'h · 그 외 0.08h' : '0.08h') + ')을 자동 합산했어요';
     } else {
       if (extAutoOn) alOtExt.value = allow.otExt;
       extTotal = clampH(alOtExt.value, 744);
@@ -4117,7 +4177,7 @@
     alAmtExt.textContent = fmtWon(amtExt);
 
     /* 심야가산 0.5배 — 달력에 찍힌 특근(야)·특근(심) 일수만 자동 계산 (평일 야간·심야는 제외) */
-    var nightH = ALLOW_DEFAULT_NIGHT;
+    var nightH = exNightDefaultFor('night');
     var deepH = ALLOW_DEFAULT_DEEP;
     var nbItems = [
       { row: alNbExNight, h: alNbExNightH, days: ex.nightDays, per: nightH },
@@ -4276,6 +4336,16 @@
   allowToggleBtn.addEventListener('click', function () {
     applyAllowPanel(allowPanel.hidden, true);
   });
+
+  /* 2공장 2직 연장 체크 — 내 폰에만 저장하고 특근수당·날짜 패널 금액을 바로 다시 계산 */
+  if (alP2Ext) {
+    alP2Ext.checked = p2ExtOn;
+    alP2Ext.addEventListener('change', function () {
+      p2ExtOn = !!alP2Ext.checked;
+      try { localStorage.setItem(P2_EXT_KEY, p2ExtOn ? '1' : '0'); } catch (e) {}
+      calcAllowance();
+    });
+  }
 
   syncAllowInputs();
   syncAllowSumInputs();
