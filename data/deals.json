@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-27T10:55:00+09:00",
- "updatedLabel": "2026년 12월 27일 · 쿠팡 인기 핫딜",
+ "updated": "2026-12-28T11:05:00+09:00",
+ "updatedLabel": "2026년 12월 28일 · 쿠팡 인기 핫딜",
  "disclosure": "이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
- "source": "쿠팡파트너스 상품검색 · 2026-12-27 오전 자체 큐레이션 신규 16건 반영",
+ "source": "쿠팡파트너스 상품검색 · 2026-12-28 오전 자체 큐레이션 신규 16건 반영",
  "items": [
   {
    "cat": "beauty",
@@ -5249,6 +5249,259 @@
    "link": "https://link.coupang.com/a/jNFlLovAlw",
    "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/da20/505309fe62ecb6f8cedd559bcaf6f9acfe21616612458812ee9a9706bd3e.jpg",
    "addedDate": "2026-12-27"
+  },
+  {
+   "cat": "beauty",
+   "emoji": "🧴",
+   "name": "아이오페 맨 올데이 퍼펙트 올인원, 120ml, 1개",
+   "features": [
+    "120ml",
+    "남성 올인원",
+    "상품평 48,608"
+   ],
+   "price": 15600,
+   "original": 38000,
+   "discount": 58,
+   "link": "https://link.coupang.com/a/jPqB3GeZNc",
+   "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/6ff6/6d72abefae68b78eae2f17909ef5874ea6d96f156d516bee6b24fd8c8078.jpg",
+   "addedDate": "2026-12-28"
+  },
+  {
+   "cat": "health",
+   "emoji": "💊",
+   "name": "커클랜드시그니춰 글루코사민 HCI 1500mg MSM 타블렛, 375정, 1개",
+   "features": [
+    "375정",
+    "글루코사민 1500mg + MSM",
+    "상품평 1,138"
+   ],
+   "price": 22250,
+   "original": 27670,
+   "discount": 20,
+   "link": "https://link.coupang.com/a/jPqCdcKuDk",
+   "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/a333/9dc9ba9167edb0c3b3a01db319122da5d56ca0a15768fabe0106c98c4d26.png",
+   "addedDate": "2026-12-28"
+  },
+  {
+   "cat": "beauty",
+   "emoji": "🪒",
+   "name": "필립스 3000X 시리즈 전기면도기, X3001/00, 딥 블랙",
+   "features": [
+    "X3001/00 · 딥 블랙",
+    "전기면도기",
+    "상품평 1,946"
+   ],
+   "price": 49000,
+   "original": 57620,
+   "discount": 15,
+   "link": "https://link.coupang.com/a/jPqB3rEQY8",
+   "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/86e7/775d4858b097da234b2e92cb01503d73735f3fd5114c643f77e860ebea8f.jpg",
+   "addedDate": "2026-12-28"
+  },
+  {
+   "cat": "appliance",
+   "emoji": "🦷",
+   "name": "필립스 소닉케어 무선 파워플로서 3000 구강세정기 HX3826/33",
+   "features": [
+    "HX3826/33",
+    "무선 구강세정기",
+    "상품평 4,007"
+   ],
+   "price": 81190,
+   "original": 94640,
+   "discount": 14,
+   "link": "https://link.coupang.com/a/jPqB2HoeMC",
+   "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/752692871687184-9f9f2147-92a1-4212-8df3-3be8b03c62d4.jpg",
+   "addedDate": "2026-12-28"
+  },
+  {
+   "cat": "appliance",
+   "emoji": "🔥",
+   "name": "신일 전기 석영관 히터",
+   "features": [
+    "석영관 히터",
+    "상품평 10,618"
+   ],
+   "price": 19900,
+   "original": 22790,
+   "discount": 13,
+   "link": "https://link.coupang.com/a/jPqCcOQFgG",
+   "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/873688261973204-02c72f9d-40d1-430c-9f75-f39dfffe9ffe.jpg",
+   "addedDate": "2026-12-28"
+  },
+  {
+   "cat": "beauty",
+   "emoji": "🪒",
+   "name": "질레트 프로쉴드 면도날, 4개입",
+   "features": [
+    "4개입 리필",
+    "프로쉴드 면도날",
+    "상품평 55,642"
+   ],
+   "price": 17490,
+   "original": 19490,
+   "discount": 10,
+   "link": "https://link.coupang.com/a/jPqB3ykxZ6",
+   "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/355542614502682-3e0fbf52-072c-46ed-a1de-f2b4fb63219e.jpg",
+   "addedDate": "2026-12-28"
+  },
+  {
+   "cat": "living",
+   "emoji": "🚗",
+   "name": "소낙스 더 뷰 에탄올 워셔액, 2L, 2개",
+   "features": [
+    "2L × 2개",
+    "에탄올 워셔액",
+    "상품평 22,707"
+   ],
+   "price": 10160,
+   "original": 11270,
+   "discount": 10,
+   "link": "https://link.coupang.com/a/jPqB2UgMOi",
+   "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/81427147476358-f9387dd9-435a-4532-a17e-99e996353df1.png",
+   "addedDate": "2026-12-28"
+  },
+  {
+   "cat": "living",
+   "emoji": "♨️",
+   "name": "마이핫 보온대 160g, 30개",
+   "features": [
+    "160g × 30개",
+    "개당 680원",
+    "상품평 4,578"
+   ],
+   "price": 20400,
+   "original": 22500,
+   "discount": 9,
+   "link": "https://link.coupang.com/a/jPqB22fSiO",
+   "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/3332/f36a883cf6fdafd9210093ab546bc24a8c27f0d229889f24a3f4b774a872.jpg",
+   "addedDate": "2026-12-28"
+  },
+  {
+   "cat": "health",
+   "emoji": "💊",
+   "name": "솔가 마그네슘 비타민 B6 포함 타블렛, 100정, 1개",
+   "features": [
+    "100정",
+    "마그네슘 + 비타민 B6",
+    "상품평 17,450"
+   ],
+   "price": 8870,
+   "original": 0,
+   "discount": 0,
+   "link": "https://link.coupang.com/a/jPqCcYl6Fo",
+   "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/f9ad/1fc72385b545a51816e192699cbca39a3c3a8f0e8377d563b7649cbc5bcc.png",
+   "addedDate": "2026-12-28"
+  },
+  {
+   "cat": "appliance",
+   "emoji": "☕",
+   "name": "돌체구스토 지니오S 캡슐 커피머신 스타벅스 앳홈 팩, 1161, 쉐어블랙",
+   "features": [
+    "지니오S · 스타벅스 캡슐 포함",
+    "캡슐 커피머신",
+    "상품평 5,764"
+   ],
+   "price": 107000,
+   "original": 0,
+   "discount": 0,
+   "link": "https://link.coupang.com/a/jPqB2l1amq",
+   "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/326752911745962-ca1e06c7-b77e-4cde-aa3b-5734fc0444b3.jpg",
+   "addedDate": "2026-12-28"
+  },
+  {
+   "cat": "living",
+   "emoji": "🍶",
+   "name": "락앤락 아웃도어 보온병, 1.5L, 아이보리",
+   "features": [
+    "1.5L",
+    "아웃도어 보온병",
+    "상품평 5,226"
+   ],
+   "price": 32780,
+   "original": 0,
+   "discount": 0,
+   "link": "https://link.coupang.com/a/jPqB3lwhiu",
+   "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/1025_amir_coupang_oct_80k/8bec/814fc7612120b1af0428fb6ab4d06e01cebc6eefb9f33e07ab6fe6168cfa.jpg",
+   "addedDate": "2026-12-28"
+  },
+  {
+   "cat": "appliance",
+   "emoji": "🪥",
+   "name": "오랄비 DB5 배터리 전동칫솔, 3750, 화이트",
+   "features": [
+    "DB5 · 배터리식",
+    "전동칫솔",
+    "상품평 2,200"
+   ],
+   "price": 12890,
+   "original": 0,
+   "discount": 0,
+   "link": "https://link.coupang.com/a/jPqB3DdfEq",
+   "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2025/04/04/18/3/1f8afdc1-c087-4962-8659-aa08484f2be8.jpg",
+   "addedDate": "2026-12-28"
+  },
+  {
+   "cat": "living",
+   "emoji": "📹",
+   "name": "아이리버 2채널 FHD+FHD 고화질 차량용 2채널 블랙박스 FF2 WiFi 스마트폰 연동지원",
+   "features": [
+    "FHD+FHD 2채널",
+    "FF2 WiFi",
+    "상품평 1,377"
+   ],
+   "price": 113050,
+   "original": 0,
+   "discount": 0,
+   "link": "https://link.coupang.com/a/jPqB2wjSH6",
+   "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/ddcb/a57ab459daf61d6dfc764d33921a7a12492215d03094c73f8e34364f7aaa.jpg",
+   "addedDate": "2026-12-28"
+  },
+  {
+   "cat": "appliance",
+   "emoji": "🔧",
+   "name": "디월트 브러쉬리스 임팩트 드라이버 베어툴 20V 맥스 XR BL DCF845N-KR",
+   "features": [
+    "20V MAX XR",
+    "브러쉬리스 임팩트 드라이버",
+    "상품평 410"
+   ],
+   "price": 95000,
+   "original": 0,
+   "discount": 0,
+   "link": "https://link.coupang.com/a/jPqB2LvxC0",
+   "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/0c5e/856299e6b4da2e4e26437b9358312a8b457c12412af4ec41539e3506080f.jpg",
+   "addedDate": "2026-12-28"
+  },
+  {
+   "cat": "health",
+   "emoji": "💊",
+   "name": "닥터스베스트 하이 앱솔션 CoQ10 100mg 소프트젤",
+   "features": [
+    "CoQ10 100mg",
+    "소프트젤"
+   ],
+   "price": 20380,
+   "original": 0,
+   "discount": 0,
+   "link": "https://link.coupang.com/a/jPqCdqQAQC",
+   "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/df8d/12477fd593d699d14dd20dabe669424162a6035ac98cc047b9ef2c491699.png",
+   "addedDate": "2026-12-28"
+  },
+  {
+   "cat": "health",
+   "emoji": "💊",
+   "name": "아이클리어 루테인, 30정, 6개",
+   "features": [
+    "30정 × 6개",
+    "1정당 139원"
+   ],
+   "price": 25080,
+   "original": 0,
+   "discount": 0,
+   "link": "https://link.coupang.com/a/jPqCdBn4vI",
+   "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/1447372135383372-6b81e449-0d00-4eea-8ae4-7588cacec53d.jpg",
+   "addedDate": "2026-12-28"
   }
  ]
 }
