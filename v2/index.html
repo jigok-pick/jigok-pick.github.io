@@ -2704,6 +2704,19 @@
     '2028-10-09': '한글날',
     '2028-12-25': '성탄절'
   };
+  /* 회사 휴일(빨간날) — 2027년 회사 연간 달력 사진 기준.
+     법정 공휴일이 아닌 회사 휴일이라 KR_HOLIDAYS와 분리해 두고 holidayOf()에서 함께 조회한다.
+     2026년은 회사 휴일 자료가 없어 비워 둔다. */
+  var COMPANY_HOLIDAYS = {
+    /* 2027 */
+    '2027-05-28': '창립기념일',
+    '2027-07-15': '지곡 노동조합 창립기념일',
+    '2027-08-02': '서산공장 하기휴가',
+    '2027-08-03': '서산공장 하기휴가',
+    '2027-08-04': '서산공장 하기휴가',
+    '2027-08-05': '서산공장 하기휴가',
+    '2027-08-06': '서산공장 하기휴가'
+  };
   /* 달력 칸에 넣는 아주 작은 이름 — 390px 7칸 그리드(칸 폭 ≈45px)에서 넘치지 않게 2~4글자 */
   var KR_HOLIDAY_SHORT = {
     '설날 연휴': '설연휴',
@@ -2711,14 +2724,17 @@
     '부처님오신날': '부처님',
     '전국동시지방선거': '선거일',
     '국회의원선거': '선거일',
-    '추석·개천절': '추석'
+    '추석·개천절': '추석',
+    '창립기념일': '창립일',
+    '지곡 노동조합 창립기념일': '지곡노조',
+    '서산공장 하기휴가': '하기휴가'
   };
   function holidayShortName(name) {
     if (/^대체공휴일\(/.test(name)) return '대체';
     return KR_HOLIDAY_SHORT[name] || name;
   }
-  function holidayOf(key) { return KR_HOLIDAYS[key] || ''; }
-  /* 빨간날 = 토요일 · 일요일 · 한국 공휴일 (이 날의 주간·야간·심야는 자동으로 특근(주/야/심) 처리) */
+  function holidayOf(key) { return KR_HOLIDAYS[key] || COMPANY_HOLIDAYS[key] || ''; }
+  /* 빨간날 = 토요일 · 일요일 · 공휴일·회사 휴일 (이 날의 주간·야간·심야는 자동으로 특근(주/야/심) 처리) */
   function isRedDay(key, dt) {
     dt = dt || parseYmd(key);
     var dow = dt.getDay();
@@ -3335,7 +3351,7 @@
     var base = baseShiftFor(dt);
     var ovr = overrideShiftOf(selDate);
     var eff = ovr || base;
-    var hol = KR_HOLIDAYS[selDate] || '';
+    var hol = holidayOf(selDate);
     dpDate.innerHTML = esc(mm + '월 ' + dd + '일 (' + WEEKDAYS[dt.getDay()] + ')')
       + (hol ? ' <span class="dp-hol">· ' + esc(hol) + '</span>' : '');
     if (ovr) {
@@ -3408,7 +3424,7 @@
       var eff = ovr || baseShiftFor(dt);
       var effKind = eff === 'extra' ? extraKindOf(key, dt, rec) : '';
       var shLabel = eff ? (eff === 'extra' ? extraKindLabel(effKind) : SHIFT_LABEL[eff]) : '';
-      var hol = KR_HOLIDAYS[key] || '';
+      var hol = holidayOf(key);
       var nItem = itemsOf(key).length;
       var nAnn = annivItemsOf(key).length;
       var planHit = planOverlayOn(key);   // 특근계획 겹쳐보기 ('day' | 'both' | '')
