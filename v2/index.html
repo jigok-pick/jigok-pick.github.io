@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="googlebot" content="noindex, nofollow, noarchive">
-<meta name="copyright" content="© 2026 jigok-pick (jigok-pick.github.io). All rights reserved.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.open-meteo.com https://api.signal.bz; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="copyright" content="© 2026–2027 jigok-pick (jigok-pick.github.io). All rights reserved.">
 <meta name="theme-color" content="#0f4c81" id="metaTheme">
 <meta name="description" content="지곡픽 v2 (미리보기) — 직원 전용 테스트 페이지. 검색에 노출되지 않아요.">
 <title>지곡픽 v2 (미리보기) · 테스트 전용</title>
@@ -1362,7 +1364,7 @@
       </div>
       <div class="cal-nav">
         <button type="button" id="calPrev" aria-label="이전 달">◀</button>
-        <strong class="cal-month" id="calMonth">2026년 12월</strong>
+        <strong class="cal-month" id="calMonth"></strong>
         <button type="button" id="calNext" aria-label="다음 달">▶</button>
       </div>
     </div>
@@ -1654,7 +1656,7 @@
     <p>지곡픽 v2 미리보기 · 테스트 전용 페이지</p>
     <p>정식 지곡픽은 <a href="../">jigok-pick.github.io</a> 에서 볼 수 있어요</p>
     <p>날씨 ECMWF (Open-Meteo) · 실시간 검색어 signal.bz</p>
-    <p>© 2026 지곡픽 (jigok-pick.github.io) · 무단 복제·재배포 금지</p>
+    <p>© 2026–2027 지곡픽 (jigok-pick.github.io) · 무단 복제·재배포 금지</p>
   </footer>
 </main>
 
@@ -2448,7 +2450,7 @@
         { date: '2027-01-30', runs: { '후륜8속': 'day', '경소형': 'both', '전륜6속': 'both', 'TMED Ⅱ': 'both', 'IVT': 'both' } }
       ],
       extra: [
-        { target: '2공장 (전륜6속 / HEV)', period: '1/4 ~ 3/31', work: '야간 연장 1.17h', time: '00:15~00:25 휴게 · 00:25~01:25 근로' }
+        { target: '2공장 (전륜6속 / HEV)', period: '1/4 ~ 3/31', work: '야간 연장 1.0h', time: '00:15~00:25 휴게 · 00:25~01:25 근로' }
       ],
       note: '※ 제26-고용생대부-14호 (26.12.28) 기준 · 2공장 추가 연장근로 협의(2026.12.10)'
     },
@@ -2458,7 +2460,7 @@
       offLines: [],
       days: [],
       extra: [
-        { target: '2공장 (전륜6속 / HEV)', period: '1/4 ~ 3/31', work: '야간 연장 1.17h', time: '00:15~00:25 휴게 · 00:25~01:25 근로' }
+        { target: '2공장 (전륜6속 / HEV)', period: '1/4 ~ 3/31', work: '야간 연장 1.0h', time: '00:15~00:25 휴게 · 00:25~01:25 근로' }
       ],
       note: '※ 2공장 추가 연장근로 협의(2026.12.10) 기준'
     },
@@ -2468,7 +2470,7 @@
       offLines: [],
       days: [],
       extra: [
-        { target: '2공장 (전륜6속 / HEV)', period: '1/4 ~ 3/31', work: '야간 연장 1.17h', time: '00:15~00:25 휴게 · 00:25~01:25 근로', remark: '※ 3월 추가 연장근로 변동 발생시 별도 협의' }
+        { target: '2공장 (전륜6속 / HEV)', period: '1/4 ~ 3/31', work: '야간 연장 1.0h', time: '00:15~00:25 휴게 · 00:25~01:25 근로', remark: '※ 3월 추가 연장근로 변동 발생시 별도 협의' }
       ],
       note: '※ 2공장 추가 연장근로 협의(2026.12.10) 기준'
     }
@@ -2478,7 +2480,6 @@
   var PLAN_WEEK = ['일', '월', '화', '수', '목', '금', '토'];
   var planLine = 'off';
 
-  var PLAN_OPEN_KEY = 'jigok_v2_plan_open_v1';   // 접근 펼침('1')/접힘('0'), 기본 접힘
   var planFoldEl = document.getElementById('planFold');
   var planFoldToggle = document.getElementById('planFoldToggle');
   var planFoldPanel = document.getElementById('planFoldPanel');
@@ -2726,20 +2727,17 @@
     togglePlanLine('off');
   });
 
-  /* 특근계획 접기/펼치기 (기본 접힘 · localStorage 기억) — 접혀 있어도 달력 오버레이는 그대로 */
-  function applyPlanPanel(open, persist) {
+  /* 특근계획 접기/펼치기 (기본 접힘) — 접혀 있어도 달력 오버레이는 그대로 */
+  function applyPlanPanel(open) {
     planFoldPanel.hidden = !open;
     planFoldToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (persist) {
-      try { localStorage.setItem(PLAN_OPEN_KEY, open ? '1' : '0'); } catch (e) {}
-    }
   }
   planFoldToggle.addEventListener('click', function () {
-    applyPlanPanel(planFoldPanel.hidden, true);
+    applyPlanPanel(planFoldPanel.hidden);
   });
-  /* 새로 시작(로드·새로고침)하면 저장값이 '1'이어도 항상 접힌 상태로 시작한다 */
+  /* 새로 시작(로드·새로고침)하면 항상 접힌 상태로 시작한다 */
   (function initPlanPanel() {
-    applyPlanPanel(false, false);
+    applyPlanPanel(false);
   })();
 
   /* ───────── 5. 교대근무 캘린더 (localStorage 전용) ───────── */
@@ -2751,7 +2749,6 @@
   var TEAM_KEY = 'jigok_v2_team_v1';      // 선택한 근무조 ('a' | 'b' | 'c')
   var NIGHT_KEY = 'jigok_v2_team_night_v1'; // (구버전) A·B조 밤 근무 표기 — UI가 사라져 읽지 않고 지우기만 한다
   var FLIP_KEY = 'jigok_v2_team_flip_v1'; // (구버전) A↔B 뒤집기 — 새 구조로 옮길 때 한 번만 반영
-  var TEAM_PANEL_KEY = 'jigok_v2_team_panel_open_v1'; // 근무조 선택 영역 펼침('1')/접힘('0')
   /* 비번(off)은 제거 — 6개(3×2 대칭): 주간·야간·심야 / 휴무·월차·특근.
      예전 저장값에 s:'off'가 남아 있으면 loadShifts에서 휴무(rest)로 안전 이전한다. */
   var SHIFTS = [
@@ -3086,7 +3083,7 @@
   })();
 
   /* 근무조 선택 영역 펼침/접힘 — 접히면 헤더 제목 옆에 [조 변경]만 남는다 */
-  function applyTeamPanel(open, persist) {
+  function applyTeamPanel(open) {
     teamPanelOpen = !!open;
     teamPick.hidden = !teamPanelOpen;
     teamToggleBtn.hidden = teamPanelOpen;
@@ -3094,9 +3091,6 @@
     teamToggleBtn.setAttribute('aria-expanded', teamPanelOpen ? 'true' : 'false');
     teamCollapseBtn.setAttribute('aria-expanded', teamPanelOpen ? 'true' : 'false');
     teamCollapseBtn.hidden = !teamSelected;
-    if (persist) {
-      try { localStorage.setItem(TEAM_PANEL_KEY, teamPanelOpen ? '1' : '0'); } catch (e) {}
-    }
   }
 
   /* 그 주의 평일 기준 근무 — 주말이어도 주차 기준으로 계산 (A·B조 밤은 항상 야간, 심야는 날짜별 버튼으로) */
@@ -3717,7 +3711,7 @@
     for (var i = 0; i < btns.length; i++) {
       btns[i].setAttribute('aria-checked', btns[i].getAttribute('data-team') === teamId ? 'true' : 'false');
     }
-    applyTeamPanel(teamPanelOpen, false);
+    applyTeamPanel(teamPanelOpen);
     syncAllowTeam();
   }
 
@@ -3732,16 +3726,16 @@
     try { localStorage.setItem(TEAM_KEY, teamId); } catch (e2) {}
     syncTeamUi();
     renderCalendar();
-    applyTeamPanel(false, true);
+    applyTeamPanel(false);
     if (changed) toast(TEAM_BY_ID[teamId].label + ' 선택 · 달력에 바로 적용했어요');
   });
 
   teamToggleBtn.addEventListener('click', function () {
-    applyTeamPanel(true, true);
+    applyTeamPanel(true);
   });
 
   teamCollapseBtn.addEventListener('click', function () {
-    applyTeamPanel(false, true);
+    applyTeamPanel(false);
   });
 
   calGrid.addEventListener('click', function (e) {
@@ -3987,7 +3981,6 @@
 
   /* ───────── 6. 예상 수당 계산기 (접이식 · localStorage 전용, 외부 전송 없음) ───────── */
   var ALLOW_KEY = 'jigok_v2_allow_v1';            // 통상시급·시간 설정
-  var ALLOW_OPEN_KEY = 'jigok_v2_allow_open_v1';  // 펼침('1')/접힘('0'), 기본 접힘
   var ALLOW_DEFAULT_NIGHT = 2.25;   // 야간조 1일 심야가산 시간 (22:00~06:00)
   var ALLOW_DEFAULT_DEEP = 7.0;     // 심야조 1일 심야가산 시간 (22:00~06:00 · 휴게 20분·중식 40분 제외)
   /* 2공장 2직 연장 (01:25) 체크 토글 — 켜면 특근(야) 1일 기본에 연장 +1.0h(2.0배) · 심야 +1.0h(0.5배) 자동 반영 */
@@ -4212,12 +4205,9 @@
     renderDayExtra();
   }
 
-  function applyAllowPanel(open, persist) {
+  function applyAllowPanel(open) {
     allowPanel.hidden = !open;
     allowToggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (persist) {
-      try { localStorage.setItem(ALLOW_OPEN_KEY, open ? '1' : '0'); } catch (e) {}
-    }
     if (open) calcAllowance();
   }
 
@@ -4262,7 +4252,6 @@
      합계는 위 '통상수당 (월, 원)' 칸에 자동 반영되고 아래 성과금 100% 기준급까지 즉시 갱신된다.
      기존 v1 저장값(5개 items)은 앞 5칸 그대로 읽고, 새 3칸(직책·고열·기타 통상)은 빈칸(0원)으로 시작한다 */
   var ALLOW_SUM_KEY = 'jigok_v2_allow_sum_v1';
-  var ALLOW_SUM_OPEN_KEY = 'jigok_v2_allow_sum_open_v1';
   var ALLOW_SUM_MAX = 8;
   var alSumToggle = document.getElementById('alSumToggle');
   var alSumPanel = document.getElementById('alSumPanel');
@@ -4335,11 +4324,10 @@
     var open = alSumPanel.hidden;
     alSumPanel.hidden = !open;
     alSumToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    try { localStorage.setItem(ALLOW_SUM_OPEN_KEY, open ? '1' : '0'); } catch (e) {}
   });
 
   allowToggleBtn.addEventListener('click', function () {
-    applyAllowPanel(allowPanel.hidden, true);
+    applyAllowPanel(allowPanel.hidden);
   });
 
   /* 2공장 2직 연장 체크 — 내 폰에만 저장하고 특근수당·날짜 패널 금액을 바로 다시 계산 */
@@ -4360,11 +4348,10 @@
     alSumToggle.setAttribute('aria-expanded', 'false');
   })();
   (function initAllow() {
-    applyAllowPanel(false, false);
+    applyAllowPanel(false);
   })();
 
   /* ── 급여 기본 설정 (기본시급·통상시급·통상수당·항목별 입력을 묶은 접이식 카드 · 기본 접힘) ── */
-  var PAY_OPEN_KEY = 'jigok_v2_pay_open_v1';   // 펼침('1')/접힘('0'), 기본 접힘
   var payFoldEl = document.getElementById('payFold');
   var payToggleBtn = document.getElementById('payToggle');
   var payPanel = document.getElementById('payPanel');
@@ -4383,24 +4370,20 @@
       payFoldEl.classList.toggle('is-unreg', !set);
     }
   }
-  function applyPayPanel(open, persist) {
+  function applyPayPanel(open) {
     payPanel.hidden = !open;
     payToggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (persist) {
-      try { localStorage.setItem(PAY_OPEN_KEY, open ? '1' : '0'); } catch (e) {}
-    }
   }
   payToggleBtn.addEventListener('click', function () {
-    applyPayPanel(payPanel.hidden, true);
+    applyPayPanel(payPanel.hidden);
   });
-  /* 새로 시작(로드·새로고침)하면 저장값이 '1'이어도 항상 접힌 상태로 시작한다 */
+  /* 새로 시작(로드·새로고침)하면 항상 접힌 상태로 시작한다 */
   (function initPayPanel() {
-    applyPayPanel(false, false);
+    applyPayPanel(false);
   })();
 
   /* ───────── 7. 성과금 계산기 (접이식 · localStorage 전용, 외부 전송 없음) ───────── */
   var BONUS_KEY = 'jigok_v2_bonus_v1';
-  var BONUS_OPEN_KEY = 'jigok_v2_bonus_open_v1';
   var bonusToggleBtn = document.getElementById('bonusToggle');
   var bonusPanel = document.getElementById('bonusPanel');
   var bnBase = document.getElementById('bnBase');
@@ -4548,29 +4531,27 @@
     });
   }
 
-  function applyBonusPanel(open, persist) {
+  function applyBonusPanel(open) {
     bonusPanel.hidden = !open;
     bonusToggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (persist) {
-      try { localStorage.setItem(BONUS_OPEN_KEY, open ? '1' : '0'); } catch (e) {}
-    }
     if (open) calcBonus();
   }
   bonusToggleBtn.addEventListener('click', function () {
-    applyBonusPanel(bonusPanel.hidden, true);
+    applyBonusPanel(bonusPanel.hidden);
   });
 
   syncBonusInputs();
   syncBonusBaseFromRate();
-  /* 새로 시작(로드·새로고침)하면 저장값이 '1'이어도 항상 접힌 상태로 시작한다 */
+  /* 새로 시작(로드·새로고침)하면 항상 접힌 상태로 시작한다 */
   (function initBonus() {
-    applyBonusPanel(false, false);
+    applyBonusPanel(false);
   })();
   syncPayStatus();
 
   /* ───────── 8. 백업 저장 · 불러오기 (localStorage의 jigok_v2_* 키 전체) ───────── */
   var BACKUP_PREFIX = 'jigok_v2_';
   var BACKUP_RELOAD_FLAG = 'jigok_v2_backup_reloaded';
+  var BACKUP_MAX_BYTES = 2 * 1024 * 1024;   // 2MB — 이보다 큰 파일은 읽기 전에 중단
   var backupSaveBtn = document.getElementById('backupSave');
   var backupLoadBtn = document.getElementById('backupLoad');
   var backupFileInput = document.getElementById('backupFile');
@@ -4614,7 +4595,8 @@
     });
   }
 
-  /* 백업 JSON 검증: app === 'jigok-v2' 이거나 jigok_v2_ 키가 하나 이상 있을 때만 통과 */
+  /* 백업 JSON 검증: data(또는 최상위) 안의 jigok_v2_ 키만 모은다. 키가 하나도 없으면 null(차단)
+     — app === 'jigok-v2'에 빈 data({})가 와도 기존 저장 데이터를 통째로 지우지 않는다 */
   function extractBackupData(obj) {
     if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return null;
     var src;
@@ -4636,7 +4618,7 @@
       out[k] = v;
       count++;
     }
-    if (!count && obj.app !== 'jigok-v2') return null;
+    if (!count) return null;
     return out;
   }
   function applyBackupData(map) {
@@ -4662,11 +4644,21 @@
       var file = backupFileInput.files && backupFileInput.files[0];
       backupFileInput.value = '';
       if (!file) return;
+      if (file.size > BACKUP_MAX_BYTES) {
+        toast('백업 파일이 너무 커요 (2MB 이하만 불러올 수 있어요)');
+        return;
+      }
       var reader = new FileReader();
       reader.onload = function () {
         var map = null;
         try { map = extractBackupData(JSON.parse(String(reader.result || ''))); } catch (e) { map = null; }
-        if (!map) { toast('백업 파일 형식이 맞지 않아요'); return; }
+        if (!map) { toast('백업 파일이 비어 있거나 형식이 맞지 않아요'); return; }
+        var n = 0;
+        for (var k in map) { if (Object.prototype.hasOwnProperty.call(map, k)) n++; }
+        if (!confirm('지금 이 기기에 저장된 데이터를 백업 파일(' + n + '개 항목)로 덮어쓸까요?\n취소하면 기존 데이터를 그대로 둬요.')) {
+          toast('불러오기를 취소했어요');
+          return;
+        }
         if (!applyBackupData(map)) { toast('백업을 저장하지 못했어요 (브라우저 저장 공간이 막혀 있을 수 있어요)'); return; }
         toast('백업을 불러왔어요');
         try { sessionStorage.setItem(BACKUP_RELOAD_FLAG, '1'); } catch (e) {}
@@ -4703,17 +4695,16 @@
     trendPanel.hidden = true;
     if (trends) startTrendTimer();
     /* 특근계획 · 급여 기본 설정(항목별 입력 포함) · 특근수당 계산 · 성과금 계산 */
-    applyPlanPanel(false, true);
+    applyPlanPanel(false);
     if (alSumPanel) {
       alSumPanel.hidden = true;
       alSumToggle.setAttribute('aria-expanded', 'false');
-      try { localStorage.setItem(ALLOW_SUM_OPEN_KEY, '0'); } catch (e) {}
     }
-    applyPayPanel(false, true);
-    applyAllowPanel(false, true);
-    applyBonusPanel(false, true);
+    applyPayPanel(false);
+    applyAllowPanel(false);
+    applyBonusPanel(false);
     /* 근무조 선택 — teamId 등 선택값은 그대로 두고 패널만 접는다 */
-    applyTeamPanel(false, true);
+    applyTeamPanel(false);
     /* 날짜 상세 */
     if (selDate) {
       selDate = null;
