@@ -25,6 +25,12 @@
 </script>
 <style>
   :root {
+    /* 곡선 가속도(easing) · 공통 모션 토큰 — 버튼·칩·caret·패널 전환에 가볍게 쓴다 */
+    --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --dur-press: 0.14s;
+    --dur-ui: 0.22s;
+    --dur-panel: 0.28s;
     --bg: #f4f6f9;
     --bg-sticky: rgba(244, 246, 249, 0.9);
     --card: #ffffff;
@@ -1286,6 +1292,48 @@
     text-overflow: ellipsis;
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ── UI 인터랙션 다듬기 (2026-12-30) — 얇은 유리 상단 바 · 곡선 가속도 · 마이크로 피드백 · 패널 열림 ── */
+  /* 1) 상단 고정 바에만 아주 얇은 유리 질감 (라이트·다크 모두 반투명 배경으로 가독성 유지) */
+  .app-head {
+    background: rgba(244, 246, 249, 0.78);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    backdrop-filter: blur(12px) saturate(140%);
+  }
+  html[data-theme="dark"] .app-head {
+    background: rgba(13, 17, 23, 0.72);
+  }
+  /* 2) 버튼·칩·토글 공통 — 짧은 press 피드백 + border/bg/color 부드러운 전환 */
+  .theme-btn, .ghost-btn, .btn-soft, .btn-primary, .cal-nav button, .dp-close, .dp-item-x,
+  .team-chip, .team-toggle, .month-reset, .allow-toggle, .al-sum-toggle, .w-week-pill,
+  .bn-chip, .wage-toggle, .backup-btn, .al-p2, .sh-btn {
+    transition: transform var(--dur-press) var(--ease-out-expo), background-color var(--dur-ui) var(--ease-out-expo),
+      border-color var(--dur-ui) var(--ease-out-expo), color var(--dur-ui) var(--ease-out-expo),
+      box-shadow var(--dur-ui) var(--ease-out-expo), opacity var(--dur-ui) var(--ease-out-expo);
+  }
+  .ghost-btn:active, .btn-soft:active, .btn-primary:active, .cal-nav button:active, .dp-close:active,
+  .team-toggle:active, .month-reset:active, .allow-toggle:active, .al-sum-toggle:active,
+  .wage-toggle:active, .backup-btn:active { transform: scale(0.96); }
+  .al-p2:active { transform: scale(0.99); }
+  .al-p2 input[type="checkbox"] { transition: transform 0.16s var(--ease-spring); }
+  .al-p2:has(input:checked) input[type="checkbox"] { transform: scale(1.06); }
+  .bn-chip:active { transform: scale(0.94); }
+  .sh-btn:active, .dpx-kbtn:active { transform: scale(0.96); }
+  /* 3) 아코디언 caret 회전 — 곡선 가속도 */
+  .ticker-caret, .w-week-caret, .allow-caret, .al-sum-caret {
+    transition: transform var(--dur-panel) var(--ease-out-expo), background-color var(--dur-ui) var(--ease-out-expo), color var(--dur-ui) var(--ease-out-expo);
+  }
+  /* 4) 접이식 패널·날짜 상세 열림 — 아주 짧은 페이드 + 살짝 올라오기 */
+  @keyframes jgPanelIn {
+    from { opacity: 0; transform: translateY(-3px); }
+    to { opacity: 1; transform: none; }
+  }
+  .allow-panel:not([hidden]), .day-panel:not([hidden]), .trend-panel:not([hidden]),
+  .wk-panel:not([hidden]), .al-sum-panel:not([hidden]), .team-pick:not([hidden]) {
+    animation: jgPanelIn var(--dur-ui) var(--ease-out-expo) both;
+  }
+  /* 5) 숫자 굴림 — 숫자 폭 고정으로 덜컹거림 없이 */
+  .al-total b, .al-val { font-variant-numeric: tabular-nums; }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -4038,6 +4086,56 @@
     n = Math.round(Number(n) || 0);
     return n.toLocaleString('ko-KR') + '원';
   }
+  /* 숫자 굴림(NumberFlow 느낌) — rAF 기반 · 260ms easeOutCubic · 값이 실제로 바뀔 때만 굴린다.
+     첫 표시(이전 값 없음) · 숨겨진 요소 · prefers-reduced-motion 에서는 즉시 대입한다. */
+  var nfReduceMQ = (window.matchMedia) ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var NF_DURATION = 260;
+  function nfSetBusy(el, on) {
+    var box = el && el.closest ? el.closest('.al-results') : null;
+    if (!box) return;
+    if (on) {
+      if (el.__nfBusy) return;
+      el.__nfBusy = true;
+      box.__nfCount = (box.__nfCount || 0) + 1;
+      box.setAttribute('aria-busy', 'true');
+    } else {
+      if (!el.__nfBusy) return;
+      el.__nfBusy = false;
+      box.__nfCount = Math.max(0, (box.__nfCount || 1) - 1);
+      if (!box.__nfCount) box.setAttribute('aria-busy', 'false');
+    }
+  }
+  function nfSetWon(el, target) {
+    if (!el) return;
+    var to = Math.round(Number(target) || 0);
+    var prev = el.__nfVal;
+    if (el.__nfRaf) { cancelAnimationFrame(el.__nfRaf); el.__nfRaf = 0; }
+    if (prev == null || prev === to || (nfReduceMQ && nfReduceMQ.matches) || el.offsetParent === null) {
+      el.__nfVal = to;
+      el.textContent = fmtWon(to);
+      nfSetBusy(el, false);
+      return;
+    }
+    var from = prev;
+    var start = (window.performance && performance.now) ? performance.now() : Date.now();
+    nfSetBusy(el, true);
+    function step(now) {
+      var t = (now - start) / NF_DURATION;
+      if (t > 1) t = 1;
+      var e = 1 - Math.pow(1 - t, 3);   /* easeOutCubic */
+      if (t < 1) {
+        el.__nfVal = Math.round(from + (to - from) * e);
+        el.textContent = fmtWon(el.__nfVal);
+        el.__nfRaf = requestAnimationFrame(step);
+      } else {
+        el.__nfVal = to;
+        el.textContent = fmtWon(to);
+        el.__nfRaf = 0;
+        nfSetBusy(el, false);
+      }
+    }
+    el.__nfRaf = requestAnimationFrame(step);
+  }
   function fmtHours(n) {
     n = Math.round((Number(n) || 0) * 100) / 100;
     return n.toLocaleString('ko-KR');
@@ -4172,8 +4270,8 @@
     /* 특근수당 1.5배 · 특근연장수당 2.0배 */
     var amtOt = rate * baseTotal * 1.5;
     var amtExt = rate * extTotal * 2.0;
-    alAmtOt.textContent = fmtWon(amtOt);
-    alAmtExt.textContent = fmtWon(amtExt);
+    nfSetWon(alAmtOt, amtOt);
+    nfSetWon(alAmtExt, amtExt);
 
     /* 심야가산 0.5배 — 달력에 찍힌 특근(야)·특근(심) 일수만 자동 계산 (평일 야간·심야는 제외) */
     var nightH = exNightDefaultFor('night');
@@ -4195,8 +4293,8 @@
     alNightBreak.hidden = !hasNb;
     if (alNightSum) alNightSum.value = plainNum(totalNightH);
     var amtNight = Math.round(rate * totalNightH * 0.5);
-    alAmtNight.textContent = fmtWon(amtNight);
-    alTotal.textContent = fmtWon(amtOt + amtExt + amtNight);
+    nfSetWon(alAmtNight, amtNight);
+    nfSetWon(alTotal, amtOt + amtExt + amtNight);
     var rTxt = rate > 0 ? fmtRateDigits(rate) + '원' : '통상시급';
     alFOt.textContent = rTxt + ' × ' + fmtHours(baseTotal) + 'h'
       + (extraDays > 0 ? ' (특근 ' + extraDays + '일 합산)' : '') + ' × 1.5';
@@ -4502,9 +4600,9 @@
     if (!isFinite(extraMan) || extraMan < 0) extraMan = 0;
     var amtRate = base * pct / 100;
     var amtExtra = extraMan * 10000;
-    bnAmtRate.textContent = fmtWon(amtRate);
-    bnAmtExtra.textContent = fmtWon(amtExtra);
-    bnTotal.textContent = fmtWon(amtRate + amtExtra);
+    nfSetWon(bnAmtRate, amtRate);
+    nfSetWon(bnAmtExtra, amtExtra);
+    nfSetWon(bnTotal, amtRate + amtExtra);
     var baseTxt = base > 0 ? fmtWon(base) : '100% 기준급';
     bnFRate.textContent = baseTxt + ' × ' + fmtPctNum(pct) + '% (÷ 100)';
     bnFExtra.textContent = extraMan > 0 ? fmtMan(extraMan) + '만원 × 10,000원' : '정액 추가금 0원';
