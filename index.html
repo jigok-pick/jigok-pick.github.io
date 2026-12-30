@@ -29,6 +29,11 @@
 <title>지곡픽 — 지곡 식단 · 통근버스 · 핫딜</title>
 <style>
   :root {
+    /* 곡선 가속도(easing) · 공통 모션 토큰 (2026-12-30 정식 UI 다듬기) */
+    --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --dur-press: 120ms;
+    --dur-ui: 220ms;
     --bg: #f4f6f9;
     --card: #ffffff;
     --card-sub: #f1f4f9;
@@ -1376,6 +1381,38 @@
   .n-actions .kakao { background: #fee500; border-color: #fee500; color: #3c1e1e; }
   .n-actions .naver { background: #03c75a; border-color: #03c75a; color: #ffffff; }
   .night-note { margin-top: 12px; font-size: 11.5px; color: var(--text-muted); line-height: 1.6; }
+
+  /* ── 정식 UI 다듬기 (2026-12-30): 얇은 유리 탭바 · 곡선 가속도 · 마이크로 피드백 ── */
+  /* 1) 상단 고정 탭바에만 얇은 유리 질감 — 뒤 콘텐츠를 흐리게 비추고, 반투명 0.82로 가독성 유지 */
+  .top-nav {
+    background: rgba(244, 246, 249, 0.66);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    backdrop-filter: blur(12px) saturate(140%);
+  }
+  .top-nav::before { background: rgba(255, 255, 255, 0.82); }
+  @media (prefers-color-scheme: dark) {
+    .top-nav { background: rgba(13, 17, 23, 0.66); }
+    .top-nav::before { background: rgba(22, 27, 34, 0.84); }
+  }
+  /* 2) 탭 스와이프 전환 — 곡선 가속도(ease-out-expo) */
+  .view.active.swipe-next { animation: viewSwipeNext var(--dur-ui) var(--ease-out-expo); }
+  .view.active.swipe-prev { animation: viewSwipePrev var(--dur-ui) var(--ease-out-expo); }
+  /* 3) 버튼·필터 마이크로 피드백 — 누를 때만 짧게 scale, 레이아웃(width/height/padding/margin/position)은 건드리지 않는다 */
+  .nav-btn, .pill, .dir-pill, .fav-chip, .code-chip, .star-btn, .clear-btn,
+  .a2hs-btn, .a2hs-close, .jg-link-btn, .n-actions a, .n-actions button, .reserve-btn {
+    transition: transform var(--dur-press) var(--ease-out-expo),
+      background-color var(--dur-ui) var(--ease-out-expo),
+      border-color var(--dur-ui) var(--ease-out-expo),
+      color var(--dur-ui) var(--ease-out-expo),
+      box-shadow var(--dur-ui) var(--ease-out-expo);
+  }
+  .nav-btn:active, .pill:active, .dir-pill:active, .fav-chip:active, .code-chip:active,
+  .star-btn:active, .clear-btn:active, .a2hs-close:active, .jg-link-btn:active { transform: scale(0.96); }
+  .a2hs-btn:active, .n-actions a:active, .n-actions button:active, .reserve-btn:active { transform: scale(0.97); }
+  /* 4) 모션 최소화 설정에서는 추가한 전환·애니메이션을 모두 끈다 */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
 </style>
 <!-- GA4 (통키픽) — 검증·자동화·봇·로컬 접속은 스크립트 자체를 불러오지 않음
      제외: URL ?notrack / ?noview=1(→ localStorage pick_notrack='1'), localStorage pick_notrack==='1',
@@ -4543,7 +4580,7 @@ function initA2HS() {
       } catch (e) { return; }
       window.location.reload();
     });
-    navigator.serviceWorker.register('sw.js?v=20261229-a', { updateViaCache: 'none' })
+    navigator.serviceWorker.register('sw.js?v=20261230-a', { updateViaCache: 'none' })
       .then(reg => { reg.update().catch(() => {}); })
       .catch(() => {});
   }
