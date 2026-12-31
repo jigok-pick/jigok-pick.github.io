@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-30T10:55:00+09:00",
- "updatedLabel": "2026년 12월 30일 · 쿠팡 인기 핫딜",
+ "updated": "2026-12-31T11:45:00+09:00",
+ "updatedLabel": "2026년 12월 31일 · 쿠팡 인기 핫딜",
  "disclosure": "이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
- "source": "쿠팡파트너스 상품검색 · 2026-12-30 오전 자체 큐레이션 신규 12건 반영",
+ "source": "쿠팡파트너스 상품검색 · 2026-12-31 오전 자체 큐레이션 신규 7건 반영",
  "items": [
   {
    "cat": "beauty",
@@ -5870,6 +5870,118 @@
    "link": "https://link.coupang.com/a/jSLd1c3g1k",
    "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/bb7a/0dc56dc69d40ab472a84548d161fb0380623e9202a83058d0d349d8c22ac.jpg",
    "addedDate": "2026-12-30"
+  },
+  {
+   "cat": "health",
+   "emoji": "💪",
+   "name": "꼬박꼬밥 플러스 단백질쉐이크 더블초코맛 7p, 350g, 1개",
+   "features": [
+    "350g × 7포",
+    "단백질 쉐이크 더블초코",
+    "상품평 485"
+   ],
+   "price": 14200,
+   "original": 18400,
+   "discount": 23,
+   "link": "https://link.coupang.com/re/AFFSDP?lptag=AF6915822&pageKey=9603991742&itemId=28670211149&vendorItemId=95612183919&traceid=V0-153-d23e46dc6a1d9e02&requestid=20261231105242923145433057&token=31850C%7CMIXED&pt=0&slot=9",
+   "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2026/06/15/9/6/2e220bd1-11ef-4e51-a914-d8f3911f47f3.png",
+   "addedDate": "2026-12-31"
+  },
+  {
+   "cat": "appliance",
+   "emoji": "🔌",
+   "name": "베이직기어 USB 3.2 C타입 7포트 버티컬 10Gbps 멀티허브, 1개, 실버그레이",
+   "features": [
+    "7포트 · 10Gbps",
+    "USB 3.2 C타입 멀티허브",
+    "상품평 382"
+   ],
+   "price": 20600,
+   "original": 26200,
+   "discount": 21,
+   "link": "https://link.coupang.com/re/AFFSDP?lptag=AF6915822&pageKey=9231095156&itemId=27287251285&vendorItemId=94650266082&traceid=V0-153-218152a66fa7e960&requestid=20261231105417678243633954&token=31850C%7CMIXED&pt=0&slot=7",
+   "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/105365663063071-1742bc43-8416-4810-b663-983867ad6708.jpg",
+   "addedDate": "2026-12-31"
+  },
+  {
+   "cat": "appliance",
+   "emoji": "💧",
+   "name": "Rotima 대용량 초음파 가습기 4L 무소음 무드등 간편 통세척 사무실 탁상용 가정용 가습기, 화이트, J6",
+   "features": [
+    "4L · 무드등",
+    "초음파 가습기",
+    "상품평 5,560"
+   ],
+   "price": 24900,
+   "original": 26900,
+   "discount": 7,
+   "link": "https://link.coupang.com/re/AFFSDP?lptag=AF6915822&pageKey=9039184892&itemId=26519737262&vendorItemId=96446887759&traceid=V0-153-f8975315d57dc6d4&requestid=20261231105345049298505177&token=31850C%7CMIXED&pt=0&slot=10",
+   "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/1324/f88329eecb87e91da64d4b7546ca76cf803bf1df0800046d27b67bb588f7.jpg",
+   "addedDate": "2026-12-31"
+  },
+  {
+   "cat": "appliance",
+   "emoji": "🍚",
+   "name": "키친아트 미니 전기밥솥 2~3인용, KRC-3096, 혼합색상",
+   "features": [
+    "2~3인용 · KRC-3096",
+    "미니 전기밥솥",
+    "상품평 1,452"
+   ],
+   "price": 26800,
+   "original": 27900,
+   "discount": 4,
+   "link": "https://link.coupang.com/re/AFFSDP?lptag=AF6915822&pageKey=9053153541&itemId=26572878142&vendorItemId=93585609017&traceid=V0-153-8afb2c97d7bca59a&requestid=20261231105328742151627271&token=31850C%7CMIXED&pt=0&slot=8",
+   "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2025/09/15/14/6/ff859500-ec1d-43fc-b4db-ccea0f59c831.jpg",
+   "addedDate": "2026-12-31"
+  },
+  {
+   "cat": "living",
+   "emoji": "🧹",
+   "name": "YUON 강력 무선청소기 먼지 흡입과 바람 부는 겸용 휴대용 청소기 차량용/가정용 L3, RRCXQ-06",
+   "features": [
+    "차량용·가정용 휴대용",
+    "흡입·송풍 겸용",
+    "상품평 1,370"
+   ],
+   "price": 39000,
+   "original": 0,
+   "discount": 0,
+   "link": "https://link.coupang.com/re/AFFSDP?lptag=AF6915822&pageKey=9200783500&itemId=27165891621&vendorItemId=94133598085&traceid=V0-153-5d3e4e6826efc56b&requestid=20261231105400133109521534&token=31850C%7CMIXED&pt=0&slot=7",
+   "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/193a/f5036a1c9b883407a7ae2de8330218ee420955cea503945bd1d425ff6973.jpg",
+   "addedDate": "2026-12-31"
+  },
+  {
+   "cat": "appliance",
+   "emoji": "💾",
+   "name": "키오시아 EXCERIA PLUS G3 NVMe SSD, 2TB, LSD10Z002TG8",
+   "features": [
+    "2TB · NVMe SSD",
+    "EXCERIA PLUS G3",
+    "상품평 897"
+   ],
+   "price": 422500,
+   "original": 0,
+   "discount": 0,
+   "link": "https://link.coupang.com/re/AFFSDP?lptag=AF6915822&pageKey=7912417038&itemId=20853243163&vendorItemId=88685406405&traceid=V0-153-869f8cf12a4ec5e8&clickBeacon=f2209110-04bc-11f2-b494-b0aae8264fec%7E3&requestid=20261231105316423302175350&token=31850C%7CMIXED&pt=1&slot=1",
+   "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2024/02/15/13/2/4e7545d0-dd5c-4370-908f-ead7adf4a791.jpg",
+   "addedDate": "2026-12-31"
+  },
+  {
+   "cat": "appliance",
+   "emoji": "📷",
+   "name": "로지텍 코리아 BRIO 100 웹캠 960-001587 VU0072, 그래파이트",
+   "features": [
+    "FHD 웹캠 · 그래파이트",
+    "로지텍 BRIO 100",
+    "상품평 396"
+   ],
+   "price": 33700,
+   "original": 0,
+   "discount": 0,
+   "link": "https://link.coupang.com/re/AFFSDP?lptag=AF6915822&pageKey=7619417145&itemId=20197537437&vendorItemId=96477649287&traceid=V0-153-5fbf88df63393c79&requestid=20261231105419197301735887&token=31850C%7CMIXED&pt=0&slot=9",
+   "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/39ac/9260638d21f10f8a130b2960ba19162cb41539dc844695d796c7446dda67.jpg",
+   "addedDate": "2026-12-31"
   }
  ]
 }
