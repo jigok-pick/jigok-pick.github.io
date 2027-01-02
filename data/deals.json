@@ -1,8 +1,8 @@
 {
- "updated": "2027-01-01T10:55:00+09:00",
- "updatedLabel": "2027년 1월 1일 · 쿠팡 인기 핫딜",
+ "updated": "2027-01-02T10:50:00+09:00",
+ "updatedLabel": "2027년 1월 2일 · 쿠팡 인기 핫딜",
  "disclosure": "이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
- "source": "쿠팡 인기 핫딜 · 2027-01-01 자체 큐레이션 순환 반영",
+ "source": "쿠팡 인기 핫딜 · 2027-01-02 자체 큐레이션 순환 반영",
  "items": [
   {
    "cat": "beauty",
@@ -1852,7 +1852,8 @@
    "original": 10900,
    "discount": 55,
    "link": "https://link.coupang.com/a/jn0o04HaZU",
-   "image": "https://t4a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/157680773291873-cad39e1d-c3c9-42e8-b497-18876c8f85de.png"
+   "image": "https://t4a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/157680773291873-cad39e1d-c3c9-42e8-b497-18876c8f85de.png",
+   "addedDate": "2027-01-02"
   },
   {
    "cat": "health",
@@ -2997,7 +2998,8 @@
    "link": "https://link.coupang.com/a/jEs1eM76Gq",
    "image": "https://thumbnail2.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/437800686866325-0ad104e6-64e2-4ff9-8d4b-338ff8f01df1.jpg",
    "pinned": true,
-   "hot": true
+   "hot": true,
+   "addedDate": "2027-01-02"
   },
   {
    "cat": "food",
@@ -3147,7 +3149,8 @@
    "original": 51300,
    "discount": 78,
    "link": "https://link.coupang.com/a/jEtqN9nXa0",
-   "image": "https://t5c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/37253347614088-386eb1d8-8d9f-4b0f-8636-8d26b50f6924.png"
+   "image": "https://t5c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/37253347614088-386eb1d8-8d9f-4b0f-8636-8d26b50f6924.png",
+   "addedDate": "2027-01-02"
   },
   {
    "cat": "food",
@@ -4048,7 +4051,8 @@
    "original": 459000,
    "discount": 39,
    "link": "https://link.coupang.com/a/jHMCrrv3OS",
-   "image": "https://t5c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/2f85/bf2e696b8e6d075be634851a377a378de936509f95321b9c39e8e67c2760.jpg"
+   "image": "https://t5c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/2f85/bf2e696b8e6d075be634851a377a378de936509f95321b9c39e8e67c2760.jpg",
+   "addedDate": "2027-01-02"
   },
   {
    "cat": "food",
@@ -4318,7 +4322,8 @@
    "original": 15360,
    "discount": 35,
    "link": "https://link.coupang.com/a/jJrtYthHoH",
-   "image": "https://thumbnail15.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/314734183884592-fe04805c-a4ee-4d0e-94a1-02d8c0064e65.jpg"
+   "image": "https://thumbnail15.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/314734183884592-fe04805c-a4ee-4d0e-94a1-02d8c0064e65.jpg",
+   "addedDate": "2027-01-02"
   },
   {
    "cat": "food",
